@@ -113,7 +113,7 @@ async function gemmaWindow(directory, marker, phase) {
 }
 
 try {
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base + '/m0.html', { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.m0 && document.querySelectorAll('cg-board piece').length === 32);
   const probe = await page.evaluate(() => window.m0.contractsProbe());
   await save('browser-capabilities.json', { ...probe, browser: browser.version() });
