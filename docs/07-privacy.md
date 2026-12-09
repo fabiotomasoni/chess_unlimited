@@ -52,11 +52,13 @@ non include i valori che hanno generato un rilievo.
 
 ## Storico originale e copia verificabile
 
-L'audit originale rileva due commit con metadati identificativi; un contenuto
+L'audit eseguito durante M1 rilevava due commit con metadati identificativi; un contenuto
 storico di `docs/00-environment.md` conserva anche percorsi personali e
 informazioni ambientali. Un riferimento di ramo e il reflog mantengono
 accessibile lo storico. I report usano etichette C0001/C0002/R0001, non valori
-identificativi. La pubblicazione del repository originale resta BLOCCATA.
+identificativi. La pubblicazione del repository originale resta BLOCCATA. L’inventario aggiornato
+del consolidamento è nel report M1.1; il precedente report M1 conserva la fotografia
+della propria verifica.
 
 `sanitize.py` preserva l'originale e crea sotto `.cache` una nuova copia dei
 soli file verificati, con un nuovo storico di un commit, autore neutro, data

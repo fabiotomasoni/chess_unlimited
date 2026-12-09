@@ -1,0 +1,63 @@
+{
+  "privacy": "PASS",
+  "dependency_install": "offline, separate node_modules and venv, npm lock integrity and Python hashes",
+  "steps": [
+    {
+      "name": "copy-venv",
+      "status": "PASS"
+    },
+    {
+      "name": "copy-python-install",
+      "status": "PASS"
+    },
+    {
+      "name": "copy-python-check",
+      "status": "PASS"
+    },
+    {
+      "name": "copy-npm-ci",
+      "status": "PASS"
+    },
+    {
+      "name": "copy-checks",
+      "status": "PASS"
+    }
+  ],
+  "checks": {
+    "steps": [
+      {
+        "name": "assets",
+        "status": "PASS"
+      },
+      {
+        "name": "licenses",
+        "status": "PASS"
+      },
+      {
+        "name": "build",
+        "status": "PASS"
+      },
+      {
+        "name": "python",
+        "status": "PASS"
+      },
+      {
+        "name": "node",
+        "status": "PASS"
+      },
+      {
+        "name": "browser",
+        "status": "NOT_RUN"
+      }
+    ]
+  },
+  "source_identical": true,
+  "build_byte_equivalent": true,
+  "tracked_files_unchanged": true,
+  "original_preserved": true,
+  "remote_changes": false,
+  "push_performed": false,
+  "node_passed": 102,
+  "python_passed": 31,
+  "scope": "Independent installs and checks in sanitized source; public report updated in a neutral commit, original preserved."
+}

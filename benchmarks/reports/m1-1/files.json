@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "file": "AGENTS.md",
+      "status": "modified"
+    },
+    {
+      "file": "README.md",
+      "status": "modified"
+    },
+    {
+      "file": "apps/web/index.html",
+      "status": "modified"
+    },
+    {
+      "file": "apps/web/src/app/main.tsx",
+      "status": "modified"
+    },
+    {
+      "file": "apps/web/src/domain/game.ts",
+      "status": "modified"
+    },
+    {
+      "file": "apps/web/src/features/board/Board.tsx",
+      "status": "modified"
+    },
+    {
+      "file": "apps/web/src/features/game/Modal.tsx",
+      "status": "modified"
+    },
+    {
+      "file": "docs/02-contracts.md",
+      "status": "modified"
+    },
+    {
+      "file": "docs/03-roadmap.md",
+      "status": "modified"
+    },
+    {
+      "file": "docs/07-privacy.md",
+      "status": "modified"
+    },
+    {
+      "file": "scripts/m1/browser.mjs",
+      "status": "modified"
+    },
+    {
+      "file": "scripts/m1/run.py",
+      "status": "modified"
+    },
+    {
+      "file": "scripts/privacy/audit.py",
+      "status": "modified"
+    },
+    {
+      "file": "tests/m1/game.test.ts",
+      "status": "modified"
+    },
+    {
+      "file": "tests/privacy/test_audit.py",
+      "status": "modified"
+    },
+    {
+      "file": "vite.config.ts",
+      "status": "modified"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "status": "created"
+    },
+    {
+      "file": "apps/web/m1-validation.html",
+      "status": "created"
+    },
+    {
+      "file": "apps/web/src/app/entry.tsx",
+      "status": "created"
+    },
+    {
+      "file": "apps/web/src/app/metrics.ts",
+      "status": "created"
+    },
+    {
+      "file": "apps/web/src/validation/dom.tsx",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/browser.json",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/checks.json",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/files.json",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/measurements.json",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/privacy.json",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/report.md",
+      "status": "created"
+    },
+    {
+      "file": "benchmarks/reports/m1-1/sanitized.json",
+      "status": "created"
+    },
+    {
+      "file": "docs/08-validation.md",
+      "status": "created"
+    },
+    {
+      "file": "scripts/m1/browser-preflight.mjs",
+      "status": "created"
+    },
+    {
+      "file": "scripts/m1/verify-sanitized.py",
+      "status": "created"
+    }
+  ]
+}

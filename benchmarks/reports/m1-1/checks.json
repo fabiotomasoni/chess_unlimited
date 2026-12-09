@@ -1,0 +1,18 @@
+{
+  "functional": "PASS",
+  "e2e": "PARTIAL",
+  "M1": "PARTIAL",
+  "node_passed": 102,
+  "python_passed": 31,
+  "dom_each_viewport": {
+    "pass": 18,
+    "blocked": 3,
+    "fail": 0
+  },
+  "native_soak_roundtrips": 60,
+  "browser_cli": "BLOCKED",
+  "trusted_touch": "BLOCKED",
+  "original_publication": "BLOCKED",
+  "sanitized_privacy_build_tests": "PASS",
+  "M2_started": false
+}

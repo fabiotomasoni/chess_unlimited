@@ -1,10 +1,10 @@
 import { Chess, DEFAULT_POSITION, type Move, type Square } from 'chess.js';
 import { canonicalFen, InputError, positionKey, repetitionKey, uci, validateFen, type PositionContext } from './position.ts';
-export type Shape = {
+export type Shape = Readonly<{
     orig: string;
     dest?: string;
     brush: string;
-};
+}>;
 export type Result = '*' | '1-0' | '0-1' | '1/2-1/2';
 export type Claim = {
     reason: 'threefold' | 'fifty';
@@ -32,15 +32,15 @@ export type GameNode = Readonly<{
     nags: readonly number[];
     shapes: readonly Shape[];
 }>;
-export type Status = {
+export type Status = Readonly<{
     result: Result;
     reason: string;
     terminal: boolean;
     check: boolean;
-    claimable: Claim['reason'][];
+    claimable: readonly Claim['reason'][];
     halfmoves: number;
     occurrences: number;
-};
+}>;
 export type Study = {
     schema_version: 1;
     rootFen: string;
@@ -66,7 +66,13 @@ export type Snapshot = Readonly<{
     rootFen: string;
     historyComplete: boolean;
 }>;
+function freezeNode(node: GameNode): GameNode {
+    return Object.freeze({...node,children:Object.freeze([...node.children]),
+        nags:Object.freeze([...node.nags]),shapes:Object.freeze(node.shapes.map(s=>Object.freeze({...s}))),
+        move:node.move?Object.freeze({...node.move}):null});
+}
 export class GameSession {
+    readonly sessionId = crypto.randomUUID();
     private nodes = new Map<string, GameNode>();
     private board: Chess;
     private snapshot: Snapshot;
@@ -77,14 +83,14 @@ export class GameSession {
     private statusCache = new Map<string, Status>();
     private mainCache: {
         key: string;
-        value: GameNode[];
+        value: readonly GameNode[];
     } | null = null;
     headers: Readonly<Record<string, string>>;
     constructor(fen = DEFAULT_POSITION, historyComplete = fen === DEFAULT_POSITION, headers: Record<string, string> = {}) {
         const rootFen = validateFen(fen);
         this.board = new Chess(rootFen);
         this.headers = Object.freeze({ ...headers });
-        this.nodes.set('root', Object.freeze({ id: 'root', parent: null, children: [], ply: 0, fen: rootFen, san: '', uci: '', move: null,
+        this.nodes.set('root', freezeNode({ id: 'root', parent: null, children: [], ply: 0, fen: rootFen, san: '', uci: '', move: null,
             repetition: repetitionKey(this.board), occurrences: 1, before: '', comment: '', nags: [], shapes: [] }));
         this.snapshot = Object.freeze({ revision: 0, treeRevision: 0, view: 'root', live: 'root', rootFen, historyComplete });
     }
@@ -107,7 +113,7 @@ export class GameSession {
         }
         return path.reverse();
     }
-    line(): GameNode[] {
+    line(): readonly GameNode[] {
         const key = this.snapshot.treeRevision + ':' + this.snapshot.live + ':' + this.snapshot.view;
         if (this.mainCache?.key === key)
             return this.mainCache.value;
@@ -118,11 +124,14 @@ export class GameSession {
             node = this.node(preferred.get(node.id) ?? node.children[0]);
             value.push(node);
         }
-        this.mainCache = { key, value };
-        return value;
+        this.mainCache = { key, value: Object.freeze(value) };
+        return this.mainCache.value;
     }
     context(): PositionContext { return { variant: 'standard', root_fen: this.snapshot.rootFen, moves_uci: this.path().map(n => n.uci), fen: this.node().fen, history_complete: this.snapshot.historyComplete }; }
-    async identity() { const revision = this.snapshot.revision, context = this.context(); return { revision, position_key: await positionKey(context), position: context }; }
+    async identity() {
+        const revision=this.snapshot.revision, context=this.context(), node_id=this.snapshot.view;
+        return {session_id:this.sessionId,game_id:null,node_id,revision,position_key:await positionKey(context),position:context};
+    }
     turn() { return this.board.turn(); }
     piece(square: Square) { return this.board.get(square); }
     legalMoves() { return this.status().terminal ? [] : this.board.moves({ verbose: true }); }
@@ -182,7 +191,7 @@ export class GameSession {
             if (halfmoves >= 100)
                 claimable.push('fifty');
         }
-        const status = { result, reason, terminal, check, claimable, halfmoves, occurrences: node.occurrences };
+        const status = Object.freeze({ result, reason, terminal, check, claimable:Object.freeze(claimable), halfmoves, occurrences: node.occurrences });
         this.statusCache.set(id, status);
         return status;
     }
@@ -239,10 +248,10 @@ export class GameSession {
             node = existing;
         else {
             const key = repetitionKey(this.board);
-            node = Object.freeze({ id: 'n' + this.nextId++, parent: parent.id, children: [], ply: parent.ply + 1, fen: canonicalFen(this.board, move), san: move.san, uci: encoded,
+            node = freezeNode({ id: 'n' + this.nextId++, parent: parent.id, children: [], ply: parent.ply + 1, fen: canonicalFen(this.board, move), san: move.san, uci: encoded,
                 move: { from: move.from, to: move.to, piece: move.piece, color: move.color, promotion: move.promotion }, repetition: key, occurrences: this.occurrences(key, parent.id), before: '', comment: '', nags: [], shapes: [] });
             this.nodes.set(node.id, node);
-            this.nodes.set(parent.id, Object.freeze({ ...parent, children: [...parent.children, node.id] }));
+            this.nodes.set(parent.id, freezeNode({ ...parent, children: [...parent.children, node.id] }));
         }
         if (emit)
             this.emit(node.id, node.id, true);
@@ -268,29 +277,29 @@ export class GameSession {
     claimDraw(claim: Claim) {
         if (!this.claimOptions().some(x => x.reason === claim.reason && x.intended === claim.intended))
             throw new InputError('La richiesta di patta non è verificata.');
-        this.claims.set(this.snapshot.view, { ...claim });
+        this.claims.set(this.snapshot.view, Object.freeze({ ...claim }));
         this.statusCache.delete(this.snapshot.view);
         this.emit(this.snapshot.view, this.snapshot.live, true);
     }
     annotate(id: string, value: Partial<Pick<GameNode, 'before' | 'comment' | 'nags' | 'shapes'>>, emit = true) {
         const node = this.node(id);
-        this.nodes.set(id, Object.freeze({ ...node, ...value }));
+        this.nodes.set(id, freezeNode({ ...node, ...value }));
         if (emit)
             this.emit(this.snapshot.view, this.snapshot.live, true);
     }
     declareResult(result: Result) { if (result !== '*')
         this.endings.set(this.snapshot.live, result); this.statusCache.delete(this.snapshot.live); }
-    serialize(): Study { return { schema_version: 1, rootFen: this.snapshot.rootFen, historyComplete: this.snapshot.historyComplete, headers: { ...this.headers }, nodes: [...this.nodes.values()], live: this.snapshot.live, view: this.snapshot.view, endings: [...this.endings], claims: [...this.claims] }; }
+    serialize(): Study { return { schema_version: 1, rootFen: this.snapshot.rootFen, historyComplete: this.snapshot.historyComplete, headers: { ...this.headers }, nodes: [...this.nodes.values()], live: this.snapshot.live, view: this.snapshot.view, endings: [...this.endings], claims: [...this.claims].map(([id,claim])=>[id,{...claim}]) }; }
     static fromStudy(study: Study): GameSession {
         if (study.schema_version !== 1 || study.nodes.length > 10001 || !study.nodes.length)
             throw new InputError('Studio non valido.');
         const session = new GameSession(study.rootFen, study.historyComplete, study.headers);
-        session.nodes = new Map(study.nodes.map(n => [n.id, Object.freeze({ ...n, children: [...n.children] })]));
+        session.nodes = new Map(study.nodes.map(n => [n.id, freezeNode(n)]));
         if (!session.nodes.has('root') || !session.nodes.has(study.live) || !session.nodes.has(study.view))
             throw new InputError('Studio non valido.');
         session.nextId = study.nodes.length + 1;
         session.endings = new Map(study.endings);
-        session.claims = new Map(study.claims);
+        session.claims = new Map(study.claims.map(([id,claim])=>[id,Object.freeze({...claim})]));
         session.snapshot = Object.freeze({ ...session.snapshot, live: study.live, treeRevision: 1 });
         session.navigate(study.view);
         return session;

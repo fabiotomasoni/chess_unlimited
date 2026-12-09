@@ -1,0 +1,120 @@
+{
+  "files_and_artifacts": "PASS",
+  "original_publication": "BLOCKED",
+  "history_findings": [
+    {
+      "scope": "history",
+      "commit": "C0001",
+      "category": "COMMIT_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0001",
+      "category": "COMMIT_TIMESTAMP"
+    },
+    {
+      "scope": "history",
+      "commit": "C0001",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "category": "COMMIT_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "category": "COMMIT_TIMESTAMP"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0003",
+      "category": "COMMIT_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0003",
+      "category": "COMMIT_TIMESTAMP"
+    },
+    {
+      "scope": "history",
+      "commit": "C0003",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0004",
+      "category": "COMMIT_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0004",
+      "category": "COMMIT_TIMESTAMP"
+    },
+    {
+      "scope": "history",
+      "commit": "C0004",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0005",
+      "category": "COMMIT_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0005",
+      "category": "COMMIT_TIMESTAMP"
+    },
+    {
+      "scope": "history",
+      "commit": "C0005",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "file": "docs/00-environment.md",
+      "category": "ACTUAL_OS_VERSION"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "file": "docs/00-environment.md",
+      "category": "PERSONAL_ABSOLUTE_PATH"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "file": "docs/00-environment.md",
+      "category": "PERSONAL_IDENTITY"
+    },
+    {
+      "scope": "history",
+      "commit": "C0002",
+      "file": "docs/00-environment.md",
+      "category": "USER_DIRECTORY"
+    },
+    {
+      "scope": "reflog",
+      "category": "PERSONAL_IDENTITY"
+    }
+  ],
+  "refs": [
+    {
+      "ref": "R0001",
+      "kind": "branch",
+      "target": "C0003"
+    }
+  ],
+  "sanitized_publication": "PASS",
+  "source_archive": "PASS",
+  "original_history_rewritten": false,
+  "push_performed": false
+}

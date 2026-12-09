@@ -177,3 +177,10 @@ La guida operativa è in `06-m1-guide.md`, il controllo privacy in
 non sono equiparate alle prove UI realmente effettuate nel browser integrato.
 La pubblicazione dello storico originale è bloccata; è prevista una copia
 sanitizzata distinta, senza alcuna riscrittura o push automatico.
+
+## Consolidamento M1.1
+
+La verifica della copia con installazioni offline separate, l'immutabilità del
+dominio, le identità di sessione e i cicli di distruzione sono consolidati.
+L'esito aggiornato è in `../benchmarks/reports/m1-1/report.md`. Le verifiche DOM
+restano distinte dagli E2E e M2 non viene avviata senza approvazione.

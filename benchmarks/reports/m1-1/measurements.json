@@ -1,0 +1,94 @@
+{
+  "method": "Integrated browser; native controls; five loads per viewport, e4/e5 and ten short navigation actions per load; rAF opportunity, caches not cleared.",
+  "units": "ms",
+  "browser": {
+    "desktop": {
+      "load_frame_ms": {
+        "n": 5,
+        "median": 37.485,
+        "p95": 40.495,
+        "min": 34.54,
+        "max": 40.495
+      },
+      "input_frame_ms": {
+        "n": 60,
+        "median": 6.265,
+        "p95": 7.94,
+        "min": 3.15,
+        "max": 8.4
+      },
+      "move_frame_ms": {
+        "n": 10,
+        "median": 4.2375,
+        "p95": 4.605,
+        "min": 3.78,
+        "max": 4.605
+      },
+      "navigation_frame_ms": {
+        "n": 50,
+        "median": 6.5425,
+        "p95": 8.045,
+        "min": 3.17,
+        "max": 8.415
+      }
+    },
+    "mobile": {
+      "load_frame_ms": {
+        "n": 5,
+        "median": 34.475,
+        "p95": 35.675,
+        "min": 34.005,
+        "max": 35.675
+      },
+      "input_frame_ms": {
+        "n": 60,
+        "median": 4.9,
+        "p95": 7.83,
+        "min": 2.87,
+        "max": 8.555
+      },
+      "move_frame_ms": {
+        "n": 10,
+        "median": 4.375,
+        "p95": 4.695,
+        "min": 4.29,
+        "max": 4.695
+      },
+      "navigation_frame_ms": {
+        "n": 50,
+        "median": 5.7425,
+        "p95": 8.47,
+        "min": 2.9,
+        "max": 8.6
+      }
+    }
+  },
+  "domain": {
+    "import_600_plies_ms": {
+      "n": 5,
+      "median": 33.104999999999905,
+      "p95": 35.91729099999998,
+      "min": 32.65929199999994,
+      "max": 35.91729099999998
+    },
+    "export_600_plies_ms": {
+      "n": 5,
+      "median": 0.41345799999999144,
+      "p95": 0.5049579999999878,
+      "min": 0.3390839999999571,
+      "max": 0.5049579999999878
+    },
+    "jump_600_plies_ms": {
+      "n": 100,
+      "median": 0.5835210000000188,
+      "p95": 1.2843749999999545,
+      "min": 0.007791999999994914,
+      "max": 1.4220420000000331
+    }
+  },
+  "limitations": [
+    "Different sessions; changes are observations, not causal performance attribution.",
+    "No physical touch or display-latency measurement.",
+    "No engine inference benchmark in M1.1."
+  ]
+}

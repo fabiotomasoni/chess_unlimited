@@ -17,7 +17,7 @@ export function Modal({ title, onClose, children }: {
                 onClose();
             }
             if (e.key === 'Tab') {
-                const elements = Array.from(ref.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input,textarea,select') ?? []);
+                const elements = Array.from(ref.current?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),[tabindex="0"]') ?? []);
                 const first = elements[0], last = elements.at(-1);
                 if (e.shiftKey && document.activeElement === first) {
                     e.preventDefault();

@@ -371,3 +371,16 @@ discriminato da `ok`. Nessun risultato parziale viene applicato.
 Il PGN distingue dichiarazioni di risultato da esiti forzati dalla posizione.
 Le limitazioni e la conservazione semantica dei dati sono descritte nella guida
 M1. Nessun campo di spiegazione, valutazione o suggerimento viene simulato.
+
+## Consolidamento dei confini M1.1
+
+`GameSession.identity()` include ora `session_id`, `game_id: null` e `node_id`
+oltre a revisione, chiave e contesto. Una sessione nuova ha un ID opaco distinto,
+anche se la posizione è identica; hash e revisione sono catturati prima dell'await.
+Non esiste ancora persistenza o integrazione motore M2.
+
+Nodi e collezioni annidate, stato terminale e notazione in cache sono immutabili
+anche a runtime. Il DTO del Worker non permette di modificare indirettamente lo
+stato autorevole della sessione. Le callback della scacchiera sono stabili e il
+componente è memorizzato; digitare nel campo SAN non aggiorna il DOM della tavola.
+Listener diagnostici e istanze Chessground seguono il montaggio/smontaggio React.

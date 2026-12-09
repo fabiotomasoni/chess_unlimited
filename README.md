@@ -44,3 +44,8 @@ Lo storico originale resta bloccato per la pubblicazione. Una copia sanitizzata
 pubblicazione o riscrittura distruttiva viene eseguita automaticamente.
 Il codice è GPL-3.0-or-later; le licenze e attribuzioni upstream sono conservate
 in `third_party`. Nessuna dipendenza aggiunta in M1.
+
+Il consolidamento M1.1 e i fallback consentiti sono descritti in
+[Verifiche autonome](docs/08-validation.md). Gli esiti aggiornati sono nel
+[report M1.1](benchmarks/reports/m1-1/report.md). Le prove DOM non sostituiscono
+la matrice E2E; il suo blocco mantiene M1 PARTIAL.

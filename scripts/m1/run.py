@@ -17,7 +17,7 @@ parser.add_argument('--browser',action='store_true',help='Also run the full real
 args=parser.parse_args()
 private=ROOT/'.cache/m1';private.mkdir(parents=True,exist_ok=True)
 env=os.environ.copy();env['PATH']=str(ROOT/'.toolchain/node/bin')+os.pathsep+env.get('PATH','')
-env['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.cache/playwright')
+env.setdefault('PLAYWRIGHT_BROWSERS_PATH',str(ROOT/'.cache/playwright'))
 python=ROOT/('.venv/Scripts/python.exe' if os.name=='nt' else '.venv/bin/python')
 if not python.exists(): python=Path(sys.executable)
 steps=[]
@@ -34,12 +34,11 @@ def run(name,cmd,timeout=120):
     steps.append({'name':name,'status':status})
     print(name+': '+steps[-1]['status'],flush=True)
     return ok
-run('python',[python,'-m','pytest','-q','tests/m0','tests/privacy','tests/m1'])
-run('node',[shutil.which('node',path=env['PATH']),'--test','tests/m0/*.test.ts','tests/m1/*.test.ts'])
-# Node expands test globs directly; no shell or personal environment dump.
-run('build',[shutil.which('npm',path=env['PATH']),'run','build'])
 run('assets',[shutil.which('node',path=env['PATH']),'scripts/m0/assets.mjs'])
 run('licenses',[python,'scripts/m0/licenses.py'])
+run('build',[shutil.which('npm',path=env['PATH']),'run','build'])
+run('python',[python,'-m','pytest','-q','tests/m0','tests/privacy','tests/m1'])
+run('node',[shutil.which('node',path=env['PATH']),'--test','tests/m0/*.test.ts','tests/m1/*.test.ts'])
 if args.browser and all(x['status']=='PASS' for x in steps):
     server=None
     try:
@@ -53,7 +52,7 @@ if args.browser and all(x['status']=='PASS' for x in steps):
                 except OSError:
                     if server.poll() is not None:raise RuntimeError('LOCAL_SERVER_BLOCKED')
                     time.sleep(.1)
-            run('browser',[shutil.which('node',path=env['PATH']),'scripts/m1/browser.mjs','--base',base],180)
+            run('browser',[shutil.which('node',path=env['PATH']),'scripts/m1/browser.mjs','--base',base],300)
     except (OSError,RuntimeError):steps.append({'name':'browser','status':'BLOCKED'})
     finally:
         if server:server.terminate();server.wait(timeout=10)

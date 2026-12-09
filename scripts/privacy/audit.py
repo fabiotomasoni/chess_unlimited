@@ -36,7 +36,7 @@ def public_files(repo: Path = ROOT):
     if result.returncode == 0:
         return sorted({Path(os.fsdecode(raw)) for raw in result.stdout.split(b'\0') if raw and (repo / os.fsdecode(raw)).is_file()})
     # A source archive intentionally has no Git directory.
-    roots = {'apps', 'scripts', 'tests', 'docs', 'third_party', 'benchmarks', '.githooks'}
+    roots = {'apps', 'scripts', 'tests', 'docs', 'third_party', 'benchmarks', '.githooks', '.github'}
     files = []
     for path in repo.rglob('*'):
         rel = path.relative_to(repo)

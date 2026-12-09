@@ -1,0 +1,251 @@
+{
+  "kind": "DOM_INTEGRATION_SYNTHETIC_INPUT",
+  "capture": "Final DOM output read through managed browser; desktop and mobile independently executed.",
+  "runs": {
+    "desktop": {
+      "viewport": [
+        1400,
+        1050
+      ],
+      "rows": [
+        {
+          "name": "initial-local-pieces-palette",
+          "status": "PASS"
+        },
+        {
+          "name": "mouse-click-illegal-and-legal",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "synthetic-mouse-drag",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "synthetic-touch-taps",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "orientation-click-and-coordinates",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-Q",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-R",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-B",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-N",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-cancel",
+          "status": "PASS"
+        },
+        {
+          "name": "history-live-branch-pgn",
+          "status": "PASS"
+        },
+        {
+          "name": "pgn-comments-headers-nags-variations",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid-pgn-atomic",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid-fen-atomic",
+          "status": "PASS"
+        },
+        {
+          "name": "fen-export-roundtrip",
+          "status": "PASS"
+        },
+        {
+          "name": "annotation-root-roundtrip",
+          "status": "PASS"
+        },
+        {
+          "name": "terminal-checkmate-stalemate-75",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-no-overflow",
+          "status": "PASS"
+        },
+        {
+          "name": "move-field-typing-keeps-board-dom-stable",
+          "status": "PASS"
+        },
+        {
+          "name": "20-mount-worker-export-dispose-cycles",
+          "status": "PASS"
+        },
+        {
+          "name": "no-errors-no-off-origin-resources",
+          "status": "PASS"
+        }
+      ],
+      "errors": 0
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "rows": [
+        {
+          "name": "initial-local-pieces-palette",
+          "status": "PASS"
+        },
+        {
+          "name": "mouse-click-illegal-and-legal",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "synthetic-mouse-drag",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "synthetic-touch-taps",
+          "status": "BLOCKED",
+          "reason": "TRUSTED_BROWSER_INPUT_REQUIRED"
+        },
+        {
+          "name": "orientation-click-and-coordinates",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-Q",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-R",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-B",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-N",
+          "status": "PASS"
+        },
+        {
+          "name": "promotion-cancel",
+          "status": "PASS"
+        },
+        {
+          "name": "history-live-branch-pgn",
+          "status": "PASS"
+        },
+        {
+          "name": "pgn-comments-headers-nags-variations",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid-pgn-atomic",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid-fen-atomic",
+          "status": "PASS"
+        },
+        {
+          "name": "fen-export-roundtrip",
+          "status": "PASS"
+        },
+        {
+          "name": "annotation-root-roundtrip",
+          "status": "PASS"
+        },
+        {
+          "name": "terminal-checkmate-stalemate-75",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-no-overflow",
+          "status": "PASS"
+        },
+        {
+          "name": "move-field-typing-keeps-board-dom-stable",
+          "status": "PASS"
+        },
+        {
+          "name": "20-mount-worker-export-dispose-cycles",
+          "status": "PASS"
+        },
+        {
+          "name": "no-errors-no-off-origin-resources",
+          "status": "PASS"
+        }
+      ],
+      "errors": 0
+    }
+  },
+  "native_input": {
+    "desktop_drag": "PASS",
+    "mobile_click": "PASS",
+    "promotion_Q_R_B_N": "PASS",
+    "download_keyboard_focus": "PASS",
+    "mobile_mouse_drag": "NOT_VALIDATED",
+    "trusted_touch": "BLOCKED",
+    "flows": [
+      {
+        "name": "history-live-undo-branches",
+        "status": "PASS"
+      },
+      {
+        "name": "pgn-headers-comments-nags-rav",
+        "status": "PASS"
+      },
+      {
+        "name": "invalid-pgn-atomic",
+        "status": "PASS"
+      },
+      {
+        "name": "invalid-fen-atomic",
+        "status": "PASS"
+      },
+      {
+        "name": "fen-roundtrip-and-annotations",
+        "status": "PASS"
+      },
+      {
+        "name": "castling-enpassant",
+        "status": "PASS"
+      },
+      {
+        "name": "mate-stalemate-75",
+        "status": "PASS"
+      },
+      {
+        "name": "draw-claim-threefold",
+        "status": "PASS"
+      }
+    ],
+    "soak": {
+      "roundtrips": 60,
+      "batches": 4,
+      "roundtrips_per_batch": 15,
+      "status": "PASS",
+      "final_boards": 1,
+      "observed_js_errors": 0,
+      "observed_off_origin_requests": 0,
+      "observed_move_frames": 127,
+      "observed_input_frames": 537
+    }
+  }
+}

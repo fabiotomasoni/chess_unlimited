@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { memo, useLayoutEffect, useRef, useState } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import type { Key } from '@lichess-org/chessground/types';
 import type { Square } from 'chess.js';
 import type { GameSession, Shape, Snapshot } from '../../domain/game.ts';
 const names: Record<string, string> = { k: 're', q: 'donna', r: 'torre', b: 'alfiere', n: 'cavallo', p: 'pedone' };
-export function Board({ session, snapshot, orientation, disabled, onMove, onShapes }: {
+export const Board = memo(function Board({ session, snapshot, orientation, disabled, onMove, onShapes }: {
     session: GameSession;
     snapshot: Snapshot;
     orientation: 'white' | 'black';
@@ -68,4 +68,4 @@ export function Board({ session, snapshot, orientation, disabled, onMove, onShap
         }))}
     </div>
   </div>;
-}
+});

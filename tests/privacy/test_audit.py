@@ -104,3 +104,12 @@ def test_staged_metadata_file_is_rejected_even_when_deleted_in_worktree(tmp_path
     command(repo,'add','-f','.DS_Store');metadata.unlink()
     result=gate.audit(repo)
     assert any(x['scope']=='index' and x['category']=='PRIVATE_INDEX_FILE' for x in result['findings'])
+
+
+def test_source_snapshot_without_git_includes_ci_workflow_in_audit(tmp_path):
+    workflow=tmp_path/'.github/workflows/validate.yml'
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text('name: portable-validation\n')
+    assert Path('.github/workflows/validate.yml') in gate.public_files(tmp_path)
+    workflow.write_text(leak())
+    assert gate.audit(tmp_path)['current_tree']=='FAIL'

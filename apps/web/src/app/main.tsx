@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { createRoot } from 'react-dom/client';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Square } from 'chess.js';
 import { GameSession, type Claim, type Study, type Shape } from '../domain/game.ts';
 import { Board } from '../features/board/Board.tsx';
@@ -7,50 +6,16 @@ import { Modal } from '../features/game/Modal.tsx';
 import { taskWorker } from '../features/game/worker.ts';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import './style.css';
-type Metrics = {
-    load_frame_ms: number | null;
-    input_frame_ms: number[];
-    move_frame_ms: number[];
-    navigation_frame_ms: number[];
-};
-declare global {
-    interface Window {
-        __M1_METRICS__?: Metrics;
-    }
-}
-const metrics: Metrics = { load_frame_ms: null, input_frame_ms: [], move_frame_ms: [], navigation_frame_ms: [] };
-window.__M1_METRICS__ = metrics;
-// Opt-in DOM diagnostics for browser benchmarks; no telemetry or host inventory.
-const diagnostics = new URLSearchParams(location.search).has('m1-metrics') ? document.createElement('output') : null;
-if (diagnostics) {
-    diagnostics.id = 'm1-metrics';
-    diagnostics.hidden = true;
-    document.body.append(diagnostics);
-}
-let scriptErrors = 0;
-function publishMetrics() {
-    if (!diagnostics)
-        return;
-    const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
-    diagnostics.textContent = JSON.stringify({ ...metrics, script_errors: scriptErrors,
-        off_origin_requests: resources.filter(e => !e.name.startsWith(location.origin + '/') && !/^(data:|blob:)/.test(e.name)).length });
-}
-window.addEventListener('error', () => { scriptErrors++; publishMetrics(); });
-window.addEventListener('unhandledrejection', () => { scriptErrors++; publishMetrics(); });
-for (const type of ['pointerup', 'keydown'])
-    document.addEventListener(type, () => {
-        const start = performance.now();
-        requestAnimationFrame(() => { if (metrics.input_frame_ms.length < 5000)
-            metrics.input_frame_ms.push(performance.now() - start); publishMetrics(); });
-    }, true);
+import {metrics,installMetrics,publishMetrics} from './metrics.ts';
 function Icon({ name }: {
     name: string;
 }) {
     const paths: Record<string, string> = { back: 'm14 5-7 7 7 7', next: 'm10 5 7 7-7 7', first: 'M6 5v14m12-14-7 7 7 7', last: 'M18 5v14M6 5l7 7-7 7', flip: 'M4 8h16l-4-4M20 16H4l4 4', undo: 'M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12', download: 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4', upload: 'M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4', new: 'M12 5v14M5 12h14', lock: 'M6 10h12v11H6zM8 10V6a4 4 0 0 1 8 0v4' };
     return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name] ?? paths.new}/></svg>;
 }
-function App() {
-    useLayoutEffect(() => { requestAnimationFrame(() => { metrics.load_frame_ms = performance.now(); publishMetrics(); }); }, []);
+export function App() {
+    useLayoutEffect(installMetrics, []);
+    useLayoutEffect(() => { const frame=requestAnimationFrame(() => { metrics.load_frame_ms = performance.now(); publishMetrics(); }); return()=>cancelAnimationFrame(frame); }, []);
     const [session, setSession] = useState(() => new GameSession());
     const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
     const [orientation, setOrientation] = useState<'white' | 'black'>('white'), [modal, setModal] = useState<'import' | 'export' | 'promotion' | 'claim' | null>(null);
@@ -93,8 +58,9 @@ function App() {
     useLayoutEffect(() => {
         const timing = pending.current;
         pending.current = null;
+        let frame:number|undefined;
         if (timing)
-            requestAnimationFrame(() => { const values = metrics[timing.kind === 'move' ? 'move_frame_ms' : 'navigation_frame_ms']; if (values.length < 5000)
+            frame=requestAnimationFrame(() => { const values = metrics[timing.kind === 'move' ? 'move_frame_ms' : 'navigation_frame_ms']; if (values.length < 5000)
                 values.push(performance.now() - timing.start); publishMetrics(); });
         const selected = list.current?.querySelector<HTMLElement>('[aria-current="step"]');
         if (selected && list.current) {
@@ -104,9 +70,10 @@ function App() {
             else if (top + selected.offsetHeight > list.current.scrollTop + list.current.clientHeight)
                 list.current.scrollTop = top - list.current.clientHeight + selected.offsetHeight;
         }
+        return()=>{if(frame!==undefined)cancelAnimationFrame(frame);};
     }, [snapshot.revision]);
     function close() { worker.current?.terminate(); worker.current = null; setBusy(false); setModal(null); setPromotion(null); setError(''); }
-    function act(fn: () => void, category: 'move' | 'navigation' = 'navigation') {
+    const act = useCallback((fn: () => void, category: 'move' | 'navigation' = 'navigation') => {
         pending.current = { kind: category, start: performance.now() };
         setError('');
         setNotice('');
@@ -117,8 +84,8 @@ function App() {
             pending.current = null;
             setError(e instanceof Error ? e.message : 'Operazione non riuscita.');
         }
-    }
-    function move(from: string, to: string, piece?: string) {
+    }, []);
+    const move = useCallback((from: string, to: string, piece?: string) => {
         const candidates = session.legalMoves().filter(m => m.from === from && m.to === to);
         if (candidates.some(m => m.promotion) && !piece) {
             setPromotion({ from, to, color: session.turn() });
@@ -130,8 +97,8 @@ function App() {
             setModal(null);
             setPromotion(null);
         }
-    }
-    function shapes(value: Shape[]) { session.annotate(snapshot.view, { shapes: value }); }
+    }, [session,act]);
+    const shapes = useCallback((value: Shape[]) => { session.annotate(snapshot.view, { shapes: value }); },[session,snapshot.view]);
     function replace(next: GameSession) { setBackup(session); setSession(next); setMoveText(''); setNotice('Studio caricato. La sessione precedente è ripristinabile.'); close(); }
     function load() {
         if (!text.trim()) {
@@ -250,4 +217,3 @@ function App() {
   {modal === 'claim' && <Modal title="Verifica della patta" onClose={close}>{!claimOptions.length ? <p>Nessuna patta reclamabile verificata in questa posizione. Le patte automatiche vengono riconosciute senza richiesta.</p> : <><p>Le 50 mosse e la terza ripetizione richiedono un reclamo. Scegli una richiesta verificata:</p><div className="claim-options">{claimOptions.map((claim, i) => <button key={i} onClick={() => { act(() => session.claimDraw(claim), 'move'); close(); }}>{claim.reason === 'threefold' ? 'Terza ripetizione' : '50 mosse'}{claim.intended ? ` · dichiarando ${claim.intended}` : ' · posizione attuale'}</button>)}</div></>}</Modal>}
   </>;
 }
-createRoot(document.getElementById('root')!).render(<App />);

@@ -123,3 +123,25 @@ test('manual arrows and circles on the initial position survive PGN round-trip',
  const g=new GameSession();g.annotate('root',{shapes:[{orig:'e2',dest:'e4',brush:'green'},{orig:'d4',brush:'red'}]});
  const text=exportPgn(g),b=importPgn(text);assert.match(text,/%cal Ge2e4/);assert.deepEqual(b.node('root').shapes,g.node('root').shapes);
 });
+
+test('public nodes, cached status and notation cannot mutate authoritative state',()=>{
+ const g=new GameSession();g.play('e4');g.annotate(g.node().id,{shapes:[{orig:'e2',dest:'e4',brush:'green'}],nags:[1]});
+ const before=g.serialize();
+ assert.throws(()=>{(g.node().children as string[]).push('invalid');});
+ assert.throws(()=>{(g.node().shapes[0] as {orig:string}).orig='a1';});
+ assert.throws(()=>{(g.status() as {terminal:boolean}).terminal=true;});
+ assert.throws(()=>{(g.line() as unknown[]).pop();});
+ assert.deepEqual(g.serialize(),before);assert.equal(g.legalMoves().length,20);
+ const dto=g.serialize();dto.nodes=[];assert.equal(g.size,2);
+});
+test('session identity separates identical games and captures revision before hashing',async()=>{
+ const a=new GameSession(),b=new GameSession();const pending=a.identity();a.play('e4');
+ const old=await pending,other=await b.identity(),current=await a.identity();
+ assert.notEqual(old.session_id,other.session_id);assert.equal(old.position_key,other.position_key);
+ assert.equal(old.revision,0);assert.equal(old.node_id,'root');assert.equal(current.revision,1);
+ assert.equal(old.session_id,current.session_id);assert.notEqual(old.position_key,current.position_key);
+});
+test('subscription cleanup is idempotent and detached listeners receive no update',()=>{
+ const game=new GameSession();let calls=0;const listener=()=>calls++;const off=game.subscribe(listener);
+ game.play('e4');assert.equal(calls,1);off();off();game.play('e5');assert.equal(calls,1);
+});

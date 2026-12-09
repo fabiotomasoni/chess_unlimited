@@ -96,3 +96,12 @@ e idoneità alla pubblicazione, elenca funzionalità, file, dipendenze, test,
 verifiche visive, misure, regressioni, problemi corretti, privacy e storico,
 limiti, blocchi e stato di ogni criterio. Proporre un titolo Conventional Commits.
 Non procedere alla milestone successiva senza approvazione.
+
+## Protocollo di consolidamento
+
+Usare `docs/08-validation.md` per le verifiche future. Distinguere input browser
+attendibile da eventi DOM sintetici. Non abilitare `trustAllEvents` per eludere
+il controllo di Chessground. Conservare separatamente implementazione funzionale,
+validazione E2E e idoneità privacy. Verificare build e test anche dal checkout
+sanitizzato con dipendenze locali separate. Nessun workflow predisposto è un test
+superato prima della sua esecuzione effettiva.
