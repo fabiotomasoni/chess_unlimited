@@ -10,9 +10,15 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test tests/m0/*.test.ts",
+    "test": "node --test tests/m0/*.test.ts tests/m1/*.test.ts",
     "bench:browser": "node scripts/m0/browser.mjs",
-    "assets": "node scripts/m0/assets.mjs"
+    "assets": "node scripts/m0/assets.mjs",
+    "test:m1": "node --test tests/m1/*.test.ts",
+    "test:e2e": "node scripts/m1/browser.mjs",
+    "privacy": "node scripts/privacy/gate.mjs",
+    "privacy:release": "node scripts/privacy/gate.mjs --strict",
+    "prebuild": "node scripts/privacy/gate.mjs",
+    "postbuild": "node scripts/privacy/gate.mjs"
   },
   "dependencies": {
     "@lichess-org/chessground": "10.1.1",

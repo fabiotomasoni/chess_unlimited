@@ -1,0 +1,18 @@
+{
+  "status": "PARTIAL",
+  "node": {
+    "passed": 99,
+    "failed": 0
+  },
+  "python": {
+    "passed": 30,
+    "failed": 0
+  },
+  "build": "PASS",
+  "assets": "PASS",
+  "licenses": "PASS",
+  "browser_cli": "BLOCKED",
+  "native_browser_checks": "Executed; see report for exact scope",
+  "publication_original": "BLOCKED",
+  "publication_sanitized_copy": "PASS"
+}

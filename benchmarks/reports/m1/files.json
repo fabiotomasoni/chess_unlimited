@@ -1,0 +1,188 @@
+{
+  "files": [
+    {
+      "status": "modified",
+      "file": ".gitignore"
+    },
+    {
+      "status": "modified",
+      "file": "README.md"
+    },
+    {
+      "status": "modified",
+      "file": "apps/web/index.html"
+    },
+    {
+      "status": "modified",
+      "file": "docs/01-architecture.md"
+    },
+    {
+      "status": "modified",
+      "file": "docs/02-contracts.md"
+    },
+    {
+      "status": "modified",
+      "file": "docs/03-roadmap.md"
+    },
+    {
+      "status": "modified",
+      "file": "docs/04-sources.md"
+    },
+    {
+      "status": "modified",
+      "file": "package.json"
+    },
+    {
+      "status": "modified",
+      "file": "scripts/m0/browser.mjs"
+    },
+    {
+      "status": "modified",
+      "file": "scripts/m0/privacy.py"
+    },
+    {
+      "status": "modified",
+      "file": "tsconfig.json"
+    },
+    {
+      "status": "modified",
+      "file": "vite.config.ts"
+    },
+    {
+      "status": "created",
+      "file": ".githooks/pre-commit"
+    },
+    {
+      "status": "created",
+      "file": "AGENTS.md"
+    },
+    {
+      "status": "created",
+      "file": "apps/backend/src/chess_coach/__init__.py"
+    },
+    {
+      "status": "created",
+      "file": "apps/backend/src/chess_coach/app.py"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/m0.html"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/app/main.tsx"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/app/style.css"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/domain/game.ts"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/domain/pgn.ts"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/domain/position.ts"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/features/board/Board.tsx"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/features/game/Modal.tsx"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/features/game/pgn.worker.ts"
+    },
+    {
+      "status": "created",
+      "file": "apps/web/src/features/game/worker.ts"
+    },
+    {
+      "status": "created",
+      "file": "benchmarks/reports/m1/checks.json"
+    },
+    {
+      "status": "created",
+      "file": "benchmarks/reports/m1/files.json"
+    },
+    {
+      "status": "created",
+      "file": "benchmarks/reports/m1/measurements.json"
+    },
+    {
+      "status": "created",
+      "file": "benchmarks/reports/m1/privacy.json"
+    },
+    {
+      "status": "created",
+      "file": "benchmarks/reports/m1/report.md"
+    },
+    {
+      "status": "created",
+      "file": "docs/06-m1-guide.md"
+    },
+    {
+      "status": "created",
+      "file": "docs/07-privacy.md"
+    },
+    {
+      "status": "created",
+      "file": "scripts/m1/browser.mjs"
+    },
+    {
+      "status": "created",
+      "file": "scripts/m1/domain-bench.ts"
+    },
+    {
+      "status": "created",
+      "file": "scripts/m1/run.py"
+    },
+    {
+      "status": "created",
+      "file": "scripts/privacy/__init__.py"
+    },
+    {
+      "status": "created",
+      "file": "scripts/privacy/audit.py"
+    },
+    {
+      "status": "created",
+      "file": "scripts/privacy/commit.py"
+    },
+    {
+      "status": "created",
+      "file": "scripts/privacy/gate.mjs"
+    },
+    {
+      "status": "created",
+      "file": "scripts/privacy/sanitize.py"
+    },
+    {
+      "status": "created",
+      "file": "tests/m1/game.test.ts"
+    },
+    {
+      "status": "created",
+      "file": "tests/m1/long-game.test.ts"
+    },
+    {
+      "status": "created",
+      "file": "tests/m1/long-study.ts"
+    },
+    {
+      "status": "created",
+      "file": "tests/m1/test_server.py"
+    },
+    {
+      "status": "created",
+      "file": "tests/privacy/test_audit.py"
+    }
+  ]
+}
