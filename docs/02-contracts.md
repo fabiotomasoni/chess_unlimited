@@ -347,3 +347,27 @@ I test dei contratti devono coprire round-trip JS/Python, campi extra, payload
 troppo grandi, hash incoerenti, replay illegale, rank incompleti, inversione
 dei bound e mancata disponibilità del tag esatto. Le proprietà di prestazione
 e le soglie operative sono definite nella [roadmap](03-roadmap.md).
+
+## Contratto di stato M1
+
+`GameSession` è l'unico proprietario delle mosse validate. Lo snapshot
+immutabile contiene `revision`, `treeRevision`, `rootFen`, `historyComplete`,
+`view` e `live`. Ogni navigazione rilevante incrementa la revisione; una modifica
+all'albero incrementa anche `treeRevision`. La sessione espone la sottoscrizione
+per `useSyncExternalStore`. I nodi hanno ID locali alla sessione e non
+sostituiscono `position_key`.
+
+L'identità asincrona cattura revisione e contesto prima del calcolo SHA-256;
+non associa un hash vecchio a una revisione nuova. Il payload segue il contratto
+M0: variante standard, FEN radice, percorso UCI completo, storico completo o
+incompleto, FEN completo corrente. Il FEN da solo non identifica le ripetizioni.
+
+`Study` versione 1 è un DTO interno fra Worker e UI: nodi, radice, cursore,
+endpoint, intestazioni, risultati dichiarati e reclami. Non è un formato JSON
+importabile dall'utente. Il Worker riceve `{kind:'pgn'|'fen',text}` oppure
+`{kind:'export',study,mode:'study'|'current'}` e risponde con un risultato
+discriminato da `ok`. Nessun risultato parziale viene applicato.
+
+Il PGN distingue dichiarazioni di risultato da esiti forzati dalla posizione.
+Le limitazioni e la conservazione semantica dei dati sono descritte nella guida
+M1. Nessun campo di spiegazione, valutazione o suggerimento viene simulato.

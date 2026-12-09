@@ -2,14 +2,14 @@
 
 Ogni incremento consegna un comportamento completo e verificabile. Nessuna
 scadenza o latenza viene promessa prima del preflight e dei benchmark. Questa
-prima consegna definisce le fondamenta approvate. M0 è in validazione; gli
-incrementi successivi richiedono le rispettive verifiche e approvazioni.
+prima consegna definisce le fondamenta approvate. M0 è approvata. M1 è implementata con verifiche residue esplicite nel report;
+M2 non è avviata e richiede nuova approvazione.
 
 ## 1. Incrementi e dipendenze
 
 | Fase | Risultato concreto | Dipende da | Criteri di uscita |
 | --- | --- | --- | --- |
-| M0 — Ambiente e prove tecniche | Toolchain fissata, inferenza Gemma locale, piccola prova UCI WASM, baseline hardware | Documentazione delle fondamenta | Build frontend minima eseguibile; dipendenze Python importabili; tag esatto caricato; JSON e streaming provati; Worker stoppabile; RAM e versioni registrate |
+| M0 — Ambiente e prove tecniche | Toolchain fissata, inferenza Gemma locale, piccola prova UCI WASM, baseline motori anonimizzata | Documentazione delle fondamenta | Build frontend minima eseguibile; dipendenze Python importabili; tag esatto caricato; JSON e streaming provati; Worker stoppabile; prestazioni e versioni registrate senza dati del dispositivo |
 | M1 — Partita e tavola | React, Chessground, Chess.js, SVG classici, FEN/PGN, navigazione | M0 | Mosse e promozioni corrette; tutti i test regole; palette esatta; nessuna mossa illegale applicata; import/export coerente; interazione mobile e tastiera |
 | M2 — Motore e gioco | Stockfish Worker, avversario computer, barra, MultiPV, progressione, cache e cancellazione | M1 | PV tutte legali; POV corretto; niente risultati obsoleti; forza configurata realmente; UI reattiva durante ricerca; arresto/riavvio verificati |
 | M3a — Comprensione verificabile | Backend Python, contratti, SQLite, primi rilevatori, classificazione, commenti deterministici | M2 | Replay incrociato; evidenze riproducibili; tattiche distinte da euristiche; confronti migliore/giocata comparabili; dati recuperati dopo riavvio |
@@ -75,7 +75,7 @@ una certezza. I casi sconosciuti diventano nuove fixture con revisione umana.
 ## 4. Strategia dei test
 
 - **Unitari:** identità/hash, score/bound, parser UCI, predicati tattici, renderer,
-  cache e policy di classificazione. Vitest per TypeScript, pytest per Python.
+  cache e policy di classificazione. Node test runner per TypeScript, pytest per Python, come fissato in M0.
 - **Conformità:** stesso corpus fra Chess.js e python-chess, inclusi FEN con
   en passant e contesti di ripetizione. Gli scarti bloccano la release.
 - **Integrazione:** Worker reale, API, database temporaneo e Ollama locale
@@ -95,8 +95,8 @@ Gemma e i benchmark hardware sono locali, riproducibili e distinti dalla CI.
 
 ## 5. Protocollo dei benchmark
 
-**Nessun benchmark applicativo è stato eseguito in questa fase.** Si fissano qui
-metodo e obiettivi iniziali, da rivedere con i dati M0 senza occultare gli scarti.
+I report M0 e M1 conservano le misure effettive anonimizzate. Le soglie
+seguenti sono obiettivi progettuali, non risultati automaticamente acquisiti.
 
 Preparare almeno 60 posizioni con provenienza riutilizzabile: aperture, tattiche,
 posizioni calme, re esposto, promozioni, finali, situazioni terminali e contesti
@@ -104,7 +104,7 @@ di ripetizione. Tenere un insieme separato di validazione per evitare di
 calibrare tutte le soglie sugli stessi esempi. Aggiungere partite brevi e lunghe
 per la revisione batch, con input e ordine fissati.
 
-Registrare sistema, CPU/RAM, browser, alimentazione, versione/digest WASM/NNUE,
+Registrare pubblicamente solo metodo, campioni, versione/digest WASM/NNUE,
 thread/hash, MultiPV, opzioni di forza, digest Gemma, quantizzazione dichiarata,
 contesto, prompt, limiti token e concorrenza. Separare:
 
@@ -122,7 +122,7 @@ non svuotano arbitrariamente cache di sistema o dati personali.
 
 | Metrica | Come si misura | Obiettivo iniziale, non risultato |
 | --- | --- | --- |
-| Commit interazione → frame aggiornato | Performance marks e browser trace | p95 ≤ 100 ms sull'hardware di riferimento M0 |
+| Commit interazione → frame aggiornato | Performance marks e browser trace | p95 ≤ 100 ms nel protocollo di prova dichiarato |
 | Long task UI durante ricerca | PerformanceObserver e trace | Nessun task ≥ 50 ms attribuibile al calcolo motore nel main thread |
 | Prima valutazione legale disponibile | Da mossa applicata a snapshot valida | Baseline misurata; soglia concordata dopo M0, distinguendo cold/warm |
 | Approfondimento | Tempo/nodi/profondità e stabilità del bestmove | Budget iniziali sperimentali, nessuna profondità minima universale |
@@ -168,3 +168,12 @@ Le scelte aperte non modificano le tecnologie approvate: riguardano versioni,
 build e budget misurabili. La licenza del codice è GPL-3.0-or-later; il packaging
 si verifica prima di distribuire. Nessun servizio a pagamento o account cloud
 è un requisito di implementazione.
+
+## Stato della consegna M1
+
+La guida operativa è in `06-m1-guide.md`, il controllo privacy in
+`07-privacy.md` e l'esito con tutte le prove in
+`../benchmarks/reports/m1/report.md`. Le verifiche browser automatizzate bloccate
+non sono equiparate alle prove UI realmente effettuate nel browser integrato.
+La pubblicazione dello storico originale è bloccata; è prevista una copia
+sanitizzata distinta, senza alcuna riscrittura o push automatico.

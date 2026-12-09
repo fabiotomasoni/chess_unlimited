@@ -1,58 +1,46 @@
-# AI Chess Coach — Scacchi
+# AI Chess Coach
 
-Istruttore di scacchi gratuito e locale. Stack vincolante: React, TypeScript,
-Chessground, Chess.js, Stockfish WebAssembly in Web Worker, Python, SQLite e
-Ollama con il solo modello `gemma4:12b`.
+Studio scacchistico locale e gratuito. M1 introduce una scacchiera interattiva
+con regole Chess.js, navigazione con varianti, annotazioni e PGN/FEN. L'analisi
+Stockfish e l'istruttore Gemma non sono ancora attivi nell'interfaccia.
 
-## Stato: validazione tecnologica M0
+React, TypeScript, Chessground e gli SVG classici funzionano con risorse locali.
+Il backend Python serve la build; nessun servizio cloud è richiesto. SQLite,
+Stockfish WASM in Worker e Ollama `gemma4:12b` restano i componenti approvati per
+le integrazioni successive.
 
-Le fondamenta sono approvate. M0 aggiunge toolchain locale, laboratorio
-diagnostico, test di compatibilità e script di benchmark reali. Lo stato delle
-misurazioni è dichiarato nel report generato; un test non eseguito non è un PASS.
-Il laboratorio non è ancora l'applicazione destinata al giocatore.
-
-| Documento | Contenuto |
-| --- | --- |
-| [Ambiente](docs/00-environment.md) | Verifiche effettive e prerequisiti ancora da risolvere |
-| [Architettura](docs/01-architecture.md) | Responsabilità, flussi, correttezza, risorse, UI e persistenza |
-| [Contratti](docs/02-contracts.md) | Identità delle posizioni, protocollo Worker/API e modelli di dominio |
-| [Roadmap](docs/03-roadmap.md) | Incrementi, rischi, benchmark e criteri di accettazione |
-| [Fonti](docs/04-sources.md) | Documentazione primaria e vincoli delle dipendenze |
-| [Guida M0](docs/05-m0-guide.md) | Setup, benchmark, riproducibilità e privacy |
-| [Report M0](benchmarks/reports/latest/report.md) | Ultimo risultato effettivo, senza dati identificativi del dispositivo |
-
-## Decisioni principali
-
-- La mossa è validata da Chess.js prima di aggiornare la partita.
-- Stockfish calcola nel Worker; l'interfaccia riceve risultati progressivi senza
-  attendere Python o Gemma.
-- Python verifica le linee e riconosce motivi tattici/strategici strutturati.
-- Gemma sceglie e organizza spiegazioni fondate sulle evidenze; il testo concreto
-  passa da una rappresentazione verificabile prima della pubblicazione.
-- SQLite conserva partite, analisi, evidenze, errori ricorrenti ed esercizi.
-- Ogni risultato è associato a posizione, storico, revisione e versione dei motori.
-
-L'applicazione sarà destinata a gioco contro il computer, studio, esercizi e
-revisione di partite concluse. Non sono previste integrazioni di assistenza a
-partite competitive online.
-
-Per preparare l'ambiente ed eseguire M0 dalla cartella del progetto:
+Dalla radice del progetto, con toolchain e ambiente virtuale attivi:
 
 ```sh
 python3 scripts/m0/bootstrap.py
-python3 scripts/m0/run.py --full
+npm run build
+python3 -m uvicorn chess_coach.app:app --app-dir apps/backend/src --host 127.0.0.1 --port 8767 --no-access-log
 ```
 
-Per verificare il contenuto pubblicabile e produrre uno snapshot senza Git o
-metadati del dispositivo:
+Aprire `http://127.0.0.1:8767`. Lo studio resta in memoria: esportare il PGN per
+conservarlo. Non è prevista assistenza durante partite competitive online.
+
+| Documento | Contenuto |
+| --- | --- |
+| [Guida M1](docs/06-m1-guide.md) | Avvio, interazioni, PGN/FEN, limiti e test |
+| [Report M1](benchmarks/reports/m1/report.md) | Risultati realmente verificati e criteri di accettazione |
+| [Privacy](docs/07-privacy.md) | Gate, hook, copia sanitizzata e blocco della pubblicazione originale |
+| [Architettura](docs/01-architecture.md) | Responsabilità e flussi approvati |
+| [Contratti](docs/02-contracts.md) | Identità di posizione e revisione |
+| [Roadmap](docs/03-roadmap.md) | Milestone e criteri |
+| [Guida M0](docs/05-m0-guide.md) | Toolchain e benchmark motori |
+| [Report M0](benchmarks/reports/latest/report.md) | Baseline motori anonimizzata |
+| [Fonti](docs/04-sources.md) | Documentazione e licenze |
 
 ```sh
-python3 scripts/m0/privacy.py --export
+python3 scripts/m1/run.py
+python3 scripts/m1/run.py --browser
+python3 scripts/privacy/audit.py --strict
+python3 scripts/privacy/sanitize.py
 ```
 
-La documentazione pubblica esclude informazioni personali e del dispositivo.
-La cronologia Git preesistente deve essere controllata separatamente prima di
-pubblicarla. Nessuna funzione M1 viene implementata senza nuova approvazione.
-
-Il codice del progetto è distribuito con licenza GPL-3.0-or-later; le dipendenze
-conservano le rispettive licenze e attribuzioni.
+Lo storico originale resta bloccato per la pubblicazione. Una copia sanitizzata
+è distinta dal repository originale e deve superare il gate strict. Nessuna
+pubblicazione o riscrittura distruttiva viene eseguita automaticamente.
+Il codice è GPL-3.0-or-later; le licenze e attribuzioni upstream sono conservate
+in `third_party`. Nessuna dipendenza aggiunta in M1.

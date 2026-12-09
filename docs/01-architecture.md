@@ -375,3 +375,27 @@ istruzioni e patch per ricostruirla. Non usare il generico link alla versione
 upstream più recente come sostituto della provenienza del binario esatto.
 I pesi non vanno inclusi nel pacchetto del progetto per default; si usa
 l'installazione Ollama locale e se ne registra il digest [S1].
+
+## Implementazione M1
+
+`apps/web/src/domain` contiene lo stato autorevole Chess.js e il parser
+strutturale PGN. `features/board` integra Chessground senza duplicare le regole;
+`features/game` contiene dialoghi e Worker di import/export. `app` compone
+lo studio e le sezioni future esplicitamente indisponibili. Il server statico
+locale Python è in `apps/backend/src/chess_coach`; M1 non implementa API di
+analisi, memoria SQLite o inferenza. Il laboratorio M0 ha un entrypoint separato.
+
+Il modello conserva un albero di mosse con endpoint corrente e cursore di
+visualizzazione distinti. Una navigazione breve usa move/undo, mentre un salto
+lungo ricostruisce da un checkpoint FEN con al massimo 32 mosse di replay.
+Le ripetizioni vengono contabilizzate separatamente lungo l'ascendenza, così
+non dipendono dallo storico interno ridotto del checkpoint Chess.js. Il contesto
+per l'identità conserva comunque radice e sequenza UCI completa. Il pannello
+renderizza una finestra di al massimo 80 semimosse.
+
+Le importazioni pesanti sono isolate nel Worker. Solo un risultato completo
+e valido sostituisce la sessione; la chiusura del dialogo termina il Worker.
+Stockfish e Gemma non sono avviati dall'interfaccia M1. La futura configurazione
+Stockfish è 2 thread, Hash 64 MiB. I dati identificativi dell'ambiente non fanno
+parte dei report pubblici; le direttive P0 di AGENTS prevalgono su precedenti
+indicazioni di inventario diagnostico.

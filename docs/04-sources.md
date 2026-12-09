@@ -20,3 +20,16 @@ M0 acquisisce dipendenze e asset con versioni fissate e conserva attribuzioni,
 hash e sorgenti upstream. I pesi Gemma esistenti non vengono scaricati di nuovo.
 I pezzi Cburnett sono estratti dalla copia inclusa nella distribuzione fissata
 di Chessground. Nessuna dipendenza viene aggiunta per le sole funzionalità future.
+
+## Regole e asset M1
+
+- [FIDE Laws of Chess, articoli 5 e 9](https://handbook.fide.com/chapter/E012023):
+  patte reclamabili/automatiche e precedenza del matto. Non vengono riprodotti
+  lunghi estratti del regolamento.
+- React, React DOM, TypeScript, Chessground e Chess.js mantengono le versioni
+  fissate in M0. M1 non aggiunge dipendenze npm o Python.
+- SVG classici Cburnett: stessi 12 file validati in M0, copie locali e licenze
+  in `third_party/pieces.json` e `third_party/licenses/pieces-LICENSE.txt`.
+- Il codice è GPL-3.0-or-later; Chessground GPL-3.0-or-later è compatibile con
+  questa scelta. React MIT e Chess.js BSD-2-Clause conservano i propri avvisi.
+  I manifest completi delle copie effettive sono in `third_party`.

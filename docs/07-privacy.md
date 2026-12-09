@@ -1,0 +1,73 @@
+# Privacy e pubblicazione
+
+Le direttive permanenti P0 sono in `AGENTS.md`. L'audit non stampa valori
+sensibili, identità, percorsi locali, hash dei commit originali o nomi privati
+dei riferimenti. Identifica categorie e riferimenti neutri; i file problematici
+sono indicati solo quando il loro nome è sicuro.
+
+## Controlli automatici
+
+```sh
+python3 scripts/privacy/audit.py
+python3 scripts/privacy/audit.py --strict
+python3 scripts/privacy/audit.py --export
+python3 scripts/privacy/sanitize.py
+python3 scripts/privacy/commit.py -m "feat: add local chess study"
+```
+
+Il controllo ordinario consente lo sviluppo con storico bloccato, ma fallisce
+per problemi nei file pubblicabili. `--strict` blocca anche lo storico; il wrapper
+di commit aggiunge identità e date neutre limitate al comando. L'hook
+`.githooks/pre-commit` verifica albero, index e identità del commit. Nella copia
+sanitizzata `core.hooksPath` è configurato localmente. Il repository originale
+non viene riconfigurato né riscritto automaticamente; usare il wrapper che
+forza l'hook anche quando la configurazione originale non è scrivibile.
+
+Prebuild e postbuild eseguono il controllo file/artefatti; il gate di release
+`npm run privacy:release` richiede anche lo storico pulito. Questi gate non
+sono sostituibili dal solo `.gitignore`. Come tutti gli hook locali possono
+essere aggirati intenzionalmente: la verifica strict resta obbligatoria sullo
+snapshot effettivamente destinato alla pubblicazione.
+
+Sono analizzati file tracciati, index separato dal working tree, file non
+tracciati potenzialmente pubblicabili, documentazione, lockfile, report, tutti
+gli oggetti Git conservati (compresi gli irraggiungibili), autori/committer/tag,
+date, firme, riferimenti, reflog e configurazione locale. `dist` viene analizzato
+anche se ignorato, incluse source map. Gli archivi passati al comando tramite
+l'API `audit(..., artifacts=[...])` vengono aperti e controllati, insieme a nomi,
+header, metadati e contenuti. L'export sorgente effettua sempre questa verifica
+prima di confermare il risultato.
+
+Symlink, file di sistema, metadati estesi e formati binari/metadati non
+revisionati bloccano il gate. I soli binari WASM ammessi negli artefatti sono i
+byte upstream verificati dai digest nel manifest Stockfish. Le attribuzioni
+legittime dei fornitori nelle licenze non sono identità del proprietario.
+Nessun modello, dipendenza installata, cache o diagnostica viene esportato.
+
+Il rilevamento combina dati identificativi mantenuti soltanto in memoria,
+pattern di percorsi/credenziali e rifiuto dei formati non revisionati. Non è una
+prova matematica dell'assenza di ogni riferimento indiretto o segreto arbitrario:
+nuovi formati e nuove distribuzioni richiedono revisione. Il report dell'audit
+non include i valori che hanno generato un rilievo.
+
+## Storico originale e copia verificabile
+
+L'audit originale rileva due commit con metadati identificativi; un contenuto
+storico di `docs/00-environment.md` conserva anche percorsi personali e
+informazioni ambientali. Un riferimento di ramo e il reflog mantengono
+accessibile lo storico. I report usano etichette C0001/C0002/R0001, non valori
+identificativi. La pubblicazione del repository originale resta BLOCCATA.
+
+`sanitize.py` preserva l'originale e crea sotto `.cache` una nuova copia dei
+soli file verificati, con un nuovo storico di un commit, autore neutro, data
+fissa convenzionale, nessuna firma e nessun remoto. Non preserva lo storico
+precedente: è uno snapshot sorgente nuovo, esplicitamente distinto da una
+riscrittura autorizzata dell'originale. Dopo il commit esegue nuovamente l'audit
+strict. Il puntatore locale è `.cache/sanitized-location.json`; non contiene
+percorsi assoluti. Lo snapshot va rigenerato dopo qualsiasi modifica.
+
+`--export` produce `.cache/public-source.tar.gz` senza Git, con header gzip,
+mtime, UID/GID, nomi autore e metadati tar neutralizzati. L'export non certifica
+lo storico originale e non autorizza alcuna pubblicazione. Non vengono eseguiti
+force push, push o modifiche ai remoti. Una riscrittura dell'originale richiede
+un'autorizzazione distinta.
