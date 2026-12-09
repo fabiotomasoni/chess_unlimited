@@ -1,8 +1,8 @@
 # Architettura tecnica proposta
 
-Stato: progetto delle fondamenta, 9 dicembre 2026. Lo stack richiesto è
-confermato. Le scelte di librerie di supporto sono proposte implementative;
-le versioni esatte saranno fissate dopo M0.
+Stato: fondamenta approvate. Lo stack richiesto è confermato. Le versioni
+implementative sono fissate dalla toolchain M0; le funzionalità applicative
+seguono gli incrementi della roadmap.
 
 ## 1. Confini e responsabilità
 
@@ -52,7 +52,8 @@ Celery, un database vettoriale, Docker o orchestratori esterni.
 
 ## 2. Struttura delle directory pianificata
 
-La tabella definisce i confini futuri; questa fase crea soltanto README e docs.
+La tabella definisce i confini applicativi futuri. Il laboratorio M0 resta
+isolato dai moduli destinati al prodotto.
 
 | Percorso | Responsabilità |
 | --- | --- |
@@ -363,9 +364,9 @@ locale, gioco contro Stockfish ed esame di partite concluse.
 ## 11. Licenze e riproducibilità
 
 Chessground e python-chess dichiarano GPL-3.0-or-later; Stockfish è GPLv3
-[S4, S6, S8]. Si propone GPL-3.0-or-later per il codice del progetto, con verifica
-delle copie esatte prima della distribuzione. Questa fase non aggiunge una
-licenza definitiva al repository. Le licenze degli asset e dei pesi restano
+[S4, S6, S8]. Il codice del progetto adotta GPL-3.0-or-later, come proposto nelle
+fondamenta approvate. Le copie esatte vengono verificate in M0 prima della
+distribuzione. Le licenze degli asset e dei pesi restano
 distinte, senza attribuire loro automaticamente la licenza del codice.
 
 Conservare lockfile, release/commit upstream, hash di JS/WASM/NNUE, termini,

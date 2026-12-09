@@ -1,6 +1,6 @@
 # Contratti tra componenti — proposta v1
 
-Questo documento specifica i contratti da implementare. Gli esempi sono
+Questo documento specifica i contratti approvati da implementare. Gli esempi sono
 descrittivi: non sono endpoint attivi, file TypeScript compilati o schemi già
 generati. La roadmap include i test che renderanno vincolante questa proposta.
 

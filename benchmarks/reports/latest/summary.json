@@ -1,0 +1,7236 @@
+{
+  "status": "PASS",
+  "percentile_method": "linear interpolation at (n-1)*0.95, successful samples only; failures reported separately",
+  "checks": [
+    {
+      "criterion": "Toolchain operativa",
+      "status": "PASS",
+      "evidence": "Node/npm locali, virtualenv e probe SQLite/import reali."
+    },
+    {
+      "criterion": "Gemma risponde attraverso Ollama",
+      "status": "PASS",
+      "evidence": "Tag esatto, cold/warm, schema, stream, errore e ripresa dopo chiusura client."
+    },
+    {
+      "criterion": "Stockfish WASM in Web Worker",
+      "status": "PASS",
+      "evidence": "Entrambe le build, UCI, PV, MultiPV, CP/matto, stop e ricerche consecutive."
+    },
+    {
+      "criterion": "Benchmark realmente eseguiti",
+      "status": "PASS",
+      "evidence": "Minimo 5 ripetizioni; almeno 540 ricerche isolate per la matrice completa."
+    },
+    {
+      "criterion": "Compatibilità dipendenze",
+      "status": "PASS",
+      "evidence": "Compilazione, test ASGI e browser con React/Chessground/Chess.js."
+    },
+    {
+      "criterion": "Licenze documentate",
+      "status": "PASS",
+      "evidence": "Inventari e attribuzioni delle copie effettivamente acquisite."
+    },
+    {
+      "criterion": "Concorrenza valutata",
+      "status": "PASS",
+      "evidence": "Almeno 10 coppie, copertura sovrapposizione delle richieste ≥80%; non equivale a prova GPU."
+    },
+    {
+      "criterion": "Ambiente riproducibile",
+      "status": "PASS",
+      "evidence": "Lock npm, lock Python con hash, Node fissato e ricevuta toolchain."
+    },
+    {
+      "criterion": "Documentazione aggiornata",
+      "status": "PASS",
+      "evidence": "Report automatico, comandi e limitazioni; nessun risultato mancante sostituito con zero."
+    },
+    {
+      "criterion": "Nessun impedimento tecnico per M1",
+      "status": "PASS",
+      "evidence": "Non autorizza l’avvio di M1; richiede approvazione utente."
+    }
+  ],
+  "gemma": [
+    {
+      "phase": "cold",
+      "copies": 1,
+      "attempted": 5,
+      "failed": 0,
+      "schema_passed": 5,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 5,
+        "min": 2345.083916967269,
+        "median": 2424.5152910007164,
+        "p95": 2893.073383590672,
+        "max": 2959.6262919949368
+      },
+      "load_ms": {
+        "n": 5,
+        "min": 1007.648,
+        "median": 1008.390792,
+        "p95": 1500.2294327999998,
+        "max": 1623.188291
+      },
+      "tokens_per_s": {
+        "n": 5,
+        "min": 21.68534416926776,
+        "median": 21.90172951564365,
+        "p95": 22.197829387461564,
+        "max": 22.20820737547539
+      },
+      "total_ms": {
+        "n": 5,
+        "min": 5795.7104169763625,
+        "median": 5865.983167022932,
+        "p95": 6325.909183395561,
+        "max": 6399.395874992479
+      },
+      "prompt_eval_count": {
+        "n": 5,
+        "min": 244.0,
+        "median": 244.0,
+        "p95": 244.0,
+        "max": 244.0
+      }
+    },
+    {
+      "phase": "warmup_excluded",
+      "copies": 1,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 1,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 1,
+        "min": 107.91037499438971,
+        "median": 107.91037499438971,
+        "p95": 107.91037499438971,
+        "max": 107.91037499438971
+      },
+      "load_ms": {
+        "n": 1,
+        "min": 0.6145,
+        "median": 0.6145,
+        "p95": 0.6145,
+        "max": 0.6145
+      },
+      "tokens_per_s": {
+        "n": 1,
+        "min": 22.689393972031155,
+        "median": 22.689393972031155,
+        "p95": 22.689393972031155,
+        "max": 22.689393972031155
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 3483.9258340070955,
+        "median": 3483.9258340070955,
+        "p95": 3483.9258340070955,
+        "max": 3483.9258340070955
+      },
+      "prompt_eval_count": {
+        "n": 1,
+        "min": 244.0,
+        "median": 244.0,
+        "p95": 244.0,
+        "max": 244.0
+      }
+    },
+    {
+      "phase": "warm",
+      "copies": 1,
+      "attempted": 5,
+      "failed": 0,
+      "schema_passed": 5,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 5,
+        "min": 103.7137089879252,
+        "median": 104.93324999697506,
+        "p95": 107.07522501470521,
+        "max": 107.3595000198111
+      },
+      "load_ms": {
+        "n": 5,
+        "min": 0.228375,
+        "median": 0.248375,
+        "p95": 0.25661639999999997,
+        "max": 0.257833
+      },
+      "tokens_per_s": {
+        "n": 5,
+        "min": 22.88153520591442,
+        "median": 23.514116502502286,
+        "p95": 24.305867738678714,
+        "max": 24.50344078053685
+      },
+      "total_ms": {
+        "n": 5,
+        "min": 3185.450166987721,
+        "median": 3361.4289590041153,
+        "p95": 3437.367783812806,
+        "max": 3454.0310840238817
+      },
+      "prompt_eval_count": {
+        "n": 5,
+        "min": 244.0,
+        "median": 244.0,
+        "p95": 244.0,
+        "max": 244.0
+      }
+    },
+    {
+      "phase": "warmup_excluded",
+      "copies": 16,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 1,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 1,
+        "min": 5111.489542003255,
+        "median": 5111.489542003255,
+        "p95": 5111.489542003255,
+        "max": 5111.489542003255
+      },
+      "load_ms": {
+        "n": 1,
+        "min": 0.268833,
+        "median": 0.268833,
+        "p95": 0.268833,
+        "max": 0.268833
+      },
+      "tokens_per_s": {
+        "n": 1,
+        "min": 21.870538736836817,
+        "median": 21.870538736836817,
+        "p95": 21.870538736836817,
+        "max": 21.870538736836817
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 9862.075667013414,
+        "median": 9862.075667013414,
+        "p95": 9862.075667013414,
+        "max": 9862.075667013414
+      },
+      "prompt_eval_count": {
+        "n": 1,
+        "min": 2365.0,
+        "median": 2365.0,
+        "p95": 2365.0,
+        "max": 2365.0
+      }
+    },
+    {
+      "phase": "warm",
+      "copies": 16,
+      "attempted": 5,
+      "failed": 0,
+      "schema_passed": 5,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 5,
+        "min": 114.94908400345594,
+        "median": 117.87033296423033,
+        "p95": 154.1472664102912,
+        "max": 161.1392080085352
+      },
+      "load_ms": {
+        "n": 5,
+        "min": 0.26825,
+        "median": 0.293834,
+        "p95": 0.3026336,
+        "max": 0.303042
+      },
+      "tokens_per_s": {
+        "n": 5,
+        "min": 21.496919611632688,
+        "median": 21.737876137773977,
+        "p95": 23.715608686672766,
+        "max": 23.77088013440676
+      },
+      "total_ms": {
+        "n": 5,
+        "min": 4840.288041974418,
+        "median": 5246.84979201993,
+        "p95": 5355.1720327930525,
+        "max": 5367.509540985338
+      },
+      "prompt_eval_count": {
+        "n": 5,
+        "min": 2365.0,
+        "median": 2365.0,
+        "p95": 2365.0,
+        "max": 2365.0
+      }
+    },
+    {
+      "phase": "warmup_excluded",
+      "copies": 64,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 1,
+      "reported_prompt_exceeds_requested_context": 1,
+      "ttft_ms": {
+        "n": 1,
+        "min": 20505.24183298694,
+        "median": 20505.24183298694,
+        "p95": 20505.24183298694,
+        "max": 20505.24183298694
+      },
+      "load_ms": {
+        "n": 1,
+        "min": 0.38025,
+        "median": 0.38025,
+        "p95": 0.38025,
+        "max": 0.38025
+      },
+      "tokens_per_s": {
+        "n": 1,
+        "min": 22.98563145209844,
+        "median": 22.98563145209844,
+        "p95": 22.98563145209844,
+        "max": 22.98563145209844
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 26023.829916026443,
+        "median": 26023.829916026443,
+        "p95": 26023.829916026443,
+        "max": 26023.829916026443
+      },
+      "prompt_eval_count": {
+        "n": 1,
+        "min": 9181.0,
+        "median": 9181.0,
+        "p95": 9181.0,
+        "max": 9181.0
+      }
+    },
+    {
+      "phase": "warm",
+      "copies": 64,
+      "attempted": 5,
+      "failed": 0,
+      "schema_passed": 5,
+      "reported_prompt_exceeds_requested_context": 5,
+      "ttft_ms": {
+        "n": 5,
+        "min": 157.04308298882097,
+        "median": 158.3347920095548,
+        "p95": 164.35692516388372,
+        "max": 165.36079195793718
+      },
+      "load_ms": {
+        "n": 5,
+        "min": 0.366042,
+        "median": 0.404333,
+        "p95": 0.6074915999999999,
+        "max": 0.65725
+      },
+      "tokens_per_s": {
+        "n": 5,
+        "min": 24.4668679969281,
+        "median": 24.524735928726454,
+        "p95": 24.794165335388325,
+        "max": 24.84676504484071
+      },
+      "total_ms": {
+        "n": 5,
+        "min": 5340.415082988329,
+        "median": 5409.702583041508,
+        "p95": 5421.390025038272,
+        "max": 5422.258125036024
+      },
+      "prompt_eval_count": {
+        "n": 5,
+        "min": 9181.0,
+        "median": 9181.0,
+        "p95": 9181.0,
+        "max": 9181.0
+      }
+    },
+    {
+      "phase": "nonstream_schema",
+      "copies": 1,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 1,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "load_ms": {
+        "n": 1,
+        "min": 0.2235,
+        "median": 0.2235,
+        "p95": 0.2235,
+        "max": 0.2235
+      },
+      "tokens_per_s": {
+        "n": 1,
+        "min": 24.677139110255542,
+        "median": 24.677139110255542,
+        "p95": 24.677139110255542,
+        "max": 24.677139110255542
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 3218.858666019514,
+        "median": 3218.858666019514,
+        "p95": 3218.858666019514,
+        "max": 3218.858666019514
+      },
+      "prompt_eval_count": {
+        "n": 1,
+        "min": 244.0,
+        "median": 244.0,
+        "p95": 244.0,
+        "max": 244.0
+      }
+    },
+    {
+      "phase": "cancel_client",
+      "copies": 1,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 0,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 1,
+        "min": 103.48929202882573,
+        "median": 103.48929202882573,
+        "p95": 103.48929202882573,
+        "max": 103.48929202882573
+      },
+      "load_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "tokens_per_s": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 103.51883299881592,
+        "median": 103.51883299881592,
+        "p95": 103.51883299881592,
+        "max": 103.51883299881592
+      },
+      "prompt_eval_count": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "after_cancel",
+      "copies": 1,
+      "attempted": 1,
+      "failed": 0,
+      "schema_passed": 1,
+      "reported_prompt_exceeds_requested_context": 0,
+      "ttft_ms": {
+        "n": 1,
+        "min": 105.37583299446851,
+        "median": 105.37583299446851,
+        "p95": 105.37583299446851,
+        "max": 105.37583299446851
+      },
+      "load_ms": {
+        "n": 1,
+        "min": 0.248625,
+        "median": 0.248625,
+        "p95": 0.248625,
+        "max": 0.248625
+      },
+      "tokens_per_s": {
+        "n": 1,
+        "min": 24.912343356802225,
+        "median": 24.912343356802225,
+        "p95": 24.912343356802225,
+        "max": 24.912343356802225
+      },
+      "total_ms": {
+        "n": 1,
+        "min": 3132.755582977552,
+        "median": 3132.755582977552,
+        "p95": 3132.755582977552,
+        "max": 3132.755582977552
+      },
+      "prompt_eval_count": {
+        "n": 1,
+        "min": 244.0,
+        "median": 244.0,
+        "p95": 244.0,
+        "max": 244.0
+      }
+    }
+  ],
+  "stockfish": [
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.20999997854232788,
+        "median": 0.2250000238418579,
+        "p95": 2.45900000333786,
+        "max": 3.0
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.20999997854232788,
+        "median": 0.2250000238418579,
+        "p95": 2.45900000333786,
+        "max": 3.0
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.58500003814697,
+        "median": 150.4350000023842,
+        "p95": 150.81200000047684,
+        "max": 150.87999999523163
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 19.0,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 783293.0,
+        "median": 804986.0,
+        "p95": 813117.0,
+        "max": 814013.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 117494.0,
+        "median": 120748.0,
+        "p95": 121967.6,
+        "max": 122102.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.19499999284744263,
+        "p95": 0.21200003623962402,
+        "max": 0.21500003337860107
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.19499999284744263,
+        "p95": 0.21200003623962402,
+        "max": 0.21500003337860107
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.68000000715256,
+        "median": 500.89500004053116,
+        "p95": 501.8100000023842,
+        "max": 501.94499999284744
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 766129.0,
+        "median": 776237.0,
+        "p95": 777217.8,
+        "max": 777463.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 383831.0,
+        "median": 388895.0,
+        "p95": 389386.2,
+        "max": 389509.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.2149999737739563,
+        "p95": 0.26699998378753664,
+        "max": 0.2749999761581421
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1950000524520874,
+        "median": 0.2149999737739563,
+        "p95": 0.26699998378753664,
+        "max": 0.2749999761581421
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.7199999690056,
+        "median": 1499.9099999666214,
+        "p95": 1500.3779999852181,
+        "max": 1500.4699999690056
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 22.0,
+        "median": 22.0,
+        "p95": 22.0,
+        "max": 22.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 690561.0,
+        "median": 700902.0,
+        "p95": 706953.0,
+        "max": 707300.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1035842.0,
+        "median": 1051354.0,
+        "p95": 1060430.4,
+        "max": 1060951.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.24000000953674316,
+        "p95": 0.25,
+        "max": 0.25
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.24500000476837158,
+        "p95": 0.25,
+        "max": 0.25
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.61500000953674,
+        "median": 149.86000001430511,
+        "p95": 150.4259999871254,
+        "max": 150.51499998569489
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 14.0,
+        "p95": 14.0,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 883580.0,
+        "median": 897146.0,
+        "p95": 905823.4,
+        "max": 906826.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 132537.0,
+        "median": 134572.0,
+        "p95": 135873.6,
+        "max": 136024.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.21500003337860107,
+        "p95": 0.303000009059906,
+        "max": 0.3050000071525574
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.2200000286102295,
+        "p95": 0.303000009059906,
+        "max": 0.3050000071525574
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.02000004053116,
+        "median": 500.5450000166893,
+        "p95": 501.10100001096725,
+        "max": 501.1650000214577
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 811209.0,
+        "median": 826666.0,
+        "p95": 833079.0,
+        "max": 833814.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 405779.0,
+        "median": 414160.0,
+        "p95": 417372.8,
+        "max": 417741.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1950000524520874,
+        "median": 0.20999997854232788,
+        "p95": 0.21900001764297486,
+        "max": 0.2200000286102295
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1950000524520874,
+        "median": 0.20999997854232788,
+        "p95": 0.21900001764297486,
+        "max": 0.2200000286102295
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.5,
+        "median": 1499.9350000023842,
+        "p95": 1500.5300000309944,
+        "max": 1500.5900000333786
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 758667.0,
+        "median": 759556.0,
+        "p95": 761810.2,
+        "max": 762064.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1138001.0,
+        "median": 1139334.0,
+        "p95": 1142716.2,
+        "max": 1143097.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.21500003337860107,
+        "p95": 0.24100000858306886,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.21500003337860107,
+        "p95": 0.24100000858306886,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.41000002622604,
+        "median": 149.71000003814697,
+        "p95": 150.52300003767013,
+        "max": 150.6350000500679
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 924266.0,
+        "median": 933106.0,
+        "p95": 936642.0,
+        "max": 937526.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 138640.0,
+        "median": 139966.0,
+        "p95": 140496.4,
+        "max": 140629.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.29499995708465576,
+        "p95": 0.3339999794960022,
+        "max": 0.3349999785423279
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.29499995708465576,
+        "p95": 0.3339999794960022,
+        "max": 0.3349999785423279
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.72500002384186,
+        "median": 501.41999995708466,
+        "p95": 502.37099999189377,
+        "max": 502.5649999976158
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 834221.0,
+        "median": 840548.0,
+        "p95": 854652.8,
+        "max": 855575.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 417945.0,
+        "median": 421789.0,
+        "p95": 428865.8,
+        "max": 429499.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.20500004291534424,
+        "median": 0.22999995946884155,
+        "p95": 0.25299999713897703,
+        "max": 0.2549999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.20500004291534424,
+        "median": 0.22999995946884155,
+        "p95": 0.25299999713897703,
+        "max": 0.2549999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.3900000452995,
+        "median": 1500.574999988079,
+        "p95": 1500.7769999980926,
+        "max": 1500.8199999928474
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 18.0,
+        "p95": 18.8,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 732884.0,
+        "median": 789371.0,
+        "p95": 794720.6,
+        "max": 795340.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1099327.0,
+        "median": 1184057.0,
+        "p95": 1192081.0,
+        "max": 1193010.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.26999998092651367,
+        "median": 0.30000001192092896,
+        "p95": 0.37599998712539673,
+        "max": 0.38999998569488525
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.26999998092651367,
+        "median": 0.30000001192092896,
+        "p95": 0.37599998712539673,
+        "max": 0.38999998569488525
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.16999995708466,
+        "median": 149.44999998807907,
+        "p95": 150.47699999809265,
+        "max": 150.6899999976158
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 767333.0,
+        "median": 808633.0,
+        "p95": 847206.0,
+        "max": 847206.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 115100.0,
+        "median": 121295.0,
+        "p95": 127081.0,
+        "max": 127081.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.2549999952316284,
+        "p95": 0.34000000953674314,
+        "max": 0.36000001430511475
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.2549999952316284,
+        "p95": 0.34000000953674314,
+        "max": 0.36000001430511475
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 501.05000001192093,
+        "median": 501.3400000333786,
+        "p95": 501.6039999604225,
+        "max": 501.664999961853
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 19.0,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 710536.0,
+        "median": 761229.0,
+        "p95": 786512.2,
+        "max": 786792.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 355979.0,
+        "median": 382137.0,
+        "p95": 394042.8,
+        "max": 394183.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.25,
+        "p95": 0.27000004053115845,
+        "max": 0.27000004053115845
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.25,
+        "p95": 0.27000004053115845,
+        "max": 0.27000004053115845
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.5550000071526,
+        "median": 1499.7200000286102,
+        "p95": 1500.0860000133514,
+        "max": 1500.1000000238419
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 22.0,
+        "median": 23.0,
+        "p95": 23.0,
+        "max": 23.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 736458.0,
+        "median": 759144.0,
+        "p95": 761237.4,
+        "max": 761326.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1104687.0,
+        "median": 1138716.0,
+        "p95": 1141857.0,
+        "max": 1141990.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2749999761581421,
+        "median": 0.29500001668930054,
+        "p95": 0.3120000004768372,
+        "max": 0.3149999976158142
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2749999761581421,
+        "median": 0.29500001668930054,
+        "p95": 0.3120000004768372,
+        "max": 0.3149999976158142
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.64500004053116,
+        "median": 150.23500001430511,
+        "p95": 150.40800000429152,
+        "max": 150.42500001192093
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 842713.0,
+        "median": 895220.0,
+        "p95": 898520.8,
+        "max": 899346.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 126407.0,
+        "median": 134283.0,
+        "p95": 134778.2,
+        "max": 134902.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.23000001907348633,
+        "median": 0.29499995708465576,
+        "p95": 0.5759999871253967,
+        "max": 0.6449999809265137
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.23500001430511475,
+        "median": 0.29499995708465576,
+        "p95": 0.5759999871253967,
+        "max": 0.6449999809265137
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.1599999666214,
+        "median": 501.19999998807907,
+        "p95": 501.6299999833107,
+        "max": 501.7199999690056
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 16.0,
+        "p95": 16.8,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 686089.0,
+        "median": 782678.0,
+        "p95": 804578.4,
+        "max": 807085.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 343731.0,
+        "median": 391339.0,
+        "p95": 403094.2,
+        "max": 404350.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.26499998569488525,
+        "p95": 0.37599998712539673,
+        "max": 0.3999999761581421
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.26499998569488525,
+        "p95": 0.37999998331069945,
+        "max": 0.4049999713897705
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.8900000452995,
+        "median": 1499.9449999928474,
+        "p95": 1500.8459999918937,
+        "max": 1500.8799999952316
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 20.8,
+        "max": 21.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 660855.0,
+        "median": 707901.0,
+        "p95": 731088.0,
+        "max": 731861.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 991283.0,
+        "median": 1062560.0,
+        "p95": 1096632.6,
+        "max": 1097792.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3149999976158142,
+        "p95": 0.32399998903274535,
+        "max": 0.32499998807907104
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3149999976158142,
+        "p95": 0.32499998807907104,
+        "max": 0.32499998807907104
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.3949999809265,
+        "median": 149.75499999523163,
+        "p95": 150.03099998235703,
+        "max": 150.0799999833107
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 11.0,
+        "p95": 11.0,
+        "max": 11.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 964373.0,
+        "median": 969213.0,
+        "p95": 977065.0,
+        "max": 977973.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 144656.0,
+        "median": 145382.0,
+        "p95": 146559.8,
+        "max": 146696.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.26999998092651367,
+        "median": 0.3400000333786011,
+        "p95": 0.4130000114440918,
+        "max": 0.4150000214576721
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2749999761581421,
+        "median": 0.3400000333786011,
+        "p95": 0.4130000114440918,
+        "max": 0.4150000214576721
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.55500000715256,
+        "median": 500.7750000357628,
+        "p95": 500.9190000414848,
+        "max": 500.94000005722046
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 16.0,
+        "p95": 16.0,
+        "max": 16.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 825417.0,
+        "median": 834000.0,
+        "p95": 841097.4,
+        "max": 841604.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 413534.0,
+        "median": 417834.0,
+        "p95": 421390.2,
+        "max": 421644.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3199999928474426,
+        "p95": 0.424999988079071,
+        "max": 0.4449999928474426
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3199999928474426,
+        "p95": 0.424999988079071,
+        "max": 0.4449999928474426
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.6299999952316,
+        "median": 1500.214999973774,
+        "p95": 1500.92199999094,
+        "max": 1501.0049999952316
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 18.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 748427.0,
+        "median": 765072.0,
+        "p95": 771967.0,
+        "max": 772664.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1122641.0,
+        "median": 1147608.0,
+        "p95": 1158569.8,
+        "max": 1159770.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.48499995470046997,
+        "p95": 0.5009999990463256,
+        "max": 0.5049999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.48499995470046997,
+        "p95": 0.5009999990463256,
+        "max": 0.5049999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 3.425000011920929,
+        "median": 4.910000026226044,
+        "p95": 5.379000008106232,
+        "max": 5.4200000166893005
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1756500.0,
+        "median": 2107800.0,
+        "p95": 3337350.0,
+        "max": 3513000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 10539.0,
+        "median": 10539.0,
+        "p95": 10539.0,
+        "max": 10539.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3649999499320984,
+        "median": 0.5,
+        "p95": 0.5480000019073487,
+        "max": 0.5600000023841858
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3700000047683716,
+        "median": 0.5,
+        "p95": 0.5480000019073487,
+        "max": 0.5600000023841858
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 4.114999949932098,
+        "median": 5.085000038146973,
+        "p95": 5.3599999904632565,
+        "max": 5.379999995231628
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1756500.0,
+        "median": 2107800.0,
+        "p95": 2529360.0,
+        "max": 2634750.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 10539.0,
+        "median": 10539.0,
+        "p95": 10539.0,
+        "max": 10539.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.39499998092651367,
+        "median": 0.5049999952316284,
+        "p95": 0.597000002861023,
+        "max": 0.6200000047683716
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.39499998092651367,
+        "median": 0.5049999952316284,
+        "p95": 0.597000002861023,
+        "max": 0.6200000047683716
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 4.414999961853027,
+        "median": 4.995000004768372,
+        "p95": 5.499000000953674,
+        "max": 5.560000002384186
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1756500.0,
+        "median": 2107800.0,
+        "p95": 2529360.0,
+        "max": 2634750.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 10539.0,
+        "median": 10539.0,
+        "p95": 10539.0,
+        "max": 10539.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3450000286102295,
+        "p95": 0.4700000166893005,
+        "max": 0.4750000238418579
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3450000286102295,
+        "p95": 0.4700000166893005,
+        "max": 0.4750000238418579
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.66500002145767,
+        "median": 150.22999995946884,
+        "p95": 150.5479999899864,
+        "max": 150.57499998807907
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 681866.0,
+        "median": 720820.0,
+        "p95": 724853.0,
+        "max": 724853.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 102280.0,
+        "median": 108123.0,
+        "p95": 108728.0,
+        "max": 108728.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2850000262260437,
+        "median": 0.375,
+        "p95": 0.4449999928474426,
+        "max": 0.4449999928474426
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2850000262260437,
+        "median": 0.375,
+        "p95": 0.4449999928474426,
+        "max": 0.4449999928474426
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.80500000715256,
+        "median": 500.2849999666214,
+        "p95": 501.49399999380114,
+        "max": 501.69999998807907
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 19.8,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 688375.0,
+        "median": 704335.0,
+        "p95": 719856.4,
+        "max": 723720.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 344876.0,
+        "median": 352201.0,
+        "p95": 360062.4,
+        "max": 361860.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2800000309944153,
+        "median": 0.3100000023841858,
+        "p95": 0.3910000205039978,
+        "max": 0.4100000262260437
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2800000309944153,
+        "median": 0.3149999976158142,
+        "p95": 0.3910000205039978,
+        "max": 0.4100000262260437
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.2249999642372,
+        "median": 1499.8100000023842,
+        "p95": 1500.3400000214576,
+        "max": 1500.4150000214577
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 23.0,
+        "median": 23.0,
+        "p95": 23.0,
+        "max": 23.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 671839.0,
+        "median": 676703.0,
+        "p95": 678405.4,
+        "max": 678492.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1007759.0,
+        "median": 1015055.0,
+        "p95": 1017608.2,
+        "max": 1017738.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.35500001907348633,
+        "median": 0.39499998092651367,
+        "p95": 0.40899996757507323,
+        "max": 0.4099999666213989
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.35500001907348633,
+        "median": 0.39499998092651367,
+        "p95": 0.40899996757507323,
+        "max": 0.4099999666213989
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.4899999499321,
+        "median": 149.69499999284744,
+        "p95": 150.19599999189376,
+        "max": 150.25999999046326
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 13.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 718040.0,
+        "median": 747720.0,
+        "p95": 755813.0,
+        "max": 755813.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 107706.0,
+        "median": 112158.0,
+        "p95": 113372.0,
+        "max": 113372.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.4150000214576721,
+        "median": 0.5049999952316284,
+        "p95": 0.5240000367164612,
+        "max": 0.5250000357627869
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.4150000214576721,
+        "median": 0.5049999952316284,
+        "p95": 0.5280000329017639,
+        "max": 0.5300000309944153
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.7000000476837,
+        "median": 501.80500000715256,
+        "p95": 502.86500002145766,
+        "max": 502.9800000190735
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 14.0,
+        "p95": 14.0,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 684432.0,
+        "median": 687324.0,
+        "p95": 696878.4,
+        "max": 698217.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 343585.0,
+        "median": 345724.0,
+        "p95": 349136.4,
+        "max": 349807.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3450000286102295,
+        "median": 0.375,
+        "p95": 0.4809999942779541,
+        "max": 0.5049999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3450000286102295,
+        "median": 0.375,
+        "p95": 0.4809999942779541,
+        "max": 0.5049999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.339999973774,
+        "median": 1499.8899999856949,
+        "p95": 1500.725,
+        "max": 1500.8050000071526
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 17.0,
+        "p95": 17.0,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 656582.0,
+        "median": 661293.0,
+        "p95": 662585.2,
+        "max": 662813.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 984874.0,
+        "median": 991940.0,
+        "p95": 993878.4,
+        "max": 994220.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2849999666213989,
+        "median": 0.29500001668930054,
+        "p95": 0.31899999380111693,
+        "max": 0.32499998807907104
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2849999666213989,
+        "median": 0.29500001668930054,
+        "p95": 0.31899999380111693,
+        "max": 0.32499998807907104
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.34499996900558,
+        "median": 150.0900000333786,
+        "p95": 150.533999979496,
+        "max": 150.58499997854233
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 732760.0,
+        "median": 741980.0,
+        "p95": 753400.0,
+        "max": 755180.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 109914.0,
+        "median": 111297.0,
+        "p95": 113010.0,
+        "max": 113277.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3050000071525574,
+        "median": 0.3349999785423279,
+        "p95": 0.3999999761581421,
+        "max": 0.3999999761581421
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3050000071525574,
+        "median": 0.3349999785423279,
+        "p95": 0.3999999761581421,
+        "max": 0.3999999761581421
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.30500000715256,
+        "median": 501.68000000715256,
+        "p95": 502.26399997472765,
+        "max": 502.40499997138977
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 18.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 710834.0,
+        "median": 714866.0,
+        "p95": 723539.6,
+        "max": 723828.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 355444.0,
+        "median": 358148.0,
+        "p95": 362638.0,
+        "max": 362638.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.27500003576278687,
+        "median": 0.3199999928474426,
+        "p95": 0.4699999928474426,
+        "max": 0.5049999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.27500003576278687,
+        "median": 0.3199999928474426,
+        "p95": 0.4699999928474426,
+        "max": 0.5049999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.2999999523163,
+        "median": 1499.7849999666214,
+        "p95": 1500.4270000100137,
+        "max": 1500.4850000143051
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 23.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 638714.0,
+        "median": 672766.0,
+        "p95": 678874.8,
+        "max": 679778.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 958071.0,
+        "median": 1009149.0,
+        "p95": 1018856.2,
+        "max": 1020347.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.32499998807907104,
+        "p95": 0.3400000333786011,
+        "max": 0.3400000333786011
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.32499998807907104,
+        "p95": 0.3440000295639038,
+        "max": 0.3450000286102295
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.64999997615814,
+        "median": 150.29000002145767,
+        "p95": 150.58199999332427,
+        "max": 150.62999999523163
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 13.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 801066.0,
+        "median": 809773.0,
+        "p95": 817410.6,
+        "max": 819320.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 120160.0,
+        "median": 121466.0,
+        "p95": 122611.6,
+        "max": 122898.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.25999999046325684,
+        "median": 0.3500000238418579,
+        "p95": 0.4300000429153442,
+        "max": 0.4450000524520874
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.25999999046325684,
+        "median": 0.3500000238418579,
+        "p95": 0.4300000429153442,
+        "max": 0.4450000524520874
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.5400000214577,
+        "median": 500.94999998807907,
+        "p95": 501.6929999947548,
+        "max": 501.7649999856949
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 757960.0,
+        "median": 770225.0,
+        "p95": 776603.0,
+        "max": 777201.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 379738.0,
+        "median": 385883.0,
+        "p95": 389233.2,
+        "max": 389378.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.30000001192092896,
+        "median": 0.3100000023841858,
+        "p95": 0.3629999995231628,
+        "max": 0.375
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.30000001192092896,
+        "median": 0.3100000023841858,
+        "p95": 0.3629999995231628,
+        "max": 0.375
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.8700000047684,
+        "median": 1500.160000026226,
+        "p95": 1500.5459999799727,
+        "max": 1500.5849999785423
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 20.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 713935.0,
+        "median": 722685.0,
+        "p95": 724315.2,
+        "max": 724428.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1070903.0,
+        "median": 1084028.0,
+        "p95": 1086473.8,
+        "max": 1086643.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.36000001430511475,
+        "median": 0.3799999952316284,
+        "p95": 0.4050000190734863,
+        "max": 0.4100000262260437
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.36000001430511475,
+        "median": 0.3799999952316284,
+        "p95": 0.40900001525878904,
+        "max": 0.4150000214576721
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.37000000476837,
+        "median": 150.23500001430511,
+        "p95": 150.7639999628067,
+        "max": 150.8499999642372
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 11.0,
+        "p95": 11.0,
+        "max": 11.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 806066.0,
+        "median": 816226.0,
+        "p95": 816226.0,
+        "max": 816226.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 120910.0,
+        "median": 122434.0,
+        "p95": 122434.0,
+        "max": 122434.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.36500000953674316,
+        "median": 0.46000003814697266,
+        "p95": 0.5080000400543213,
+        "max": 0.5100000500679016
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.36500000953674316,
+        "median": 0.46000003814697266,
+        "p95": 0.5080000400543213,
+        "max": 0.5100000500679016
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 501.34500002861023,
+        "median": 501.57499998807907,
+        "p95": 501.94000000953673,
+        "max": 501.9950000047684
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 14.0,
+        "p95": 14.0,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 747069.0,
+        "median": 748617.0,
+        "p95": 755768.6,
+        "max": 757183.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 374425.0,
+        "median": 375806.0,
+        "p95": 378640.4,
+        "max": 379349.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.35499995946884155,
+        "median": 0.38999998569488525,
+        "p95": 0.44799998998641966,
+        "max": 0.4599999785423279
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.35499995946884155,
+        "median": 0.38999998569488525,
+        "p95": 0.44799998998641966,
+        "max": 0.4599999785423279
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.2000000476837,
+        "median": 1499.9749999642372,
+        "p95": 1500.6209999799728,
+        "max": 1500.6449999809265
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 17.0,
+        "median": 17.0,
+        "p95": 17.0,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 717022.0,
+        "median": 721166.0,
+        "p95": 722378.6,
+        "max": 722548.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1075534.0,
+        "median": 1081750.0,
+        "p95": 1083568.0,
+        "max": 1083822.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.16499996185302734,
+        "median": 0.16999995708465576,
+        "p95": 0.17500001192092896,
+        "max": 0.17500001192092896
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.16499996185302734,
+        "median": 0.16999995708465576,
+        "p95": 0.17500001192092896,
+        "max": 0.17500001192092896
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.71999996900558,
+        "median": 149.875,
+        "p95": 150.32400000095367,
+        "max": 150.4350000023842
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 18.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1691720.0,
+        "median": 1717493.0,
+        "p95": 1734473.0,
+        "max": 1734473.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 253758.0,
+        "median": 257624.0,
+        "p95": 260171.0,
+        "max": 260171.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.16500002145767212,
+        "median": 0.22999995946884155,
+        "p95": 0.2759999752044678,
+        "max": 0.2849999666213989
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.16500002145767212,
+        "median": 0.22999995946884155,
+        "p95": 0.2759999752044678,
+        "max": 0.2849999666213989
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.55000001192093,
+        "median": 500.2049999833107,
+        "p95": 500.6909999728203,
+        "max": 500.71499997377396
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 24.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1729230.0,
+        "median": 1742274.0,
+        "p95": 1764658.0,
+        "max": 1769892.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 864615.0,
+        "median": 871137.0,
+        "p95": 882329.0,
+        "max": 884946.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1499999761581421,
+        "median": 0.16500002145767212,
+        "p95": 0.2299999952316284,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1499999761581421,
+        "median": 0.16500002145767212,
+        "p95": 0.2299999952316284,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.1899999976158,
+        "median": 1500.035000026226,
+        "p95": 1500.4939999580383,
+        "max": 1500.5499999523163
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 31.0,
+        "median": 31.0,
+        "p95": 31.0,
+        "max": 31.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1737396.0,
+        "median": 1753854.0,
+        "p95": 1757526.8,
+        "max": 1757832.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2606094.0,
+        "median": 2630781.0,
+        "p95": 2636290.2,
+        "max": 2636748.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1499999761581421,
+        "median": 0.18000000715255737,
+        "p95": 0.19499999284744263,
+        "max": 0.19499999284744263
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1499999761581421,
+        "median": 0.18000000715255737,
+        "p95": 0.19499999284744263,
+        "max": 0.19499999284744263
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.30500000715256,
+        "median": 149.54000002145767,
+        "p95": 149.81299998760224,
+        "max": 149.87999999523163
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 11.0,
+        "p95": 11.0,
+        "max": 11.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2945013.0,
+        "median": 3014853.0,
+        "p95": 3039156.0,
+        "max": 3040460.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 441752.0,
+        "median": 452228.0,
+        "p95": 455873.4,
+        "max": 456069.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.16500002145767212,
+        "median": 0.1899999976158142,
+        "p95": 0.22399996519088744,
+        "max": 0.22499996423721313
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.16500002145767212,
+        "median": 0.1899999976158142,
+        "p95": 0.22399996519088744,
+        "max": 0.22499996423721313
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.7350000143051,
+        "median": 500.1850000023842,
+        "p95": 500.6169999718666,
+        "max": 500.65499997138977
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 23.0,
+        "median": 23.0,
+        "p95": 23.0,
+        "max": 23.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2980682.0,
+        "median": 2999100.0,
+        "p95": 3008926.8,
+        "max": 3010652.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1490341.0,
+        "median": 1499550.0,
+        "p95": 1504463.4,
+        "max": 1505326.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.15000003576278687,
+        "median": 0.17500001192092896,
+        "p95": 0.2949999928474426,
+        "max": 0.3149999976158142
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.15000003576278687,
+        "median": 0.17500001192092896,
+        "p95": 0.2949999928474426,
+        "max": 0.3149999976158142
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.4750000238419,
+        "median": 1499.6299999952316,
+        "p95": 1500.3229999899863,
+        "max": 1500.324999988079
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 29.0,
+        "median": 29.0,
+        "p95": 29.0,
+        "max": 29.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2671115.0,
+        "median": 2675842.0,
+        "p95": 2678207.2,
+        "max": 2678583.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 4006673.0,
+        "median": 4013763.0,
+        "p95": 4017311.4,
+        "max": 4017875.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.15999996662139893,
+        "median": 0.17500001192092896,
+        "p95": 0.18799999952316285,
+        "max": 0.1899999976158142
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.15999996662139893,
+        "median": 0.17500001192092896,
+        "p95": 0.18799999952316285,
+        "max": 0.1899999976158142
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.24499994516373,
+        "median": 149.33499997854233,
+        "p95": 149.6850000143051,
+        "max": 149.73500001430511
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2922173.0,
+        "median": 3007480.0,
+        "p95": 3056866.0,
+        "max": 3056866.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 438326.0,
+        "median": 451122.0,
+        "p95": 458530.0,
+        "max": 458530.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.17000001668930054,
+        "median": 0.23000001907348633,
+        "p95": 0.25900003910064695,
+        "max": 0.26500004529953003
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.17000001668930054,
+        "median": 0.23000001907348633,
+        "p95": 0.25900003910064695,
+        "max": 0.26500004529953003
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.82499998807907,
+        "median": 500.55000001192093,
+        "p95": 500.9379999756813,
+        "max": 501.02999997138977
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3369782.0,
+        "median": 3376522.0,
+        "p95": 3412051.6,
+        "max": 3418168.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1688261.0,
+        "median": 1690623.0,
+        "p95": 1706025.8,
+        "max": 1709084.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.17500001192092896,
+        "median": 0.17500001192092896,
+        "p95": 0.23300000429153442,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.17500001192092896,
+        "median": 0.17500001192092896,
+        "p95": 0.23300000429153442,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.324999988079,
+        "median": 1499.6850000023842,
+        "p95": 1499.9650000095367,
+        "max": 1500.0
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 24.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2866747.0,
+        "median": 2921088.0,
+        "p95": 2922580.8,
+        "max": 2922954.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 4300121.0,
+        "median": 4381632.0,
+        "p95": 4383871.2,
+        "max": 4384431.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.2200000286102295,
+        "p95": 0.37399998903274534,
+        "max": 0.39499998092651367
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.2200000286102295,
+        "p95": 0.37399998903274534,
+        "max": 0.39499998092651367
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1.9049999713897705,
+        "median": 2.7100000381469727,
+        "p95": 4.645999991893768,
+        "max": 5.014999985694885
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1128000.0,
+        "median": 1880000.0,
+        "p95": 5076000.0,
+        "max": 5640000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 5640.0,
+        "median": 5640.0,
+        "p95": 5640.0,
+        "max": 5640.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.3799999952316284,
+        "p95": 0.38899998664855956,
+        "max": 0.38999998569488525
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.3799999952316284,
+        "p95": 0.38899998664855956,
+        "max": 0.38999998569488525
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1.9700000286102295,
+        "median": 5.019999980926514,
+        "p95": 5.104000008106231,
+        "max": 5.115000009536743
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1128000.0,
+        "median": 1128000.0,
+        "p95": 2820000.0,
+        "max": 2820000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 5640.0,
+        "median": 5640.0,
+        "p95": 5640.0,
+        "max": 5640.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.39000004529953003,
+        "median": 0.39500004053115845,
+        "p95": 0.4939999938011169,
+        "max": 0.5149999856948853
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.39000004529953003,
+        "median": 0.39500004053115845,
+        "p95": 0.4939999938011169,
+        "max": 0.5149999856948853
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 5.050000011920929,
+        "median": 5.060000002384186,
+        "p95": 5.0950000286102295,
+        "max": 5.100000023841858
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1128000.0,
+        "median": 1128000.0,
+        "p95": 1128000.0,
+        "max": 1128000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 5640.0,
+        "median": 5640.0,
+        "p95": 5640.0,
+        "max": 5640.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.2149999737739563,
+        "p95": 0.3930000066757202,
+        "max": 0.4350000023841858
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.2149999737739563,
+        "p95": 0.3930000066757202,
+        "max": 0.4350000023841858
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 6.389999985694885,
+        "median": 6.549999952316284,
+        "p95": 10.821000015735624,
+        "max": 11.850000023841858
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1857181.0,
+        "median": 3404833.0,
+        "p95": 3404833.0,
+        "max": 3404833.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 20429.0,
+        "median": 20429.0,
+        "p95": 20429.0,
+        "max": 20429.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.24500000476837158,
+        "median": 0.24500000476837158,
+        "p95": 0.2679999828338623,
+        "max": 0.26999998092651367
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.24500000476837158,
+        "median": 0.24500000476837158,
+        "p95": 0.2679999828338623,
+        "max": 0.26999998092651367
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 6.740000009536743,
+        "median": 7.8450000286102295,
+        "p95": 8.20299997329712,
+        "max": 8.209999978542328
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2269888.0,
+        "median": 2553625.0,
+        "p95": 3307552.0,
+        "max": 3404833.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 20429.0,
+        "median": 20429.0,
+        "p95": 20429.0,
+        "max": 20429.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.20999997854232788,
+        "median": 0.23500001430511475,
+        "p95": 0.36600003242492674,
+        "max": 0.39500004053115845
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.20999997854232788,
+        "median": 0.23500001430511475,
+        "p95": 0.36600003242492674,
+        "max": 0.39500004053115845
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 6.7799999713897705,
+        "median": 7.8549999594688416,
+        "p95": 8.01100001335144,
+        "max": 8.040000021457672
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2553625.0,
+        "median": 2553625.0,
+        "p95": 2918428.0,
+        "max": 2918428.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 20429.0,
+        "median": 20429.0,
+        "p95": 20429.0,
+        "max": 20429.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.23000001907348633,
+        "p95": 0.25899999141693114,
+        "max": 0.26499998569488525
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.23000001907348633,
+        "p95": 0.25899999141693114,
+        "max": 0.26499998569488525
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 10.150000035762787,
+        "median": 10.555000007152557,
+        "p95": 11.871000003814697,
+        "max": 12.189999997615814
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2634166.0,
+        "median": 2873636.0,
+        "p95": 3161000.0,
+        "max": 3161000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 31610.0,
+        "median": 31610.0,
+        "p95": 31610.0,
+        "max": 31610.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21000003814697266,
+        "median": 0.2200000286102295,
+        "p95": 0.2440000057220459,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21000003814697266,
+        "median": 0.2200000286102295,
+        "p95": 0.2440000057220459,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 9.785000026226044,
+        "median": 10.305000007152557,
+        "p95": 10.785999989509582,
+        "max": 10.819999992847443
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2873636.0,
+        "median": 3161000.0,
+        "p95": 3441977.6,
+        "max": 3512222.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 31610.0,
+        "median": 31610.0,
+        "p95": 31610.0,
+        "max": 31610.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-single",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.22499996423721313,
+        "median": 0.2250000238418579,
+        "p95": 0.23399995565414428,
+        "max": 0.23499995470046997
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.22499996423721313,
+        "median": 0.2250000238418579,
+        "p95": 0.23399995565414428,
+        "max": 0.23499995470046997
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 10.349999964237213,
+        "median": 10.59500002861023,
+        "p95": 10.660999965667724,
+        "max": 10.669999957084656
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2873636.0,
+        "median": 2873636.0,
+        "p95": 3103527.2,
+        "max": 3161000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 31610.0,
+        "median": 31610.0,
+        "p95": 31610.0,
+        "max": 31610.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "cancel",
+      "variant": "full-single",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 10000,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.25999999046325684,
+        "median": 0.2849999666213989,
+        "p95": 0.3209999918937683,
+        "max": 0.32999998331069946
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.25999999046325684,
+        "median": 0.2849999666213989,
+        "p95": 0.3209999918937683,
+        "max": 0.32999998331069946
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 134.4549999833107,
+        "median": 135.25,
+        "p95": 135.6519999742508,
+        "max": 135.72999995946884
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 13.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 879577.0,
+        "median": 889177.0,
+        "p95": 889177.0,
+        "max": 889177.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 118743.0,
+        "median": 120039.0,
+        "p95": 120039.0,
+        "max": 120039.0
+      },
+      "cancel_ms": {
+        "n": 5,
+        "min": 33.9099999666214,
+        "median": 35.094999969005585,
+        "p95": 35.458000004291534,
+        "max": 35.50499999523163
+      }
+    },
+    {
+      "phase": "after_cancel",
+      "variant": "full-single",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.19999998807907104,
+        "median": 0.22499996423721313,
+        "p95": 0.24500000476837158,
+        "max": 0.25
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.19999998807907104,
+        "median": 0.22499996423721313,
+        "p95": 0.24500000476837158,
+        "max": 0.25
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.8400000333786,
+        "median": 150.30500000715256,
+        "p95": 150.8149999856949,
+        "max": 150.83499997854233
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 19.0,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 787353.0,
+        "median": 791566.0,
+        "p95": 795706.0,
+        "max": 795706.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 118103.0,
+        "median": 118735.0,
+        "p95": 119356.0,
+        "max": 119356.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.26499998569488525,
+        "median": 0.2850000262260437,
+        "p95": 2.2870000243186945,
+        "max": 2.7850000262260437
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.26499998569488525,
+        "median": 0.2850000262260437,
+        "p95": 2.2870000243186945,
+        "max": 2.7850000262260437
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.71499997377396,
+        "median": 150.375,
+        "p95": 150.96300002336503,
+        "max": 151.04000002145767
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 17.0,
+        "p95": 18.6,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1608033.0,
+        "median": 1685300.0,
+        "p95": 1731679.6,
+        "max": 1738773.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 241205.0,
+        "median": 252795.0,
+        "p95": 259752.0,
+        "max": 260816.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.26500004529953003,
+        "median": 0.27500003576278687,
+        "p95": 0.29200000762939454,
+        "max": 0.29500001668930054
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.26500004529953003,
+        "median": 0.27500003576278687,
+        "p95": 0.29200000762939454,
+        "max": 0.29500001668930054
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.91999995708466,
+        "median": 500.32499998807907,
+        "p95": 500.37800004482267,
+        "max": 500.39000004529953
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 20.0,
+        "p95": 21.0,
+        "max": 21.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1603808.0,
+        "median": 1638160.0,
+        "p95": 1679288.4,
+        "max": 1687032.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 801904.0,
+        "median": 819080.0,
+        "p95": 839644.2,
+        "max": 843516.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.26499998569488525,
+        "p95": 0.278000020980835,
+        "max": 0.2800000309944153
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.26499998569488525,
+        "p95": 0.278000020980835,
+        "max": 0.2800000309944153
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.7950000166893,
+        "median": 1500.0649999976158,
+        "p95": 1500.4969999790192,
+        "max": 1500.5149999856949
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 24.0,
+        "median": 25.0,
+        "p95": 25.8,
+        "max": 26.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1648969.0,
+        "median": 1709758.0,
+        "p95": 1722792.6,
+        "max": 1724726.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2473454.0,
+        "median": 2564637.0,
+        "p95": 2584189.0,
+        "max": 2587089.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.25999999046325684,
+        "median": 0.26999998092651367,
+        "p95": 0.30000001192092896,
+        "max": 0.30000001192092896
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.26499998569488525,
+        "median": 0.26999998092651367,
+        "p95": 0.30000001192092896,
+        "max": 0.30000001192092896
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.6050000190735,
+        "median": 150.1449999809265,
+        "p95": 150.40800001621247,
+        "max": 150.4200000166893
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 14.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1758000.0,
+        "median": 1789386.0,
+        "p95": 1850327.6,
+        "max": 1851813.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 263700.0,
+        "median": 268408.0,
+        "p95": 277549.2,
+        "max": 277772.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2600000500679016,
+        "p95": 0.2739999771118164,
+        "max": 0.2749999761581421
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2600000500679016,
+        "p95": 0.2739999771118164,
+        "max": 0.2749999761581421
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.9150000214577,
+        "median": 500.4050000309944,
+        "p95": 500.5839999556541,
+        "max": 500.6149999499321
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 17.0,
+        "median": 17.0,
+        "p95": 18.8,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1738950.0,
+        "median": 1760682.0,
+        "p95": 1772367.2,
+        "max": 1774142.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 869475.0,
+        "median": 880341.0,
+        "p95": 886183.6,
+        "max": 887071.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.25,
+        "median": 0.26499998569488525,
+        "p95": 0.2740000247955322,
+        "max": 0.27500003576278687
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.25,
+        "median": 0.26499998569488525,
+        "p95": 0.2740000247955322,
+        "max": 0.27500003576278687
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.6449999809265,
+        "median": 1500.1449999809265,
+        "p95": 1500.3919999837876,
+        "max": 1500.4049999713898
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 21.0,
+        "max": 21.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1681662.0,
+        "median": 1695348.0,
+        "p95": 1701835.6,
+        "max": 1702784.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2522494.0,
+        "median": 2543022.0,
+        "p95": 2552753.6,
+        "max": 2554176.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.26499998569488525,
+        "median": 0.27000004053115845,
+        "p95": 0.28500001430511473,
+        "max": 0.2850000262260437
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.26499998569488525,
+        "median": 0.27000004053115845,
+        "p95": 0.28500001430511473,
+        "max": 0.2850000262260437
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.44499999284744,
+        "median": 149.72000002861023,
+        "p95": 150.1710000038147,
+        "max": 150.18000000715256
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 13.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1874053.0,
+        "median": 1902220.0,
+        "p95": 1933714.6,
+        "max": 1935220.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 281108.0,
+        "median": 285333.0,
+        "p95": 290057.2,
+        "max": 290283.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2749999761581421,
+        "p95": 0.3040000081062317,
+        "max": 0.3050000071525574
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2749999761581421,
+        "p95": 0.3040000081062317,
+        "max": 0.3050000071525574
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.8299999833107,
+        "median": 500.19999998807907,
+        "p95": 500.4649999856949,
+        "max": 500.5149999856949
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 16.0,
+        "p95": 16.8,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1772204.0,
+        "median": 1798382.0,
+        "p95": 1810010.4,
+        "max": 1810280.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 886102.0,
+        "median": 899191.0,
+        "p95": 905005.2,
+        "max": 905140.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2849999666213989,
+        "p95": 0.29300001859664915,
+        "max": 0.29500001668930054
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2549999952316284,
+        "median": 0.2849999666213989,
+        "p95": 0.29300001859664915,
+        "max": 0.29500001668930054
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.8199999928474,
+        "median": 1500.0550000071526,
+        "p95": 1500.5469999790191,
+        "max": 1500.5949999690056
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 19.0,
+        "p95": 19.8,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1730768.0,
+        "median": 1745546.0,
+        "p95": 1755467.8,
+        "max": 1755632.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2596152.0,
+        "median": 2620066.0,
+        "p95": 2633201.8,
+        "max": 2633448.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3100000023841858,
+        "p95": 0.35399996042251586,
+        "max": 0.35999995470046997
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3100000023841858,
+        "p95": 0.35399996042251586,
+        "max": 0.35999995470046997
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.75,
+        "median": 150.19499999284744,
+        "p95": 150.93499999046327,
+        "max": 151.00999999046326
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 17.0,
+        "median": 18.0,
+        "p95": 18.8,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1735760.0,
+        "median": 1751420.0,
+        "p95": 1840536.0,
+        "max": 1850660.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 260364.0,
+        "median": 262713.0,
+        "p95": 276080.4,
+        "max": 277599.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3149999976158142,
+        "p95": 0.32699998617172243,
+        "max": 0.32999998331069946
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.28999996185302734,
+        "median": 0.3149999976158142,
+        "p95": 0.32699998617172243,
+        "max": 0.32999998331069946
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.5,
+        "median": 499.7600000500679,
+        "p95": 500.0959999680519,
+        "max": 500.10499995946884
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 21.0,
+        "median": 21.0,
+        "p95": 22.0,
+        "max": 22.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1696054.0,
+        "median": 1718002.0,
+        "p95": 1742136.8,
+        "max": 1746876.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 848027.0,
+        "median": 859001.0,
+        "p95": 871068.4,
+        "max": 873438.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3199999928474426,
+        "p95": 0.33400003910064696,
+        "max": 0.33500003814697266
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3199999928474426,
+        "p95": 0.33500003814697266,
+        "max": 0.33500003814697266
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.8199999928474,
+        "median": 1500.460000038147,
+        "p95": 1500.6090000271797,
+        "max": 1500.6450000405312
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 23.0,
+        "median": 24.0,
+        "p95": 25.0,
+        "max": 25.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1621278.0,
+        "median": 1683502.0,
+        "p95": 1694335.6,
+        "max": 1696388.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2431917.0,
+        "median": 2525254.0,
+        "p95": 2541503.6,
+        "max": 2544582.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.3050000071525574,
+        "p95": 0.5680000066757201,
+        "max": 0.625
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.3050000071525574,
+        "p95": 0.5680000066757201,
+        "max": 0.625
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.62000000476837,
+        "median": 150.58499997854233,
+        "p95": 150.82600001096725,
+        "max": 150.86500000953674
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 13.0,
+        "p95": 13.8,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1793953.0,
+        "median": 1821880.0,
+        "p95": 1920898.0,
+        "max": 1927866.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 269093.0,
+        "median": 273282.0,
+        "p95": 288134.8,
+        "max": 289180.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.32499998807907104,
+        "p95": 0.3399999737739563,
+        "max": 0.3399999737739563
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.32499998807907104,
+        "p95": 0.3399999737739563,
+        "max": 0.3399999737739563
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.9749999642372,
+        "median": 500.30000001192093,
+        "p95": 500.6550000071526,
+        "max": 500.67500001192093
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 17.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1732350.0,
+        "median": 1744396.0,
+        "p95": 1757791.2,
+        "max": 1759528.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 866175.0,
+        "median": 872198.0,
+        "p95": 878895.6,
+        "max": 879764.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.33000004291534424,
+        "median": 0.3400000333786011,
+        "p95": 0.425,
+        "max": 0.4449999928474426
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.33000004291534424,
+        "median": 0.3400000333786011,
+        "p95": 0.425,
+        "max": 0.4449999928474426
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.4850000143051,
+        "median": 1500.050000011921,
+        "p95": 1500.410000002384,
+        "max": 1500.4350000023842
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 20.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1595567.0,
+        "median": 1631496.0,
+        "p95": 1681672.8,
+        "max": 1687271.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2393351.0,
+        "median": 2447245.0,
+        "p95": 2522509.8,
+        "max": 2530907.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3450000286102295,
+        "p95": 0.36200001239776614,
+        "max": 0.36500000953674316
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3450000286102295,
+        "p95": 0.36200001239776614,
+        "max": 0.36500000953674316
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.7699999809265,
+        "median": 150.44000005722046,
+        "p95": 150.88099999427794,
+        "max": 150.9399999976158
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1788346.0,
+        "median": 1870633.0,
+        "p95": 1937846.4,
+        "max": 1940313.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 268252.0,
+        "median": 280595.0,
+        "p95": 290677.0,
+        "max": 291047.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3500000238418579,
+        "p95": 0.46300001144409175,
+        "max": 0.48500001430511475
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3500000238418579,
+        "p95": 0.46700000762939453,
+        "max": 0.49000000953674316
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.79499995708466,
+        "median": 500.30000001192093,
+        "p95": 500.4070000171661,
+        "max": 500.41000002622604
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 16.8,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1702178.0,
+        "median": 1782536.0,
+        "p95": 1793726.4,
+        "max": 1795158.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 851089.0,
+        "median": 891268.0,
+        "p95": 896863.2,
+        "max": 897579.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3700000047683716,
+        "p95": 0.375,
+        "max": 0.375
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3449999690055847,
+        "median": 0.3700000047683716,
+        "p95": 0.375,
+        "max": 0.375
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.5699999928474,
+        "median": 1499.7099999785423,
+        "p95": 1500.37600004673,
+        "max": 1500.445000052452
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 19.0,
+        "p95": 19.8,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1628634.0,
+        "median": 1724897.0,
+        "p95": 1749044.8,
+        "max": 1753191.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2442952.0,
+        "median": 2587346.0,
+        "p95": 2623567.8,
+        "max": 2629787.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.3050000071525574,
+        "p95": 0.5100000023841857,
+        "max": 0.5600000023841858
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.29500001668930054,
+        "median": 0.3050000071525574,
+        "p95": 0.5100000023841857,
+        "max": 0.5600000023841858
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 5.550000011920929,
+        "median": 5.60999995470047,
+        "p95": 6.078000009059906,
+        "max": 6.110000014305115
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3513000.0,
+        "median": 3513000.0,
+        "p95": 4075080.0,
+        "max": 4215600.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 21078.0,
+        "median": 21078.0,
+        "p95": 21078.0,
+        "max": 21078.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.30000001192092896,
+        "median": 0.3199999928474426,
+        "p95": 0.32000004053115844,
+        "max": 0.3200000524520874
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.30000001192092896,
+        "median": 0.3199999928474426,
+        "p95": 0.32000004053115844,
+        "max": 0.3200000524520874
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 5.505000054836273,
+        "median": 5.635000050067902,
+        "p95": 5.735999989509582,
+        "max": 5.754999995231628
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3513000.0,
+        "median": 4215600.0,
+        "p95": 4215600.0,
+        "max": 4215600.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 21078.0,
+        "median": 21078.0,
+        "p95": 21078.0,
+        "max": 21078.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3149999976158142,
+        "p95": 0.31899999380111693,
+        "max": 0.3199999928474426
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3100000023841858,
+        "median": 0.3149999976158142,
+        "p95": 0.31899999380111693,
+        "max": 0.3199999928474426
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 5.425000011920929,
+        "median": 5.495000004768372,
+        "p95": 5.988999962806702,
+        "max": 6.099999964237213
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3513000.0,
+        "median": 3513000.0,
+        "p95": 4075080.0,
+        "max": 4215600.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 21078.0,
+        "median": 21078.0,
+        "p95": 21078.0,
+        "max": 21078.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.32999998331069946,
+        "p95": 0.35200001001358033,
+        "max": 0.35500001907348633
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3199999928474426,
+        "median": 0.32999998331069946,
+        "p95": 0.35200001001358033,
+        "max": 0.35500001907348633
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.24499994516373,
+        "median": 150.4399999976158,
+        "p95": 150.59100000858308,
+        "max": 150.61500000953674
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 14.0,
+        "p95": 15.0,
+        "max": 15.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1447152.0,
+        "median": 1478293.0,
+        "p95": 1518036.0,
+        "max": 1519280.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 218520.0,
+        "median": 221744.0,
+        "p95": 227705.4,
+        "max": 227892.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.32999998331069946,
+        "median": 0.3500000238418579,
+        "p95": 0.36299996376037597,
+        "max": 0.3649999499320984
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.32999998331069946,
+        "median": 0.3500000238418579,
+        "p95": 0.36299996376037597,
+        "max": 0.3649999499320984
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.67500001192093,
+        "median": 499.8949999809265,
+        "p95": 500.39999998807906,
+        "max": 500.4549999833107
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 19.0,
+        "max": 19.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1532088.0,
+        "median": 1587844.0,
+        "p95": 1601116.0,
+        "max": 1602696.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 766044.0,
+        "median": 793922.0,
+        "p95": 800558.0,
+        "max": 801348.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.36000001430511475,
+        "p95": 0.3690000057220459,
+        "max": 0.3700000047683716
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.36000001430511475,
+        "p95": 0.3690000057220459,
+        "max": 0.3700000047683716
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.8650000095367,
+        "median": 1499.9549999833107,
+        "p95": 1500.5530000090598,
+        "max": 1500.6100000143051
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 22.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1504292.0,
+        "median": 1567625.0,
+        "p95": 1570506.8,
+        "max": 1570584.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2256438.0,
+        "median": 2351438.0,
+        "p95": 2355760.4,
+        "max": 2355876.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3850000500679016,
+        "median": 0.4049999713897705,
+        "p95": 0.42100000381469727,
+        "max": 0.42500001192092896
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3850000500679016,
+        "median": 0.4049999713897705,
+        "p95": 0.42100000381469727,
+        "max": 0.42500001192092896
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.64500004053116,
+        "median": 149.7950000166893,
+        "p95": 150.07899998426439,
+        "max": 150.1449999809265
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 12.0,
+        "p95": 13.8,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1347540.0,
+        "median": 1501373.0,
+        "p95": 1622020.8,
+        "max": 1631986.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 202131.0,
+        "median": 225206.0,
+        "p95": 243303.2,
+        "max": 244798.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.38999998569488525,
+        "median": 0.41499996185302734,
+        "p95": 0.4309999942779541,
+        "max": 0.4350000023841858
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.38999998569488525,
+        "median": 0.41499996185302734,
+        "p95": 0.4309999942779541,
+        "max": 0.4350000023841858
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.05500000715256,
+        "median": 500.30500000715256,
+        "p95": 501.18199996948243,
+        "max": 501.2249999642372
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 14.0,
+        "p95": 14.0,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1392692.0,
+        "median": 1479500.0,
+        "p95": 1519063.2,
+        "max": 1524318.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 697739.0,
+        "median": 741230.0,
+        "p95": 759531.6,
+        "max": 762159.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "tactic",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.38999998569488525,
+        "median": 0.4100000262260437,
+        "p95": 0.4379999995231628,
+        "max": 0.4399999976158142
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.38999998569488525,
+        "median": 0.4100000262260437,
+        "p95": 0.4379999995231628,
+        "max": 0.4399999976158142
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1500.0049999952316,
+        "median": 1500.210000038147,
+        "p95": 1500.749999988079,
+        "max": 1500.8349999785423
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 17.0,
+        "p95": 19.8,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1475818.0,
+        "median": 1537304.0,
+        "p95": 1568088.4,
+        "max": 1570748.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2213728.0,
+        "median": 2305956.0,
+        "p95": 2352132.8,
+        "max": 2356122.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.35499995946884155,
+        "p95": 0.3799999952316284,
+        "max": 0.3799999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.35499995946884155,
+        "p95": 0.3799999952316284,
+        "max": 0.3799999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.45999997854233,
+        "median": 150.44499999284744,
+        "p95": 151.02699999809266,
+        "max": 151.125
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 15.0,
+        "median": 16.0,
+        "p95": 17.0,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1510039.0,
+        "median": 1573966.0,
+        "p95": 1610982.0,
+        "max": 1615586.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 228016.0,
+        "median": 236095.0,
+        "p95": 241647.4,
+        "max": 242338.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.3449999690055847,
+        "p95": 0.362999951839447,
+        "max": 0.3649999499320984
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3349999785423279,
+        "median": 0.3449999690055847,
+        "p95": 0.362999951839447,
+        "max": 0.3649999499320984
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.52999997138977,
+        "median": 500.1850000023842,
+        "p95": 500.56999995708463,
+        "max": 500.60999995470047
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 20.0,
+        "median": 20.0,
+        "p95": 21.8,
+        "max": 22.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1565738.0,
+        "median": 1596426.0,
+        "p95": 1633334.0,
+        "max": 1639406.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 782869.0,
+        "median": 798213.0,
+        "p95": 816667.0,
+        "max": 819703.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.35500001907348633,
+        "median": 0.36500000953674316,
+        "p95": 0.3730000019073486,
+        "max": 0.375
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.35500001907348633,
+        "median": 0.36500000953674316,
+        "p95": 0.3769999980926514,
+        "max": 0.3799999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.925000011921,
+        "median": 1500.0600000023842,
+        "p95": 1500.6550000071525,
+        "max": 1500.7900000214577
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 22.0,
+        "median": 23.0,
+        "p95": 25.4,
+        "max": 26.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1560214.0,
+        "median": 1569366.0,
+        "p95": 1587585.8,
+        "max": 1588140.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2340321.0,
+        "median": 2354049.0,
+        "p95": 2381378.8,
+        "max": 2382210.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3450000286102295,
+        "median": 0.34999996423721313,
+        "p95": 0.38799998760223386,
+        "max": 0.39499998092651367
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3450000286102295,
+        "median": 0.34999996423721313,
+        "p95": 0.38799998760223386,
+        "max": 0.39499998092651367
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.82499998807907,
+        "median": 150.25499999523163,
+        "p95": 150.37700003385544,
+        "max": 150.4000000357628
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 12.0,
+        "p95": 12.8,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1657346.0,
+        "median": 1718193.0,
+        "p95": 1769628.8,
+        "max": 1773946.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 248602.0,
+        "median": 257729.0,
+        "p95": 265444.4,
+        "max": 266092.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.34999996423721313,
+        "median": 0.375,
+        "p95": 0.39799998998641967,
+        "max": 0.3999999761581421
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.34999996423721313,
+        "median": 0.375,
+        "p95": 0.39799998998641967,
+        "max": 0.3999999761581421
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.4000000357628,
+        "median": 500.1899999976158,
+        "p95": 500.5549999833107,
+        "max": 500.6449999809265
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 16.0,
+        "median": 16.0,
+        "p95": 17.0,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1557700.0,
+        "median": 1620150.0,
+        "p95": 1675011.2,
+        "max": 1688260.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 780408.0,
+        "median": 810075.0,
+        "p95": 837505.6,
+        "max": 844130.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3649999499320984,
+        "median": 0.3799999952316284,
+        "p95": 0.38999998569488525,
+        "max": 0.38999998569488525
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3649999499320984,
+        "median": 0.3799999952316284,
+        "p95": 0.38999998569488525,
+        "max": 0.38999998569488525
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.3299999833107,
+        "median": 1500.125,
+        "p95": 1500.5819999814034,
+        "max": 1500.6399999856949
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 19.0,
+        "p95": 20.0,
+        "max": 20.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1594102.0,
+        "median": 1616410.0,
+        "p95": 1623762.0,
+        "max": 1624558.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2391153.0,
+        "median": 2424615.0,
+        "p95": 2435643.8,
+        "max": 2436838.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.3799999952316284,
+        "median": 0.39500004053115845,
+        "p95": 0.41800001859664915,
+        "max": 0.42000001668930054
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.3799999952316284,
+        "median": 0.39500004053115845,
+        "p95": 0.41800001859664915,
+        "max": 0.42000001668930054
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.61500000953674,
+        "median": 150.24000000953674,
+        "p95": 150.66800001859664,
+        "max": 150.6700000166893
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 11.0,
+        "median": 11.0,
+        "p95": 11.8,
+        "max": 12.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1655582.0,
+        "median": 1788226.0,
+        "p95": 1826094.0,
+        "max": 1833466.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 249993.0,
+        "median": 268234.0,
+        "p95": 273914.2,
+        "max": 275020.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.39499998092651367,
+        "median": 0.4049999713897705,
+        "p95": 0.40900001525878904,
+        "max": 0.4100000262260437
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.39499998092651367,
+        "median": 0.4049999713897705,
+        "p95": 0.40900001525878904,
+        "max": 0.4100000262260437
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.8600000143051,
+        "median": 500.289999961853,
+        "p95": 500.7490000128746,
+        "max": 500.8550000190735
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 14.0,
+        "median": 15.0,
+        "p95": 16.6,
+        "max": 17.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1694368.0,
+        "median": 1715368.0,
+        "p95": 1739240.8,
+        "max": 1739778.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 847184.0,
+        "median": 857684.0,
+        "p95": 869620.4,
+        "max": 869889.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "strategy",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.4049999713897705,
+        "median": 0.4100000262260437,
+        "p95": 0.41900001764297484,
+        "max": 0.42000001668930054
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.4049999713897705,
+        "median": 0.4100000262260437,
+        "p95": 0.41900001764297484,
+        "max": 0.42000001668930054
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.6550000309944,
+        "median": 1499.824999988079,
+        "p95": 1500.5479999899865,
+        "max": 1500.7099999785423
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 18.0,
+        "median": 18.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1620571.0,
+        "median": 1652662.0,
+        "p95": 1665587.2,
+        "max": 1666072.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 2430857.0,
+        "median": 2478994.0,
+        "p95": 2498381.0,
+        "max": 2499108.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.19999998807907104,
+        "p95": 0.22099997997283935,
+        "max": 0.22499996423721313
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.19999998807907104,
+        "p95": 0.22099997997283935,
+        "max": 0.22499996423721313
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.27999997138977,
+        "median": 149.64500004053116,
+        "p95": 150.10199998617173,
+        "max": 150.2049999833107
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 21.0,
+        "median": 22.0,
+        "p95": 22.8,
+        "max": 23.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3754046.0,
+        "median": 3950680.0,
+        "p95": 4172722.0,
+        "max": 4218046.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 563107.0,
+        "median": 592602.0,
+        "p95": 625908.4,
+        "max": 632707.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1950000524520874,
+        "median": 0.21000003814697266,
+        "p95": 0.21400003433227538,
+        "max": 0.21500003337860107
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1950000524520874,
+        "median": 0.21000003814697266,
+        "p95": 0.21400003433227538,
+        "max": 0.21500003337860107
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 500.085000038147,
+        "median": 500.2450000047684,
+        "p95": 500.35200001001357,
+        "max": 500.3700000047684
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 26.0,
+        "median": 27.0,
+        "p95": 33.4,
+        "max": 34.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 3935354.0,
+        "median": 4215894.0,
+        "p95": 4603335.6,
+        "max": 4609396.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 1967677.0,
+        "median": 2107947.0,
+        "p95": 2301667.8,
+        "max": 2304698.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.20500004291534424,
+        "p95": 0.21299998760223388,
+        "max": 0.2149999737739563
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.20500004291534424,
+        "p95": 0.21299998760223388,
+        "max": 0.2149999737739563
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.5999999642372,
+        "median": 1499.9800000190735,
+        "p95": 1500.1850000023842,
+        "max": 1500.1949999928474
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 31.0,
+        "median": 34.0,
+        "p95": 38.2,
+        "max": 39.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 4084812.0,
+        "median": 4340052.0,
+        "p95": 4779192.4,
+        "max": 4866882.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 6127218.0,
+        "median": 6510078.0,
+        "p95": 7168789.6,
+        "max": 7300324.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.19999998807907104,
+        "p95": 0.21300002336502075,
+        "max": 0.21500003337860107
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.19999998807907104,
+        "p95": 0.21300002336502075,
+        "max": 0.21500003337860107
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.33499997854233,
+        "median": 149.8299999833107,
+        "p95": 150.0039999961853,
+        "max": 150.01499998569489
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 13.0,
+        "median": 14.0,
+        "p95": 17.4,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6006946.0,
+        "median": 6683406.0,
+        "p95": 7361458.6,
+        "max": 7481700.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 901042.0,
+        "median": 1002511.0,
+        "p95": 1104218.8,
+        "max": 1122255.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.18000000715255737,
+        "median": 0.1899999976158142,
+        "p95": 0.19999998807907104,
+        "max": 0.19999998807907104
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.18000000715255737,
+        "median": 0.1899999976158142,
+        "p95": 0.19999998807907104,
+        "max": 0.19999998807907104
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.27499997615814,
+        "median": 499.5949999690056,
+        "p95": 500.03800001144407,
+        "max": 500.1100000143051
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 21.0,
+        "median": 23.0,
+        "p95": 24.8,
+        "max": 25.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6028184.0,
+        "median": 6466812.0,
+        "p95": 6743533.6,
+        "max": 6802072.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 3014092.0,
+        "median": 3233406.0,
+        "p95": 3371766.8,
+        "max": 3401036.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.20500004291534424,
+        "median": 0.21500003337860107,
+        "p95": 0.2229999780654907,
+        "max": 0.22499996423721313
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.20500004291534424,
+        "median": 0.21500003337860107,
+        "p95": 0.2229999780654907,
+        "max": 0.22499996423721313
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.6899999976158,
+        "median": 1499.8949999809265,
+        "p95": 1500.2390000104904,
+        "max": 1500.2450000047684
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 21.0,
+        "median": 30.0,
+        "p95": 31.8,
+        "max": 32.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6430835.0,
+        "median": 7964576.0,
+        "p95": 8679532.4,
+        "max": 8784507.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 9646253.0,
+        "median": 11946864.0,
+        "p95": 13019299.2,
+        "max": 13176761.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.20500004291534424,
+        "p95": 0.20999997854232788,
+        "max": 0.20999997854232788
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1850000023841858,
+        "median": 0.20500004291534424,
+        "p95": 0.20999997854232788,
+        "max": 0.20999997854232788
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.4200000166893,
+        "median": 149.48499995470047,
+        "p95": 150.05500000715256,
+        "max": 150.12000000476837
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 13.0,
+        "p95": 13.0,
+        "max": 13.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6642600.0,
+        "median": 7118000.0,
+        "p95": 7450307.6,
+        "max": 7520733.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 996390.0,
+        "median": 1067700.0,
+        "p95": 1117546.2,
+        "max": 1128110.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.20499998331069946,
+        "p95": 0.20899999141693115,
+        "max": 0.20999997854232788
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.1899999976158142,
+        "median": 0.20499998331069946,
+        "p95": 0.20899999141693115,
+        "max": 0.20999997854232788
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 499.44499999284744,
+        "median": 499.5549999475479,
+        "p95": 499.6940000295639,
+        "max": 499.710000038147
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 19.0,
+        "median": 21.0,
+        "p95": 22.0,
+        "max": 22.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6333648.0,
+        "median": 6972696.0,
+        "p95": 7798775.2,
+        "max": 7997132.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 3166824.0,
+        "median": 3486348.0,
+        "p95": 3899387.6,
+        "max": 3998566.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "endgame",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2149999737739563,
+        "median": 0.21500003337860107,
+        "p95": 0.22399996519088744,
+        "max": 0.22499996423721313
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2149999737739563,
+        "median": 0.21500003337860107,
+        "p95": 0.22399996519088744,
+        "max": 0.22499996423721313
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 1499.4900000095367,
+        "median": 1500.1899999976158,
+        "p95": 1500.639999961853,
+        "max": 1500.7299999594688
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 26.0,
+        "median": 27.0,
+        "p95": 28.8,
+        "max": 29.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 6372752.0,
+        "median": 7674440.0,
+        "p95": 8765288.4,
+        "max": 8886214.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 9559128.0,
+        "median": 11511661.0,
+        "p95": 13147932.8,
+        "max": 13329321.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2149999737739563,
+        "median": 0.21999996900558472,
+        "p95": 0.24000000953674316,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2149999737739563,
+        "median": 0.21999996900558472,
+        "p95": 0.24000000953674316,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 4.6549999713897705,
+        "median": 4.769999980926514,
+        "p95": 4.948000025749207,
+        "max": 4.975000023841858
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2256000.0,
+        "median": 2256000.0,
+        "p95": 2820000.0,
+        "max": 2820000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 11280.0,
+        "median": 11280.0,
+        "p95": 11280.0,
+        "max": 11280.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.19999998807907104,
+        "p95": 0.2179999828338623,
+        "max": 0.21999996900558472
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.19499999284744263,
+        "median": 0.19999998807907104,
+        "p95": 0.2179999828338623,
+        "max": 0.21999996900558472
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 4.554999947547913,
+        "median": 4.75,
+        "p95": 5.004000008106232,
+        "max": 5.055000007152557
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2256000.0,
+        "median": 2256000.0,
+        "p95": 2707200.0,
+        "max": 2820000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 11280.0,
+        "median": 11280.0,
+        "p95": 11280.0,
+        "max": 11280.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 1,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.20499998331069946,
+        "median": 0.21500003337860107,
+        "p95": 0.2200000286102295,
+        "max": 0.2200000286102295
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.20499998331069946,
+        "median": 0.21500003337860107,
+        "p95": 0.2200000286102295,
+        "max": 0.2200000286102295
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 4.589999973773956,
+        "median": 4.695000052452087,
+        "p95": 4.753999996185303,
+        "max": 4.759999990463257
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2256000.0,
+        "median": 2820000.0,
+        "p95": 2820000.0,
+        "max": 2820000.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 11278.0,
+        "median": 11280.0,
+        "p95": 11280.0,
+        "max": 11280.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.22999995946884155,
+        "p95": 0.37800000905990594,
+        "max": 0.4150000214576721
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21500003337860107,
+        "median": 0.22999995946884155,
+        "p95": 0.37800000905990594,
+        "max": 0.4150000214576721
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 14.305000007152557,
+        "median": 15.639999985694885,
+        "p95": 16.082999992370606,
+        "max": 16.139999985694885
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2221647.0,
+        "median": 2528533.0,
+        "p95": 2675557.8,
+        "max": 2712214.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 37768.0,
+        "median": 37928.0,
+        "p95": 37963.6,
+        "max": 37971.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.2200000286102295,
+        "p95": 0.2250000238418579,
+        "max": 0.2250000238418579
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.21999996900558472,
+        "median": 0.2200000286102295,
+        "p95": 0.22900002002716063,
+        "max": 0.23000001907348633
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 15.269999980926514,
+        "median": 15.639999985694885,
+        "p95": 15.836000013351441,
+        "max": 15.870000004768372
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2359562.0,
+        "median": 2370625.0,
+        "p95": 2527879.6,
+        "max": 2527933.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 37753.0,
+        "median": 37915.0,
+        "p95": 37927.8,
+        "max": 37930.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 3,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2200000286102295,
+        "median": 0.23000001907348633,
+        "p95": 0.24299995899200438,
+        "max": 0.2449999451637268
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2200000286102295,
+        "median": 0.23000001907348633,
+        "p95": 0.24299995899200438,
+        "max": 0.2449999451637268
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 15.485000014305115,
+        "median": 15.620000004768372,
+        "p95": 15.950999975204468,
+        "max": 16.02999997138977
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2368312.0,
+        "median": 2517200.0,
+        "p95": 2526293.2,
+        "max": 2528400.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 37758.0,
+        "median": 37893.0,
+        "p95": 37943.6,
+        "max": 37948.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2250000238418579,
+        "median": 0.23000001907348633,
+        "p95": 0.24700000286102294,
+        "max": 0.25
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2250000238418579,
+        "median": 0.23000001907348633,
+        "p95": 0.24700000286102294,
+        "max": 0.25
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 24.9549999833107,
+        "median": 25.125,
+        "p95": 25.62900000810623,
+        "max": 25.74500000476837
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2325115.0,
+        "median": 2413120.0,
+        "p95": 2422192.0,
+        "max": 2423120.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 60309.0,
+        "median": 60453.0,
+        "p95": 60554.8,
+        "max": 60578.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.23499995470046997,
+        "median": 0.24500000476837158,
+        "p95": 0.2549999952316284,
+        "max": 0.2549999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.23499995470046997,
+        "median": 0.24500000476837158,
+        "p95": 0.2549999952316284,
+        "max": 0.2549999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 23.584999978542328,
+        "median": 25.125,
+        "p95": 25.296000039577486,
+        "max": 25.325000047683716
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2327346.0,
+        "median": 2417880.0,
+        "p95": 2521674.6,
+        "max": 2521833.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 60384.0,
+        "median": 60505.0,
+        "p95": 60521.4,
+        "max": 60524.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "stockfish_isolated",
+      "variant": "full-multi",
+      "position": "mate",
+      "multipv": 5,
+      "movetime_ms": 1500,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.23500001430511475,
+        "median": 0.24000000953674316,
+        "p95": 0.24500000476837158,
+        "max": 0.24500000476837158
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.23500001430511475,
+        "median": 0.24000000953674316,
+        "p95": 0.24500000476837158,
+        "max": 0.24500000476837158
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 24.655000030994415,
+        "median": 25.399999976158142,
+        "p95": 25.708999979496003,
+        "max": 25.709999978542328
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 245.0,
+        "median": 245.0,
+        "p95": 245.0,
+        "max": 245.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 2322346.0,
+        "median": 2326115.0,
+        "p95": 2417112.0,
+        "max": 2418080.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 60331.0,
+        "median": 60449.0,
+        "p95": 60473.6,
+        "max": 60479.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    {
+      "phase": "cancel",
+      "variant": "full-multi",
+      "position": "middlegame",
+      "multipv": 3,
+      "movetime_ms": 10000,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.2850000262260437,
+        "median": 0.29500001668930054,
+        "p95": 0.3080000042915344,
+        "max": 0.3100000023841858
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.2850000262260437,
+        "median": 0.29500001668930054,
+        "p95": 0.3080000042915344,
+        "max": 0.3100000023841858
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 100.80000001192093,
+        "median": 101.33999997377396,
+        "p95": 101.666000020504,
+        "max": 101.72500002384186
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 12.0,
+        "median": 13.0,
+        "p95": 13.8,
+        "max": 14.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1844637.0,
+        "median": 1917534.0,
+        "p95": 1966734.2,
+        "max": 1969257.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 188153.0,
+        "median": 193671.0,
+        "p95": 198640.2,
+        "max": 198895.0
+      },
+      "cancel_ms": {
+        "n": 5,
+        "min": 0.125,
+        "median": 0.1499999761581421,
+        "p95": 0.17500001192092896,
+        "max": 0.18000000715255737
+      }
+    },
+    {
+      "phase": "after_cancel",
+      "variant": "full-multi",
+      "position": "opening",
+      "multipv": 1,
+      "movetime_ms": 150,
+      "attempted": 5,
+      "failed": 0,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.24000000953674316,
+        "median": 0.25,
+        "p95": 0.2549999952316284,
+        "max": 0.2549999952316284
+      },
+      "first_pv_ms": {
+        "n": 5,
+        "min": 0.24000000953674316,
+        "median": 0.25,
+        "p95": 0.2549999952316284,
+        "max": 0.2549999952316284
+      },
+      "search_ms": {
+        "n": 5,
+        "min": 149.20999997854233,
+        "median": 150.3949999809265,
+        "p95": 150.8800000190735,
+        "max": 150.9800000190735
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 17.0,
+        "median": 17.0,
+        "p95": 18.0,
+        "max": 18.0
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1653420.0,
+        "median": 1672513.0,
+        "p95": 1709308.0,
+        "max": 1717580.0
+      },
+      "last_nodes": {
+        "n": 5,
+        "min": 248013.0,
+        "median": 250877.0,
+        "p95": 256396.2,
+        "max": 257637.0
+      },
+      "cancel_ms": {
+        "n": 0,
+        "min": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  ],
+  "initialization": {
+    "full-single": {
+      "n": 5,
+      "min": 408.18000000715256,
+      "median": 409.52000004053116,
+      "p95": 414.1859999895096,
+      "max": 415.19499999284744
+    },
+    "full-multi": {
+      "n": 5,
+      "min": 375.2099999785423,
+      "median": 378.25,
+      "p95": 406.6719999909401,
+      "max": 413.4399999976158
+    }
+  },
+  "concurrency": [
+    {
+      "variant": "full-single",
+      "phase": "stockfish_pair_isolated",
+      "samples": 5,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.46000003814697266,
+        "median": 0.48000001907348633,
+        "p95": 4.733000016212462,
+        "max": 5.7950000166893005
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 667180.0,
+        "median": 677376.0,
+        "p95": 693439.4,
+        "max": 694097.0
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 23.0,
+        "median": 24.0,
+        "p95": 24.0,
+        "max": 24.0
+      },
+      "input_frame_ms": {
+        "n": 244,
+        "min": 0.06000000238418579,
+        "median": 3.7799999713897705,
+        "p95": 7.1469999790191645,
+        "max": 12.48499995470047
+      },
+      "long_task_count": 0
+    },
+    {
+      "variant": "full-single",
+      "phase": "concurrent",
+      "samples": 5,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.32999998331069946,
+        "median": 0.38999998569488525,
+        "p95": 0.4240000009536743,
+        "max": 0.4300000071525574
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 590819.0,
+        "median": 629133.0,
+        "p95": 642990.6,
+        "max": 644836.0
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 22.0,
+        "median": 23.0,
+        "p95": 23.0,
+        "max": 23.0
+      },
+      "input_frame_ms": {
+        "n": 241,
+        "min": 0.07499998807907104,
+        "median": 3.715000033378601,
+        "p95": 7.339999973773956,
+        "max": 8.814999997615814
+      },
+      "long_task_count": 0
+    },
+    {
+      "variant": "full-single",
+      "phase": "gemma_isolated",
+      "samples": 10,
+      "ttft_ms": {
+        "n": 10,
+        "min": 111.78358300821856,
+        "median": 122.04704200848937,
+        "p95": 131.1818753456464,
+        "max": 131.3086250447668
+      },
+      "tokens_per_s": {
+        "n": 10,
+        "min": 24.03054381610433,
+        "median": 24.233017147143823,
+        "p95": 24.519754595158346,
+        "max": 24.524372548984907
+      }
+    },
+    {
+      "variant": "full-single",
+      "phase": "gemma_concurrent",
+      "samples": 10,
+      "ttft_ms": {
+        "n": 10,
+        "min": 113.95733302924782,
+        "median": 124.7751664777752,
+        "p95": 135.93830016907305,
+        "max": 137.18225003685802
+      },
+      "tokens_per_s": {
+        "n": 10,
+        "min": 21.999640294541162,
+        "median": 23.715517965193833,
+        "p95": 24.32842736112198,
+        "max": 24.40444224370831
+      }
+    },
+    {
+      "variant": "full-multi",
+      "phase": "stockfish_pair_isolated",
+      "samples": 5,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.36500000953674316,
+        "median": 0.41999995708465576,
+        "p95": 2.988999998569488,
+        "max": 3.6299999952316284
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1487816.0,
+        "median": 1531311.0,
+        "p95": 1555186.8,
+        "max": 1557127.0
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 25.0,
+        "median": 26.0,
+        "p95": 26.0,
+        "max": 26.0
+      },
+      "input_frame_ms": {
+        "n": 245,
+        "min": 0.050000011920928955,
+        "median": 3.7949999570846558,
+        "p95": 7.645000028610229,
+        "max": 8.485000014305115
+      },
+      "long_task_count": 0
+    },
+    {
+      "variant": "full-multi",
+      "phase": "concurrent",
+      "samples": 5,
+      "first_eval_ms": {
+        "n": 5,
+        "min": 0.42500001192092896,
+        "median": 0.4449999928474426,
+        "p95": 0.8570000290870665,
+        "max": 0.9550000429153442
+      },
+      "last_nps": {
+        "n": 5,
+        "min": 1303869.0,
+        "median": 1358996.0,
+        "p95": 1413866.0,
+        "max": 1415190.0
+      },
+      "last_depth": {
+        "n": 5,
+        "min": 24.0,
+        "median": 24.0,
+        "p95": 24.8,
+        "max": 25.0
+      },
+      "input_frame_ms": {
+        "n": 240,
+        "min": 0.08000004291534424,
+        "median": 3.752499997615814,
+        "p95": 7.660500025749206,
+        "max": 8.125
+      },
+      "long_task_count": 0
+    },
+    {
+      "variant": "full-multi",
+      "phase": "gemma_isolated",
+      "samples": 10,
+      "ttft_ms": {
+        "n": 10,
+        "min": 111.38704197946936,
+        "median": 122.25627098814584,
+        "p95": 132.37917077785823,
+        "max": 133.35495797218755
+      },
+      "tokens_per_s": {
+        "n": 10,
+        "min": 24.188060424268553,
+        "median": 24.41826636478451,
+        "p95": 24.669607673374617,
+        "max": 24.765539063060842
+      }
+    },
+    {
+      "variant": "full-multi",
+      "phase": "gemma_concurrent",
+      "samples": 10,
+      "ttft_ms": {
+        "n": 10,
+        "min": 116.53720802860335,
+        "median": 129.6478330041282,
+        "p95": 137.39423764054663,
+        "max": 138.01437499932945
+      },
+      "tokens_per_s": {
+        "n": 10,
+        "min": 23.00003188373492,
+        "median": 23.74822124716912,
+        "p95": 24.347668669570528,
+        "max": 24.44987389883014
+      }
+    }
+  ],
+  "resources": {
+    "ollama_rss_peak_mib": 7742.984375,
+    "chromium_rss_peak_mib": 2443.859375
+  },
+  "resource_measurement_available": true,
+  "lock_sha256": {
+    "package-lock.json": "dbe9ff92fd9080207dfc4e84b0561d4ae1a1b193a8ab9b78e3d857055e24ff4c",
+    "requirements.lock": "710ea871dfe22f73788a2dd0e4e6c2e5fd53fc02a41626020061c0397e92c2ca",
+    ".node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4"
+  },
+  "recommendation": {
+    "stockfish_threads": 2,
+    "hash_mib": 64,
+    "gemma_parallel_requests": 1,
+    "num_ctx": 8192,
+    "num_predict": 192,
+    "basis": "Scelta fra i profili effettivamente provati: 2 thread solo con NPS concorrente >15% rispetto a 1 thread, input/frame p95 ≤100 ms, assenza di long task e telemetria di processo. Hash/contesto non ottimizzati con una sweep dedicata."
+  },
+  "failed_observations": 0,
+  "interrupted": false
+}

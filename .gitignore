@@ -1,0 +1,15 @@
+.venv/
+.toolchain/
+.cache/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+playwright-report/
+test-results/
+benchmarks/runs/
+apps/web/public/engine/
+.DS_Store
+.env*
+!.env.example

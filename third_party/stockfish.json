@@ -1,0 +1,114 @@
+{
+  "package_version": "19.0.1",
+  "git_commit": "0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6",
+  "source_reference": "GitHub release tag resolved to commit; source package version matched (npm gitHead absent)",
+  "release_asset_checks": [
+    {
+      "name": "stockfish-19-asm.js",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-lite-single.js",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-lite-single.wasm",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-lite.js",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-lite.wasm",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-single.js",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19-single.wasm",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19.js",
+      "size_matches": true,
+      "release_sha256_checked": true
+    },
+    {
+      "name": "stockfish-19.wasm",
+      "size_matches": true,
+      "release_sha256_checked": true
+    }
+  ],
+  "source_url": "https://github.com/nmrugg/stockfish.js/tree/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6",
+  "source_archive_url": "https://github.com/nmrugg/stockfish.js/archive/0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6.tar.gz",
+  "npm_integrity": "sha512-bTwsO4e9HAwPBKls1+szcfibmaWRNzTF20rQE/XPdB3LOSoT6XTZDr1zYwriwSRRFT5MkvqrglPmJrKEVXGnyQ==",
+  "license": "GPL-3.0",
+  "note": "Unmodified npm JS/WASM matched to the published release. Immutable source commit and npm integrity are preserved.",
+  "files": [
+    {
+      "name": "stockfish-19-asm.js",
+      "bytes": 3155627,
+      "sha256": "c07dad9a00a89f4b1dcba3971d58d8078715556eac0212368e4aab510e1e27c9"
+    },
+    {
+      "name": "stockfish-19-lite-single.js",
+      "bytes": 28230,
+      "sha256": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a"
+    },
+    {
+      "name": "stockfish-19-lite-single.wasm",
+      "bytes": 1845971,
+      "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de"
+    },
+    {
+      "name": "stockfish-19-lite.js",
+      "bytes": 33426,
+      "sha256": "dac939ff529668e0168b2f615145ec18b029b753deb6963fd7319d788f964333"
+    },
+    {
+      "name": "stockfish-19-lite.wasm",
+      "bytes": 1697617,
+      "sha256": "ddf06cdaf0b8e35c11b40530e44db96c2a99c9029c8d621dd9fca97e4872770c"
+    },
+    {
+      "name": "stockfish-19-single.js",
+      "bytes": 28130,
+      "sha256": "8071dee87312f74805a859de933e1a1ef465579ab1a51fbd597388cdce9d444d"
+    },
+    {
+      "name": "stockfish-19-single.wasm",
+      "bytes": 99169054,
+      "sha256": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740"
+    },
+    {
+      "name": "stockfish-19.js",
+      "bytes": 33326,
+      "sha256": "623ee70a10d6dc202375127b49e2e1822635f9ab07693ae7be28e50a787f6218"
+    },
+    {
+      "name": "stockfish-19.wasm",
+      "bytes": 99076105,
+      "sha256": "a599d78d72e0722d8895be84aca8b492d12e8bba3cdfcbcbc4a64017888c6667"
+    }
+  ],
+  "variants": {
+    "full-single": {
+      "worker_url": "/engine/stockfish-19-single.js",
+      "threads": 1
+    },
+    "full-multi": {
+      "worker_url": "/engine/stockfish-19.js",
+      "threads": 2
+    }
+  }
+}

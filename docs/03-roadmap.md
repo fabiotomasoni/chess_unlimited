@@ -2,7 +2,8 @@
 
 Ogni incremento consegna un comportamento completo e verificabile. Nessuna
 scadenza o latenza viene promessa prima del preflight e dei benchmark. Questa
-prima consegna è **progettazione**: tutti gli incrementi seguenti sono futuri.
+prima consegna definisce le fondamenta approvate. M0 è in validazione; gli
+incrementi successivi richiedono le rispettive verifiche e approvazioni.
 
 ## 1. Incrementi e dipendenze
 
@@ -161,9 +162,9 @@ suite che ripetono soltanto i dettagli dell'implementazione.
 | Batch dipendente dal browser | Revisione sospesa chiudendo la scheda | Checkpoint e stato esplicito; adapter nativo futuro se necessario |
 | Scritture SQLite frequenti | Contesa e blocco API | Coalescing, writer unico, transazioni brevi e I/O fuori event loop |
 | Patte e normalizzazione diverse JS/Python | Incoerenza regolamentare | Corpus di conformità e policy comune |
-| Licenze dei componenti e degli asset | Distribuzione non conforme | Inventario della copia esatta, sorgenti corrispondenti e licenza progetto da formalizzare prima del rilascio |
+| Licenze dei componenti e degli asset | Distribuzione non conforme | Inventario della copia esatta, sorgenti corrispondenti e licenza progetto GPL-3.0-or-later |
 
 Le scelte aperte non modificano le tecnologie approvate: riguardano versioni,
-build e budget misurabili. La scelta finale di licenza del codice e packaging
-si formalizza prima di distribuire; nessun servizio a pagamento o account cloud
+build e budget misurabili. La licenza del codice è GPL-3.0-or-later; il packaging
+si verifica prima di distribuire. Nessun servizio a pagamento o account cloud
 è un requisito di implementazione.

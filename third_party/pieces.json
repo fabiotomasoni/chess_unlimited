@@ -1,0 +1,75 @@
+{
+  "set": "cburnett",
+  "author": "Colin M. L. Burnett",
+  "source_package": "@lichess-org/chessground",
+  "source_version": "10.1.1",
+  "source_asset": "assets/chessground.cburnett.css",
+  "source_asset_sha256": "f9216192b5383a83e62a81de1cf58520f7c251f6f24930f5710a3c797f78ced4",
+  "npm_integrity": "sha512-IBEs8+J64/zE8QB4NXxsvpjm/tHRjfQAdWwUh4xzqqN+RValgthWHemLnxsmtHFwuxvO4lHd+crp1ecgZxKVoQ==",
+  "source_url": "https://www.npmjs.com/package/@lichess-org/chessground/v/10.1.1",
+  "original_declared_license": "GPL-2.0-or-later (Cburnett attribution in Lichess COPYING)",
+  "distributed_license": "GPL-3.0-or-later (pinned Chessground distribution)",
+  "modifications": "Only base64 decoding from the bundled CSS; SVG bytes unchanged.",
+  "files": [
+    {
+      "name": "wP.svg",
+      "sha256": "c2d652c07fcdb4fb983ad26e45908e631e955bfd84cbae3e93ef5c26f5ad74ab",
+      "bytes": 403
+    },
+    {
+      "name": "wB.svg",
+      "sha256": "a0341e416a85b6bd05020bd9a3615f0d4359ebc776cfd9b2bbf2813ca1b73e0e",
+      "bytes": 706
+    },
+    {
+      "name": "wN.svg",
+      "sha256": "1407efd029cc1a59410db0a6b8c596817914c9c5edae303be7374b3d25dd82b4",
+      "bytes": 598
+    },
+    {
+      "name": "wR.svg",
+      "sha256": "c7033117813319e3c477629d337516e051ac2a5438460ad3abf21a8d9bca5bb0",
+      "bytes": 485
+    },
+    {
+      "name": "wQ.svg",
+      "sha256": "06cd2e8ab40436c3f7f841642e65cabf27c1a554ecdf67e984d778ad74c169ac",
+      "bytes": 785
+    },
+    {
+      "name": "wK.svg",
+      "sha256": "3f7f546c1c672cd4939c8577bdb53359517939a6719b4d65fb90c0c3a6e9d0ed",
+      "bytes": 616
+    },
+    {
+      "name": "bP.svg",
+      "sha256": "fbf212c48bae17e1438369893b8b053f5a22128301514168a7961d984cb02257",
+      "bytes": 391
+    },
+    {
+      "name": "bB.svg",
+      "sha256": "b4343211dfa30fd8fb54f02bb6c088dfd64d586699503c7e4b38248546cab986",
+      "bytes": 723
+    },
+    {
+      "name": "bN.svg",
+      "sha256": "c9c51d6d11c2e3993bed1678cf744a205cf56f23c9d13df5af7ed664243e1c1c",
+      "bytes": 820
+    },
+    {
+      "name": "bR.svg",
+      "sha256": "6408c626e971e5cc09cbebc2f8c7b6e5db1ffe29ae612476ff474d53d0103c5b",
+      "bytes": 578
+    },
+    {
+      "name": "bQ.svg",
+      "sha256": "11989a32b8925061ddc6dcc63f9706cdef1f0575161345fb5050d7bba703605e",
+      "bytes": 918
+    },
+    {
+      "name": "bK.svg",
+      "sha256": "324683f02ba4eb5e24cc9b8a9059d6f95d47bb1fff6c2ef0994d247ade9bb23f",
+      "bytes": 818
+    }
+  ]
+}

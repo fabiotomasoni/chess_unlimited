@@ -1,0 +1,8 @@
+[
+  {"id":"opening","category":"apertura","fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"},
+  {"id":"middlegame","category":"mediogioco","fen":"r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 6 6"},
+  {"id":"tactic","category":"tattica","fen":"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"},
+  {"id":"strategy","category":"strategia","fen":"r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 2 8"},
+  {"id":"endgame","category":"finale","fen":"8/5pk1/6p1/3P4/4K3/8/8/8 w - - 0 40"},
+  {"id":"mate","category":"matto in una","fen":"7k/8/5KQ1/8/8/8/8/8 w - - 0 1","expected_mate":true}
+]

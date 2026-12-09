@@ -1,9 +1,8 @@
 # Fonti primarie e dipendenze
 
-Consultate il **9 dicembre 2026**. Le pagine upstream sono modificabili: per
-l'implementazione si registreranno release/commit, termini e hash delle copie
-effettivamente acquisite. Le fonti documentano capacità e vincoli dei componenti,
-non prestazioni già misurate di questa applicazione.
+Le pagine upstream sono modificabili: l'implementazione registra release/commit,
+termini e hash delle copie effettivamente acquisite. Le fonti documentano
+capacità e vincoli dei componenti; le misure effettive sono nel report M0.
 
 | ID | Fonte | Uso nel progetto |
 | --- | --- | --- |
@@ -17,8 +16,7 @@ non prestazioni già misurate di questa applicazione.
 | S8 | [Stockfish — About / GPL](https://stockfishchess.org/about/) e [README upstream](https://github.com/official-stockfish/Stockfish/blob/master/README.md) | GPLv3 e disponibilità del sorgente corrispondente al binario distribuito |
 | S9 | [Lichess — COPYING](https://github.com/lichess-org/lila/blob/master/COPYING.md) | Attribuzione Cburnett e licenza dichiarata per quella copia degli SVG; conservare versione precisa e condizioni prima del riuso |
 
-Non sono stati copiati asset, sorgenti di dipendenze o pesi dal web. La proposta
-di dipendenze di supporto comprende Vite, FastAPI, Pydantic, httpx, python-chess
-e strumenti di test; la loro compatibilità/versione sarà provata in M0 e
-registrata nell'inventario delle dipendenze. Non vengono aggiunte dipendenze
-per le sole funzionalità future.
+M0 acquisisce dipendenze e asset con versioni fissate e conserva attribuzioni,
+hash e sorgenti upstream. I pesi Gemma esistenti non vengono scaricati di nuovo.
+I pezzi Cburnett sono estratti dalla copia inclusa nella distribuzione fissata
+di Chessground. Nessuna dipendenza viene aggiunta per le sole funzionalità future.
