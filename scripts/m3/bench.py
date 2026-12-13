@@ -13,7 +13,7 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'apps/backend/src'))
-from chess_coach.coach import CoachRequest, MODEL_ERRORS, Ollama, fallback, rank
+from chess_coach.coach import CoachRequest, GenerationSlot, MODEL_ERRORS, Ollama, fallback, rank, validate_plan
 from chess_coach.evidence import EvidencePacket
 from chess_coach.storage import Storage
 from chess_coach.understanding import understand
@@ -42,7 +42,7 @@ async def benchmark(samples):
         storage=Storage(Path(directory)/'synthetic.sqlite3')
         storage.configure('intermediate',True)
         for index,(case,fen,question) in enumerate(CASES):
-            phases={key:[] for key in ('extraction_ms','fallback_ms','sqlite_ms')}
+            phases={key:[] for key in ('extraction_ms','fallback_ms','validation_ms','sqlite_ms','sqlite_read_ms')}
             inference=[]
             for i in range(samples):
                 data=fixture(fen,revision=i)
@@ -58,6 +58,14 @@ async def benchmark(samples):
                 start=perf_counter()
                 storage.record(packet,relevant[:40],comments,'intermediate',None)
                 phases['sqlite_ms'].append((perf_counter()-start)*1000)
+                start=perf_counter()
+                storage.preferences()
+                phases['sqlite_read_ms'].append((perf_counter()-start)*1000)
+                plan=json.dumps({'blocks':[{'evidence':item.id,'concept':'observe'} for item in relevant[:3]]})
+                allowed={item.id:item for item in relevant}
+                start=perf_counter()
+                validate_plan(plan,allowed,'intermediate')
+                phases['validation_ms'].append((perf_counter()-start)*1000)
                 if availability=='ready':
                     request=CoachRequest(packet=packet,level='intermediate',question=question if i%2 else '')
                     try:
@@ -69,8 +77,26 @@ async def benchmark(samples):
                     except MODEL_ERRORS:
                         inference.append({'status':'FALLBACK'})
             results.append({'case':case,**{metric:dist(values) for metric,values in phases.items()},'gemma_runs':inference})
+    cancellation=[]
+    contention=[]
+    for _ in range(samples*4):
+        slot=GenerationSlot()
+        automatic=await slot.acquire(False)
+        started=perf_counter()
+        rejected=await asyncio.gather(*(slot.acquire(False) for _ in range(4)))
+        assert rejected==[None]*4
+        contention.append((perf_counter()-started)*1000)
+        started=perf_counter()
+        explicit=asyncio.create_task(slot.acquire(True))
+        await automatic[1].wait()
+        slot.release(automatic)
+        replacement=await explicit
+        cancellation.append((perf_counter()-started)*1000)
+        slot.release(replacement)
     return {'method':'Four synthetic legal positions, fresh SQLite rows; no browser or concurrent Stockfish',
-            'gemma':availability,'first_call_cold_state':'unknown','groups':results}
+            'gemma':availability,'first_call_cold_state':'unknown','groups':results,
+            'scheduler_only':{'method':'asyncio slot, no model transport; reject 4 automatic contenders and preempt for one explicit request',
+                              'contention_ms':dist(contention),'logical_cancellation_ms':dist(cancellation)}}
 
 
 if __name__=='__main__':

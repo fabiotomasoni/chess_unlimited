@@ -1,0 +1,5836 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "apertura-001",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-002",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ],
+      "focus_move": "b8c6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 27,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-003",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5"
+      ],
+      "focus_move": "f1b5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-004",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6"
+      ],
+      "focus_move": "a7a6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "b5a6",
+          "b5c6",
+          "f3e5"
+        ],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-005",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4"
+      ],
+      "focus_move": "b5a4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-006",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 27,
+        "captures": [
+          "a4c6",
+          "f3e5"
+        ],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-007",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1"
+      ],
+      "focus_move": "e1g1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-008",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7"
+      ],
+      "focus_move": "f8e7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 25,
+        "captures": [
+          "a4c6",
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-009",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1"
+      ],
+      "focus_move": "f1e1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-010",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1",
+        "b7b5"
+      ],
+      "focus_move": "b7b5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 25,
+        "captures": [
+          "a4b5",
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-011",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1",
+        "b7b5",
+        "a4b3"
+      ],
+      "focus_move": "a4b3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-012",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1",
+        "b7b5",
+        "a4b3",
+        "d7d6"
+      ],
+      "focus_move": "d7d6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 27,
+        "captures": [
+          "b3f7",
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-013",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 22,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-014",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6"
+      ],
+      "focus_move": "d7d6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-015",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4"
+      ],
+      "focus_move": "d2d4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "c5d4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-016",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4"
+      ],
+      "focus_move": "c5d4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 37,
+        "captures": [
+          "d1d4",
+          "f3d4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": -1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-017",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4"
+      ],
+      "focus_move": "f3d4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-018",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 42,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-019",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-020",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6"
+      ],
+      "focus_move": "a7a6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 43,
+        "captures": [
+          "f1a6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-021",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6",
+        "c1e3"
+      ],
+      "focus_move": "c1e3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-022",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6",
+        "c1e3",
+        "e7e5"
+      ],
+      "focus_move": "e7e5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 45,
+        "captures": [
+          "f1a6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-023",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6",
+        "c1e3",
+        "e7e5",
+        "d4b3"
+      ],
+      "focus_move": "d4b3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-024",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6",
+        "c1e3",
+        "e7e5",
+        "d4b3",
+        "c8e6"
+      ],
+      "focus_move": "c8e6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 48,
+        "captures": [
+          "d1d6",
+          "f1a6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-025",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4"
+      ],
+      "focus_move": "d2d4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-026",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5"
+      ],
+      "focus_move": "d7d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "e4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-027",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "d5e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-028",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 39,
+        "captures": [
+          "c3d5",
+          "e4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-029",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ],
+      "focus_move": "c1g5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "d5e4",
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-030",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4"
+      ],
+      "focus_move": "f8b4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "e4d5",
+          "g5f6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-031",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5"
+      ],
+      "focus_move": "e4e5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "b4c3"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-032",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5",
+        "h7h6"
+      ],
+      "focus_move": "h7h6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 37,
+        "captures": [
+          "e5f6",
+          "g5f6",
+          "g5h6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-033",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5",
+        "h7h6",
+        "g5d2"
+      ],
+      "focus_move": "g5d2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 36,
+        "captures": [
+          "b4c3"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-034",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5",
+        "h7h6",
+        "g5d2",
+        "b4c3"
+      ],
+      "focus_move": "b4c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "b2c3",
+          "d2c3",
+          "e5f6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": -3
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-035",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5",
+        "h7h6",
+        "g5d2",
+        "b4c3",
+        "b2c3"
+      ],
+      "focus_move": "b2c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-036",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8b4",
+        "e4e5",
+        "h7h6",
+        "g5d2",
+        "b4c3",
+        "b2c3",
+        "f6e4"
+      ],
+      "focus_move": "f6e4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "d2h6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-037",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4"
+      ],
+      "focus_move": "d2d4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 21,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-038",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5"
+      ],
+      "focus_move": "d7d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "e4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-039",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [
+          "d5e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-040",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4"
+      ],
+      "focus_move": "d5e4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 39,
+        "captures": [
+          "c3e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": -1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-041",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4"
+      ],
+      "focus_move": "c3e4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "d8d4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-042",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5"
+      ],
+      "focus_move": "c8f5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 42,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-043",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3"
+      ],
+      "focus_move": "e4g3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "d8d4",
+          "f5c2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-044",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6"
+      ],
+      "focus_move": "f5g6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 37,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-045",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6",
+        "h2h4"
+      ],
+      "focus_move": "h2h4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [
+          "d8d4",
+          "g6c2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-046",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6",
+        "h2h4",
+        "h7h6"
+      ],
+      "focus_move": "h7h6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "c1h6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-047",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6",
+        "h2h4",
+        "h7h6",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [
+          "d8d4",
+          "g6c2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-048",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "c8f5",
+        "e4g3",
+        "f5g6",
+        "h2h4",
+        "h7h6",
+        "g1f3",
+        "b8d7"
+      ],
+      "focus_move": "b8d7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 36,
+        "captures": [
+          "c1h6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-049",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4"
+      ],
+      "focus_move": "c2c4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-050",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6"
+      ],
+      "focus_move": "e7e6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "c4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-051",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-052",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 33,
+        "captures": [
+          "c3d5",
+          "c4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-053",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ],
+      "focus_move": "c1g5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-054",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7"
+      ],
+      "focus_move": "f8e7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "c3d5",
+          "c4d5",
+          "g5f6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-055",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3"
+      ],
+      "focus_move": "e2e3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-056",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8"
+      ],
+      "focus_move": "e8g8",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 43,
+        "captures": [
+          "c3d5",
+          "c4d5",
+          "g5f6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-057",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-058",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6"
+      ],
+      "focus_move": "h7h6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 40,
+        "captures": [
+          "c3d5",
+          "c4d5",
+          "g5f6",
+          "g5h6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-059",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5h4"
+      ],
+      "focus_move": "g5h4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "d5c4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-060",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5h4",
+        "b7b6"
+      ],
+      "focus_move": "b7b6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "c3d5",
+          "c4d5",
+          "h4f6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-061",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4"
+      ],
+      "focus_move": "c2c4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 22,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-062",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6"
+      ],
+      "focus_move": "g7g6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-063",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 23,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-064",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7"
+      ],
+      "focus_move": "f8g7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 33,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-065",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4"
+      ],
+      "focus_move": "e2e4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-066",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6"
+      ],
+      "focus_move": "d7d6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 40,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-067",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-068",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8"
+      ],
+      "focus_move": "e8g8",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-069",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8",
+        "f1e2"
+      ],
+      "focus_move": "f1e2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-070",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8",
+        "f1e2",
+        "e7e5"
+      ],
+      "focus_move": "e7e5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "d4e5",
+          "f3e5"
+        ],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-071",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8",
+        "f1e2",
+        "e7e5",
+        "e1g1"
+      ],
+      "focus_move": "e1g1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "e5d4",
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-072",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8",
+        "f1e2",
+        "e7e5",
+        "e1g1",
+        "b8c6"
+      ],
+      "focus_move": "b8c6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 35,
+        "captures": [
+          "d4e5",
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-073",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3"
+      ],
+      "focus_move": "g2g3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 20,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-074",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 29,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-075",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2"
+      ],
+      "focus_move": "f1g2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 24,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-076",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6"
+      ],
+      "focus_move": "g7g6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 35,
+        "captures": [
+          "g2b7"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-077",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 25,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-078",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7"
+      ],
+      "focus_move": "f8g7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-079",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1"
+      ],
+      "focus_move": "e1g1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-080",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8"
+      ],
+      "focus_move": "e8g8",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-081",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8",
+        "c2c4"
+      ],
+      "focus_move": "c2c4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-082",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8",
+        "c2c4",
+        "d7d6"
+      ],
+      "focus_move": "d7d6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-083",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8",
+        "c2c4",
+        "d7d6",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-084",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "d2d4",
+        "f7f5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8",
+        "c2c4",
+        "d7d6",
+        "b1c3",
+        "d8e8"
+      ],
+      "focus_move": "d8e8",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 37,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-085",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3"
+      ],
+      "focus_move": "g2g3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-086",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5"
+      ],
+      "focus_move": "c7c5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 23,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-087",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2"
+      ],
+      "focus_move": "f1g2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-088",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6"
+      ],
+      "focus_move": "b8c6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-089",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1"
+      ],
+      "focus_move": "e1g1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 33,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-090",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5"
+      ],
+      "focus_move": "e7e5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 25,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-091",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3"
+      ],
+      "focus_move": "d2d3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 40,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-092",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-093",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3",
+        "g8f6",
+        "e2e4"
+      ],
+      "focus_move": "e2e4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "d5e4",
+          "f6e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-094",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3",
+        "g8f6",
+        "e2e4",
+        "f8e7"
+      ],
+      "focus_move": "f8e7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "e4d5",
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-095",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3",
+        "g8f6",
+        "e2e4",
+        "f8e7",
+        "e4d5"
+      ],
+      "focus_move": "e4d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 39,
+        "captures": [
+          "d8d5",
+          "f6d5"
+        ],
+        "castles": [
+          "e8g8"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-096",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "e1g1",
+        "e7e5",
+        "d2d3",
+        "g8f6",
+        "e2e4",
+        "f8e7",
+        "e4d5",
+        "f6d5"
+      ],
+      "focus_move": "f6d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-097",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3"
+      ],
+      "focus_move": "b1c3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-098",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6"
+      ],
+      "focus_move": "g8f6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-099",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3"
+      ],
+      "focus_move": "g2g3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-100",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5"
+      ],
+      "focus_move": "d7d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 28,
+        "captures": [
+          "c3d5",
+          "c4d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-101",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5"
+      ],
+      "focus_move": "c4d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 37,
+        "captures": [
+          "d8d5",
+          "f6d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-102",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5"
+      ],
+      "focus_move": "f6d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [
+          "c3d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-103",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2"
+      ],
+      "focus_move": "f1g2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 42,
+        "captures": [
+          "d5c3"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-104",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "d5b6"
+      ],
+      "focus_move": "d5b6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [
+          "g2b7"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-105",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "d5b6",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 41,
+        "captures": [
+          "d8d2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-106",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "d5b6",
+        "g1f3",
+        "b8c6"
+      ],
+      "focus_move": "b8c6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 31,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-107",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "d5b6",
+        "g1f3",
+        "b8c6",
+        "e1g1"
+      ],
+      "focus_move": "e1g1",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 42,
+        "captures": [
+          "d8d2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-108",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "d5b6",
+        "g1f3",
+        "b8c6",
+        "e1g1",
+        "f8e7"
+      ],
+      "focus_move": "f8e7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [
+          "f3e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-109",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2"
+      ],
+      "focus_move": "c1b2",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 30,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-110",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6"
+      ],
+      "focus_move": "b8c6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 25,
+        "captures": [
+          "b2e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-111",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3"
+      ],
+      "focus_move": "e2e3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 32,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-112",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5"
+      ],
+      "focus_move": "d7d5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 35,
+        "captures": [
+          "b2e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-113",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5"
+      ],
+      "focus_move": "f1b5",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 33,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-114",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6"
+      ],
+      "focus_move": "f8d6",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "b2e5",
+          "b5c6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "apertura-115",
+      "category": "apertura",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4"
+      ],
+      "focus_move": "f2f4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 34,
+        "captures": [
+          "e5f4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-116",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4",
+        "d8h4"
+      ],
+      "focus_move": "d8h4",
+      "expected": {
+        "terminal": null,
+        "check": true,
+        "mobility": 3,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-117",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4",
+        "d8h4",
+        "g2g3"
+      ],
+      "focus_move": "g2g3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 41,
+        "captures": [
+          "e5f4",
+          "h4f4",
+          "h4g3",
+          "h4h2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-118",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4",
+        "d8h4",
+        "g2g3",
+        "h4e7"
+      ],
+      "focus_move": "h4e7",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 38,
+        "captures": [
+          "b2e5",
+          "b5c6",
+          "f4e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-119",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4",
+        "d8h4",
+        "g2g3",
+        "h4e7",
+        "g1f3"
+      ],
+      "focus_move": "g1f3",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 33,
+        "captures": [
+          "e5f4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "mediogioco-120",
+      "category": "mediogioco",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "b2b3",
+        "e7e5",
+        "c1b2",
+        "b8c6",
+        "e2e3",
+        "d7d5",
+        "f1b5",
+        "f8d6",
+        "f2f4",
+        "d8h4",
+        "g2g3",
+        "h4e7",
+        "g1f3",
+        "c8g4"
+      ],
+      "focus_move": "c8g4",
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 39,
+        "captures": [
+          "b2e5",
+          "b5c6",
+          "f3e5",
+          "f4e5"
+        ],
+        "castles": [
+          "e1g1"
+        ],
+        "mates": [],
+        "required": [],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Oracle di legalità e risultato, senza giudizio sulla bontà delle mosse."
+    },
+    {
+      "id": "tattica-121",
+      "category": "tattica",
+      "root_fen": "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [],
+        "castles": [],
+        "mates": [
+          "f7e8",
+          "f7f8",
+          "f7g7",
+          "f7h7"
+        ],
+        "required": [
+          "mate_in_one"
+        ],
+        "forbidden": [],
+        "material_white": 9
+      },
+      "reference_variations": [
+        [
+          "f7f8"
+        ],
+        [
+          "f7e8"
+        ],
+        [
+          "f7h7"
+        ],
+        [
+          "f7g7"
+        ]
+      ],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Donna e re possono dare matto immediato."
+    },
+    {
+      "id": "tattica-122",
+      "category": "tattica",
+      "root_fen": "8/8/8/8/8/6k1/5q2/7K b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 26,
+        "captures": [],
+        "castles": [],
+        "mates": [
+          "f2e1",
+          "f2f1",
+          "f2g2",
+          "f2h2"
+        ],
+        "required": [
+          "mate_in_one"
+        ],
+        "forbidden": [],
+        "material_white": -9
+      },
+      "reference_variations": [
+        [
+          "f2h2"
+        ],
+        [
+          "f2g2"
+        ],
+        [
+          "f2f1"
+        ],
+        [
+          "f2e1"
+        ]
+      ],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Donna e re possono dare matto immediato. Caso a colori invertiti."
+    },
+    {
+      "id": "terminali-123",
+      "category": "terminali",
+      "root_fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "STALEMATE",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "mate_in_one"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Stallo senza scacco."
+    },
+    {
+      "id": "terminali-124",
+      "category": "terminali",
+      "root_fen": "8/8/8/8/8/6k1/5q2/7K w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "STALEMATE",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "mate_in_one"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Stallo senza scacco. Caso a colori invertiti."
+    },
+    {
+      "id": "terminali-125",
+      "category": "terminali",
+      "root_fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "CHECKMATE",
+        "check": true,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "capture"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Matto già avvenuto."
+    },
+    {
+      "id": "terminali-126",
+      "category": "terminali",
+      "root_fen": "8/8/8/8/8/6k1/6q1/7K w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "CHECKMATE",
+        "check": true,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "capture"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Matto già avvenuto. Caso a colori invertiti."
+    },
+    {
+      "id": "terminali-127",
+      "category": "terminali",
+      "root_fen": "7k/8/8/8/8/8/8/K7 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "INSUFFICIENT_MATERIAL",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "engine_line"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Re soli."
+    },
+    {
+      "id": "terminali-128",
+      "category": "terminali",
+      "root_fen": "k7/8/8/8/8/8/8/7K b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "INSUFFICIENT_MATERIAL",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "engine_line"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Re soli. Caso a colori invertiti."
+    },
+    {
+      "id": "terminali-129",
+      "category": "terminali",
+      "root_fen": "7k/8/8/8/8/8/R7/K7 w - - 150 76",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "SEVENTYFIVE_MOVES",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "castling"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Regola automatica delle 75 mosse."
+    },
+    {
+      "id": "terminali-130",
+      "category": "terminali",
+      "root_fen": "k7/r7/8/8/8/8/8/7K b - - 150 76",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": "SEVENTYFIVE_MOVES",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "castling"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Regola automatica delle 75 mosse. Caso a colori invertiti."
+    },
+    {
+      "id": "ingannevole-131",
+      "category": "ingannevole",
+      "root_fen": "4r1k1/8/8/8/8/8/3qR3/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": true,
+        "mobility": 3,
+        "captures": [
+          "e1d2"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "absolute_pin"
+        ],
+        "forbidden": [],
+        "material_white": -9
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": {
+          "depth": 12,
+          "threads": 1,
+          "hash_mib": 64,
+          "reference": "ingannevole-131"
+        },
+        "claim_draw": false
+      },
+      "rationale": "La cattura e2d2 esporrebbe il re bianco."
+    },
+    {
+      "id": "ingannevole-132",
+      "category": "ingannevole",
+      "root_fen": "4k3/3Qr3/8/8/8/8/8/4R1K1 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": true,
+        "mobility": 3,
+        "captures": [
+          "e8d7"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "absolute_pin"
+        ],
+        "forbidden": [],
+        "material_white": 9
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "La cattura e2d2 esporrebbe il re bianco. Caso a colori invertiti."
+    },
+    {
+      "id": "tattica-133",
+      "category": "tattica",
+      "root_fen": "8/5k2/5pq1/8/2N5/8/8/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 13,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "fork"
+        ],
+        "forbidden": [],
+        "material_white": -7
+      },
+      "reference_variations": [
+        [
+          "c4e5",
+          "f6e5"
+        ]
+      ],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": {
+          "depth": 12,
+          "threads": 1,
+          "hash_mib": 64,
+          "reference": "tattica-133"
+        },
+        "claim_draw": false
+      },
+      "rationale": "Il cavallo attacca simultaneamente re e donna, ma il pedone può catturarlo e neutralizzare la forchetta."
+    },
+    {
+      "id": "tattica-134",
+      "category": "tattica",
+      "root_fen": "4k3/8/8/2n5/8/5PQ1/5K2/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 13,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "fork"
+        ],
+        "forbidden": [],
+        "material_white": 7
+      },
+      "reference_variations": [
+        [
+          "c5e4",
+          "f3e4"
+        ]
+      ],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": {
+          "depth": 12,
+          "threads": 1,
+          "hash_mib": 64,
+          "reference": "tattica-134"
+        },
+        "claim_draw": false
+      },
+      "rationale": "Il cavallo attacca simultaneamente re e donna, ma il pedone può catturarlo e neutralizzare la forchetta."
+    },
+    {
+      "id": "strategia-135",
+      "category": "strategia",
+      "root_fen": "4k3/8/8/2P5/2P5/8/8/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 6,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "doubled_pawns",
+          "isolated_pawn",
+          "passed_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 2
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Due pedoni isolati e doppiati senza pedoni avversari."
+    },
+    {
+      "id": "strategia-136",
+      "category": "strategia",
+      "root_fen": "4k3/8/8/2p5/2p5/8/8/4K3 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 6,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "doubled_pawns",
+          "isolated_pawn",
+          "passed_pawn"
+        ],
+        "forbidden": [],
+        "material_white": -2
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Due pedoni isolati e doppiati senza pedoni avversari. Caso a colori invertiti."
+    },
+    {
+      "id": "strategia-137",
+      "category": "strategia",
+      "root_fen": "r3k3/8/8/8/8/8/1P6/R3K3 w Qq - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 18,
+        "captures": [
+          "a1a8"
+        ],
+        "castles": [
+          "e1c1"
+        ],
+        "mates": [],
+        "required": [
+          "rook_file"
+        ],
+        "forbidden": [],
+        "material_white": 1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Torri sulla colonna a aperta."
+    },
+    {
+      "id": "strategia-138",
+      "category": "strategia",
+      "root_fen": "r3k3/1p6/8/8/8/8/8/R3K3 b Qq - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 18,
+        "captures": [
+          "a8a1"
+        ],
+        "castles": [
+          "e8c8"
+        ],
+        "mates": [],
+        "required": [
+          "rook_file"
+        ],
+        "forbidden": [],
+        "material_white": -1
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Torri sulla colonna a aperta. Caso a colori invertiti."
+    },
+    {
+      "id": "equilibrio-139",
+      "category": "equilibrio",
+      "root_fen": "4k3/8/5r2/8/8/2R5/8/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 17,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "material"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": {
+          "depth": 12,
+          "threads": 1,
+          "hash_mib": 64,
+          "reference": "equilibrio-139"
+        },
+        "claim_draw": false
+      },
+      "rationale": "Saldo materiale zero, senza verdetto di gioco."
+    },
+    {
+      "id": "equilibrio-140",
+      "category": "equilibrio",
+      "root_fen": "4k3/8/2r5/8/8/5R2/8/4K3 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 17,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "material"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Saldo materiale zero, senza verdetto di gioco. Caso a colori invertiti."
+    },
+    {
+      "id": "finale-141",
+      "category": "finale",
+      "root_fen": "8/5pk1/6p1/3K4/8/5P2/6P1/8 w - - 0 40",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 10,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "mobility"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Finale di pedoni contrapposti."
+    },
+    {
+      "id": "finale-142",
+      "category": "finale",
+      "root_fen": "8/6p1/5p2/8/3k4/6P1/5PK1/8 b - - 0 40",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 10,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "mobility"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Finale di pedoni contrapposti. Caso a colori invertiti."
+    },
+    {
+      "id": "tattica-143",
+      "category": "tattica",
+      "root_fen": "3q2k1/8/8/3n4/8/8/8/3RK3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 11,
+        "captures": [
+          "d1d5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "relative_pin"
+        ],
+        "forbidden": [],
+        "material_white": -7
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Il cavallo d5 scherma la donna dalla torre."
+    },
+    {
+      "id": "tattica-144",
+      "category": "tattica",
+      "root_fen": "3rk3/8/8/8/3N4/8/8/3Q2K1 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 11,
+        "captures": [
+          "d8d4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "relative_pin"
+        ],
+        "forbidden": [],
+        "material_white": 7
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Il cavallo d5 scherma la donna dalla torre. Caso a colori invertiti."
+    },
+    {
+      "id": "ingannevole-145",
+      "category": "ingannevole",
+      "root_fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 7,
+        "captures": [
+          "e5d6"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "capture"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "En passant con destinazione vuota."
+    },
+    {
+      "id": "ingannevole-146",
+      "category": "ingannevole",
+      "root_fen": "4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 2",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 7,
+        "captures": [
+          "e4d3"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "capture"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "En passant con destinazione vuota. Caso a colori invertiti."
+    },
+    {
+      "id": "ingannevole-147",
+      "category": "ingannevole",
+      "root_fen": "k3r3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 6,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "absolute_pin"
+        ],
+        "forbidden": [
+          "capture"
+        ],
+        "material_white": -5
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "En passant inchiodato."
+    },
+    {
+      "id": "ingannevole-148",
+      "category": "ingannevole",
+      "root_fen": "4k3/8/8/8/3Pp3/8/8/K3R3 b - d3 0 2",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 6,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "absolute_pin"
+        ],
+        "forbidden": [
+          "capture"
+        ],
+        "material_white": 5
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "En passant inchiodato. Caso a colori invertiti."
+    },
+    {
+      "id": "tattica-149",
+      "category": "tattica",
+      "root_fen": "4k3/8/4r3/8/8/4B3/4R3/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 22,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "discovered_attack"
+        ],
+        "forbidden": [],
+        "material_white": 3
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Spostare l’alfiere e3 apre la colonna tra le torri."
+    },
+    {
+      "id": "tattica-150",
+      "category": "tattica",
+      "root_fen": "4k3/4r3/4b3/8/8/4R3/8/4K3 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 22,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "discovered_attack"
+        ],
+        "forbidden": [],
+        "material_white": -3
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Spostare l’alfiere e3 apre la colonna tra le torri. Caso a colori invertiti."
+    },
+    {
+      "id": "tattica-151",
+      "category": "tattica",
+      "root_fen": "8/q7/k7/8/8/8/8/R3K3 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": true,
+        "mobility": 3,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "skewer",
+          "check"
+        ],
+        "forbidden": [],
+        "material_white": -4
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Re davanti alla donna sulla colonna a."
+    },
+    {
+      "id": "tattica-152",
+      "category": "tattica",
+      "root_fen": "r3k3/8/8/8/8/K7/Q7/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": true,
+        "mobility": 3,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "skewer",
+          "check"
+        ],
+        "forbidden": [],
+        "material_white": 4
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Re davanti alla donna sulla colonna a. Caso a colori invertiti."
+    },
+    {
+      "id": "ingannevole-153",
+      "category": "ingannevole",
+      "root_fen": "4k3/8/3p4/4p3/3Q4/8/8/4K3 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 27,
+        "captures": [
+          "d4d6",
+          "d4e5"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "capture"
+        ],
+        "forbidden": [],
+        "material_white": 7
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": {
+          "depth": 12,
+          "threads": 1,
+          "hash_mib": 64,
+          "reference": "ingannevole-153"
+        },
+        "claim_draw": false
+      },
+      "rationale": "La donna può prendere e5, difeso dal pedone d6."
+    },
+    {
+      "id": "ingannevole-154",
+      "category": "ingannevole",
+      "root_fen": "4k3/8/8/3q4/4P3/3P4/8/4K3 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 27,
+        "captures": [
+          "d5d3",
+          "d5e4"
+        ],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "capture"
+        ],
+        "forbidden": [],
+        "material_white": -7
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "La donna può prendere e5, difeso dal pedone d6. Caso a colori invertiti."
+    },
+    {
+      "id": "finale-155",
+      "category": "finale",
+      "root_fen": "8/8/2p2k2/8/P7/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-156",
+      "category": "finale",
+      "root_fen": "8/8/2p2k2/8/P7/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-157",
+      "category": "finale",
+      "root_fen": "8/8/3p1k2/8/1P6/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-158",
+      "category": "finale",
+      "root_fen": "8/8/3p1k2/8/1P6/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-159",
+      "category": "finale",
+      "root_fen": "8/8/4pk2/8/2P5/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-160",
+      "category": "finale",
+      "root_fen": "8/8/4pk2/8/2P5/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 8,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-161",
+      "category": "finale",
+      "root_fen": "8/8/5kp1/8/4P3/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 8,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-162",
+      "category": "finale",
+      "root_fen": "8/8/5kp1/8/4P3/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 7,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-163",
+      "category": "finale",
+      "root_fen": "8/8/5k1p/8/5P2/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 8,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-164",
+      "category": "finale",
+      "root_fen": "8/8/5k1p/8/5P2/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 7,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-165",
+      "category": "finale",
+      "root_fen": "8/1p6/5k2/P7/8/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-166",
+      "category": "finale",
+      "root_fen": "8/1p6/5k2/P7/8/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 10,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-167",
+      "category": "finale",
+      "root_fen": "8/3p4/5k2/2P5/8/4K3/8/8 w - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 9,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "finale-168",
+      "category": "finale",
+      "root_fen": "8/3p4/5k2/2P5/8/4K3/8/8 b - - 0 1",
+      "history": [],
+      "focus_move": null,
+      "expected": {
+        "terminal": null,
+        "check": false,
+        "mobility": 10,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "isolated_pawn"
+        ],
+        "forbidden": [],
+        "material_white": 0
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Un solo pedone per lato, senza pedoni amici adiacenti."
+    },
+    {
+      "id": "terminali-169",
+      "category": "terminali",
+      "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "history": [
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8"
+      ],
+      "focus_move": "f6g8",
+      "expected": {
+        "terminal": "FIVEFOLD_REPETITION",
+        "check": false,
+        "mobility": null,
+        "captures": [],
+        "castles": [],
+        "mates": [],
+        "required": [
+          "terminal"
+        ],
+        "forbidden": [
+          "mate_in_one"
+        ]
+      },
+      "reference_variations": [],
+      "method": "Generatore legale python-chess e replay. Motivi da costruzione manuale.",
+      "analysis": {
+        "stockfish": null,
+        "claim_draw": false
+      },
+      "rationale": "Quinta occorrenza nella cronologia completa."
+    }
+  ]
+}

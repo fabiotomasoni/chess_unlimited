@@ -408,3 +408,13 @@ Nessuna inferenza linguistica è implementata in questa milestone.
 Il percorso M3 implementato usa `POST /api/v1/coach/jobs` con pacchetto M2,
 prove collegate e stream NDJSON. Le route WSS descritte sopra rimangono di
 progetto. Schema e semantica effettiva in [M3](11-m3-coach.md).
+
+### Aggiornamento M3.1
+
+Il blocco deterministico può contenere `limit` per spiegare l’assenza di una
+conseguenza concreta. I blocchi AI vengono pubblicati dopo la validazione
+dell'intero piano, comprese chiavi duplicate, coerenza concetto-evidenza,
+conclusione dello stream e budget dichiarato. La richiesta Stockfish vincolata
+è cancellabile indipendentemente dall'inferenza. La memoria SQLite v2
+registra al massimo una osservazione per partita, posizione e categoria. Vedere
+[protocollo e corpus](11-m3-coach.md#m31--consolidamento).

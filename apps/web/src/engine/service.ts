@@ -37,7 +37,16 @@ export class AnalysisService{
  configure(options:Partial<Pick<AnalysisView,'human'|'level'|'multipv'|'assistance'|'arrows'|'predictionEnabled'>>){const reanalyze=options.human!==undefined||options.level!==undefined||options.multipv!==undefined||options.predictionEnabled!==undefined;this.patch(options,true);if(reanalyze)this.changed();else this.updateShapes();}
  private current(gen:number,ref:ContextRef){const game=this.game,snapshot=game?.getSnapshot();return !this.disposed&&gen===this.generation&&game?.sessionId===ref.session_id&&snapshot?.revision===ref.revision&&snapshot.view===ref.node_id;}
  private async spec(context:PositionContext,ref:ContextRef,purpose:Purpose,time:number,multipv:1|3|5,config:Profile,searchmoves:string[]|null=null,maxDepth:number|null=null):Promise<SearchRequest>{return {schema_version:1,request_id:crypto.randomUUID(),context:{...contextRef(ref),position_key:await positionKey(context)},position:context,profile:config,budget:{max_time_ms:time,max_depth:maxDepth,max_nodes:null},multipv,searchmoves_uci:searchmoves,purpose};}
- private async run(request:SearchRequest,progress:(value:Delivery)=>void=()=>{}){const ticket=this.scheduler.submit(request,progress);this.tickets.add(ticket);try{return await ticket.completed;}finally{this.tickets.delete(ticket);}}
+ private async run(request:SearchRequest,progress:(value:Delivery)=>void=()=>{},signal?:AbortSignal){
+  signal?.throwIfAborted();
+  const ticket=this.scheduler.submit(request,progress);
+  this.tickets.add(ticket);
+  signal?.addEventListener('abort',ticket.cancel,{once:true});
+  try{return await ticket.completed;}finally{
+   signal?.removeEventListener('abort',ticket.cancel);
+   this.tickets.delete(ticket);
+  }
+ }
  private async analyze(gen:number){const game=this.game;if(!game)return;
   const snapshot=game.getSnapshot(),computer=this.value.mode==='computer',history=snapshot.view!==snapshot.live;
   const computerTurn=computer&&!history&&game.turn()!==this.value.human;
@@ -88,21 +97,22 @@ export class AnalysisService{
   }catch{if(this.current(gen,ref))this.patch({assessment:{state:'unavailable',label:'Confronto non disponibile',loss_cp:null,before:null,played:null,after:null,depth:null,reason:'Ricerca cancellata o non affidabile.',evidence_ids:[]}});}
  }
 
- async coachAlternative(notation:string){
+ async coachAlternative(notation:string,signal?:AbortSignal){
   const game=this.game,gen=this.generation;
-  if(!game||!this.value.enabled)return null;
-  const move=game.legalMoves().find(candidate=>candidate.san===notation||candidate.from+candidate.to+(candidate.promotion??'')===notation);
+  if(!game||!this.value.enabled||signal?.aborted)return null;
+  const normalized=notation.replace(/0/g,'O').replace(/[+#]$/,'');
+  const move=game.legalMoves().find(candidate=>candidate.san.replace(/[+#]$/,'')===normalized||candidate.from+candidate.to+(candidate.promotion??'')===normalized);
   if(!move)return null;
   const uci=move.from+move.to+(move.promotion??'');
   const identity=await game.identity();
-  if(!this.current(gen,identity)||this.value.computerThinking)return null;
+  if(!this.current(gen,identity)||this.value.computerThinking||signal?.aborted)return null;
   const status=await this.client.initialize();
-  if(!this.current(gen,identity)||this.value.computerThinking)return null;
+  if(!this.current(gen,identity)||this.value.computerThinking||signal?.aborted)return null;
   const request=await this.spec(identity.position,identity,'selected',BUDGETS.assessment,1,
    profile(status.threads===2?2:1,status.hash_mib===32?32:64),[uci]);
-  if(!this.current(gen,identity))return null;
-  const result=await this.run(request);
-  return this.current(gen,identity)?evidencePacket(result):null;
+  if(!this.current(gen,identity)||signal?.aborted)return null;
+  const result=await this.run(request,undefined,signal);
+  return this.current(gen,identity)&&!signal?.aborted?evidencePacket(result):null;
  }
  get inputDisabled(){const game=this.game;if(!game)return false;return this.value.mode==='computer'&&(game.getSnapshot().view!==game.getSnapshot().live||game.turn()!==this.value.human);}
  get assistanceVisible(){return this.value.mode!=='computer'||this.value.assistance;}

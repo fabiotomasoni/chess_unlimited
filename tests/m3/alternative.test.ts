@@ -48,3 +48,26 @@ test('coach alternative drops a waiting request when the board revision changes'
         service.dispose();
     }
 });
+
+test('coach withdrawal cancels a selected search without modifying the study',async()=>{
+    const service=new AnalysisService(1);
+    const game=new GameSession();
+    const controller=new AbortController();
+    let canceled=false;
+    service.client.initialize=async()=>ready;
+    service.client.run=async(request,_,signal)=>{
+        if(request.purpose!=='selected')return snapshot(request);
+        signal.addEventListener('abort',()=>{canceled=true;},{once:true});
+        controller.abort();
+        await new Promise(resolve=>setTimeout(resolve,5));
+        return snapshot(request);
+    };
+    try {
+        service.attach(game);
+        await assert.rejects(service.coachAlternative('e2e4',controller.signal));
+        assert.equal(canceled,true);
+        assert.equal(game.getSnapshot().view,'root');
+    } finally {
+        service.dispose();
+    }
+});

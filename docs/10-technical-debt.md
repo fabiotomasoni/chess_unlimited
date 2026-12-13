@@ -24,3 +24,12 @@ M3 conserva E2E-01/02/03, PERF-01/03 e AI-01/02/03. Il bind loopback di
 Ollama è bloccato nella sessione di verifica. Restano aperte verifica del tag
 installato, qualità reale delle spiegazioni, tokenizzazione, test caldo/freddo,
 rilascio GPU e contesa Stockfish/Gemma.
+
+### Verifiche M3.1
+
+Il controllo dello stato Ollama è offline. Il probe di bind loopback è
+negato e il preflight Chromium è bloccato dall'IPC. Rimangono aperti runner
+Playwright, interfaccia nel browser, input touch attendibile, emulazione mobile,
+compatibilità fra browser, profiling memoria e long task. Restano da misurare
+inferenza reale, ritenzione del contesto, contesa e rilascio delle risorse del
+modello. La verifica CLI di Stockfish non chiude nessuno di questi debiti.

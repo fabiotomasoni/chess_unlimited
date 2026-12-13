@@ -94,3 +94,12 @@ L’audit M3 respinge database SQLite, journal e WAL nei file pubblicabili,
 nello stage, nello storico o negli archivi. La memoria privata usa eliminazione
 sicura SQLite, journal DELETE e VACUUM alla cancellazione. Le conversazioni
 restano in RAM. Vedere [M3](11-m3-coach.md).
+
+### M3.1
+
+SQLite v2 conserva i dati M3 esistenti e distingue le vecchie osservazioni
+dalle nuove mediante la versione del rilevatore. La cancellazione elimina
+partite, evidenze, commenti, preferenze e conversazione corrente. Sono state
+verificate deduplicazione, opt-in, cancellazione e assenza di residui sidecar
+su database sintetici. Le misure pubblicate contengono solo metriche anonime
+e posizioni sintetiche. La copia per la verifica offline non crea commit.

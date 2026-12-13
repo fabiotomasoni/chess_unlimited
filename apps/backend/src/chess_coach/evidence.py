@@ -131,12 +131,16 @@ class EvidencePacket(Strict):
                     raise ValueError('ILLEGAL_HISTORY_MOVE')
                 board.push(parsed)
             if board.fen(en_passant='fen')!=p.fen:raise ValueError('POSITION_MISMATCH')
-            if len({v.root_move_uci for v in self.alternatives})!=len(self.alternatives):raise ValueError('DUPLICATE_VARIATION')
+            if (len({v.root_move_uci for v in self.alternatives}) != len(self.alternatives) or
+                    len({v.rank for v in self.alternatives}) != len(self.alternatives)):
+                raise ValueError('DUPLICATE_VARIATION')
             if self.quality.multipv_complete and self.quality.stop_reason!='terminal':
                 expected=min(self.quality.multipv_requested,board.legal_moves.count())
                 if len(self.alternatives)!=expected or [v.rank for v in self.alternatives]!=list(range(1,expected+1)) or len({v.depth for v in self.alternatives})!=1:
                     raise ValueError('INCOMPLETE_MULTIPV')
             for line in self.alternatives:
+                if isinstance(line.score, Terminal):
+                    raise ValueError('TERMINAL_SCORE_ON_PV')
                 variant=board.copy(stack=True)
                 if line.root_move_uci!=line.moves_uci[0] or len(line.san)!=len(line.moves_uci):raise ValueError('VARIATION_SHAPE_MISMATCH')
                 for move,san in zip(line.moves_uci,line.san):

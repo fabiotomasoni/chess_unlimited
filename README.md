@@ -69,3 +69,8 @@ avvia il proprio server e distingue BLOCKED da FAIL. Se il lancio CLI è negato,
 sono disponibili le pagine locali `/m2-validation.html` (motore e benchmark) e
 `/m2-app-validation.html` (React reale, controlli DOM sintetici). La matrice M1
 resta attiva; i test DOM non equivalgono a E2E con touch attendibile.
+
+M3.1 consolida il coach con 169 posizioni di riferimento, confronti concreti
+fra le risposte, verifica semantica prima della pubblicazione e memoria
+facoltativa con due categorie. Le prove con Gemma reale e nel browser restano
+aperte. Esiti e misure nel [report M3.1](benchmarks/reports/m3-1/report.md).

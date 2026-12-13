@@ -11,6 +11,7 @@ import sys
 import chess
 import httpx
 import pytest
+from pydantic import ValidationError
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -98,7 +99,7 @@ def test_offline_stale_origin_and_preference_erase(tmp_path):
         assert client.post(prefix+'/jobs',content='x'*300001,headers={'Content-Type':'application/json'}).status_code==413
         with sqlite3.connect(tmp_path/'memory.sqlite3') as db:
             assert db.execute('SELECT count(*) FROM position').fetchone()[0]==1
-            assert db.execute('PRAGMA user_version').fetchone()[0]==1
+            assert db.execute('PRAGMA user_version').fetchone()[0]==2
         assert client.delete(prefix+'/memory',headers={'Content-Type':'application/json'}).json()=={'erased':True}
         assert client.get(prefix+'/preferences').json()=={'level':'beginner','remember':False,'observations':[]}
         with sqlite3.connect(tmp_path/'memory.sqlite3') as db:
@@ -192,7 +193,7 @@ def test_rejects_contradictory_loss_and_records_only_evidenced_capture(tmp_path)
                              'san':['Rxa2'],'score':reply,'depth':10}]
     parent=fixture(fen,revision=3)
     board=chess.Board(fen)
-    a=chess.Move.from_uci('b2b7')
+    a=chess.Move.from_uci('b2d4')
     b=chess.Move.from_uci('b2a2')
     best={'kind':'cp','value':200,'bound':'exact','pov':'white'}
     worse={**best,'value':50}
@@ -200,6 +201,8 @@ def test_rejects_contradictory_loss_and_records_only_evidenced_capture(tmp_path)
         return {**OPENING['alternatives'][0], 'root_move_uci':move.uci(), 'moves_uci':[move.uci()],
                 'san':[board.san(move)],'score':score,'depth':10}
     parent['alternatives']=[variation(a,best)]
+    parent['alternatives'][0]['moves_uci'].append('h7g8')
+    parent['alternatives'][0]['san'].append('Kg8')
     parent['quality'].update(multipv_complete=True,multipv_requested=1,depth=10)
     restricted=deepcopy(parent)
     restricted['engine']['source_request_id']='restricted'
@@ -237,3 +240,104 @@ def test_cache_and_lifecycle_reject_forbidden_context_and_cancels_active():
         results=[value async for value in slot.stream(Hanging(),request,[],[],obsolete)]
         assert results==[] and finished.is_set() and slot.active is None
     asyncio.run(run())
+
+
+@pytest.mark.parametrize('field,value', [
+    ('color','black'), ('square','a8'), ('piece','dragon'), ('uci','a1a8'),
+    ('variation',['e2e4','e7e5']), ('score',999), ('threat','matto forzato'),
+    ('cause','La debolezza causa tutta la perdita'),
+])
+def test_model_cannot_append_claims_to_valid_evidence(field,value):
+    from chess_coach.coach import validate_plan
+    item=understand(EvidencePacket.model_validate(fixture()))[0]
+    raw=json.dumps({'blocks':[{'evidence':item.id,'concept':'observe',field:value}]})
+    with pytest.raises(ValidationError):
+        validate_plan(raw,{item.id:item},'beginner')
+
+
+def test_model_rejects_double_keys_and_geometric_plan():
+    from chess_coach.coach import CoachError, validate_plan
+    item=next(item for item in understand(EvidencePacket.model_validate(
+        fixture('4r1k1/8/8/8/8/8/3qR3/4K3 w - - 0 1'))) if item.category=='absolute_pin')
+    observations={item.id:item}
+    raw='{"blocks":[{"evidence":"'+item.id+'","concept":"observe"}],"blocks":[]}'
+    with pytest.raises(CoachError,match='DUPLICATE_MODEL_KEY'):
+        validate_plan(raw,observations,'beginner')
+    with pytest.raises(CoachError,match='UNSUPPORTED_CONCEPT'):
+        validate_plan(json.dumps({'blocks':[{'evidence':item.id,'concept':'plan'}]}),observations,'beginner')
+
+
+def test_castling_and_unsupported_comparison_have_distinct_answers(tmp_path):
+    fen='r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1'
+    with make_client(tmp_path,absent) as client:
+        api='/api/v1/coach/jobs'
+        castle=events(client.post(api,json={'packet':fixture(fen),'question':'Posso arroccare?', 'infer':False}))[0]
+        assert castle['blocks'][0]['category']=='castling'
+        assert castle['blocks'][0]['moves'] in (['e1g1'],['e1c1'])
+        unsupported=events(client.post(api,json={'packet':fixture(fen),'question':'Perché è un errore?', 'infer':False}))[0]
+        assert 'non mostrano una conseguenza concreta' in unsupported['limit']
+
+
+def test_missed_mate_requires_opt_in_and_repeated_analysis_is_deduplicated(tmp_path):
+    fen='7k/5Q2/6K1/8/8/8/8/8 w - - 0 1'
+    raw=fixture(fen,('f7f1',),revision=3)
+    opts={'packet':raw,'remember':True,'infer':False}
+    prefix='/api/v1/coach'
+    with make_client(tmp_path,absent) as client:
+        first=events(client.post(prefix+'/jobs',json=opts))[0]
+        evidence=next(item for item in first['blocks'] if item['category']=='missed_mate_in_one')
+        before=chess.Board(fen)
+        before.push_san(evidence['san'][0])
+        assert before.is_checkmate()
+        assert client.get(prefix+'/preferences').json()['observations']==[]
+        client.put(prefix+'/preferences',json={'level':'beginner','remember':True})
+        for _ in range(2):
+            events(client.post(prefix+'/jobs',json=opts))
+        observations=[{'category':'missed_mate_in_one','count':1,'recurring':False}]
+        assert client.get(prefix+'/preferences').json()['observations']==observations
+        client.put(prefix+'/preferences',json={'level':'beginner','remember':False})
+        raw['context']['session_id']='different-synthetic-session'
+        events(client.post(prefix+'/jobs',json=opts))
+        assert client.get(prefix+'/preferences').json()['observations']==observations
+        assert client.delete(prefix+'/memory',headers={'Content-Type':'application/json'}).status_code==200
+        assert client.get(prefix+'/preferences').json()['observations']==[]
+    assert sorted(item.suffix for item in tmp_path.iterdir())==['.sqlite3']
+
+
+def test_budget_prioritizes_essential_evidence_over_history():
+    packet=EvidencePacket.model_validate(fixture('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1'))
+    request=CoachRequest(packet=packet,question='è'*590,history=['è'*590,'è'*590])
+    items=understand(packet)
+    essential=next(item for item in items if item.category=='mate_in_one')
+    prompt, allowed, budget, _=prompt_for(request,[item for item in items if item!=essential]+[essential],[])
+    assert essential.id in allowed
+    assert len(prompt.encode())+2048+budget<=8192
+
+
+def test_storage_v1_migration_keeps_legacy_rows_without_counting_unchecked_observations(tmp_path):
+    from chess_coach.storage import SCHEMA
+    path=tmp_path/'legacy.sqlite3'
+    with sqlite3.connect(path) as db:
+        db.executescript(SCHEMA.replace('detector_version INTEGER NOT NULL,','').replace('user_version = 2','user_version = 1'))
+        db.executescript("""
+        UPDATE profile SET level='advanced', remember=1;
+        INSERT INTO game VALUES ('fixture','root');
+        INSERT INTO position VALUES (1,'fixture','key','[]','fen',0);
+        INSERT INTO evidence VALUES (1,'fixture','{}');
+        INSERT INTO observed_error VALUES (1,'fixture','capture_after_error');
+        """)
+    assert Storage(path).preferences()=={'level':'advanced','remember':True,'observations':[]}
+    with sqlite3.connect(path) as db:
+        assert db.execute('SELECT detector_version FROM observed_error').fetchall()==[(1,)]
+        assert db.execute('PRAGMA foreign_key_check').fetchall()==[]
+
+
+def test_simpler_followup_retains_topic_only_from_supplied_same_position_history(tmp_path):
+    fen='r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1'
+    with make_client(tmp_path,absent) as client:
+        result=events(client.post('/api/v1/coach/jobs',json={
+            'packet':fixture(fen), 'question':'Spiegamelo più semplicemente.',
+            'history':['Posso arroccare?'], 'level':'advanced', 'infer':False,
+        }))[0]
+        assert result['blocks'][0]['category']=='castling'
+        assert len(result['blocks'])<=3

@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
 
-from .coach import CoachRequest, GenerationSlot, Level, Ollama, fallback, rank
+from .coach import CoachRequest, GenerationSlot, Level, Ollama, fallback, feedback_limit, rank
 from .evidence import Strict
 from .storage import Storage
 from .understanding import understand
@@ -132,16 +132,16 @@ def configure_api(path: Path, ollama=None):
                 if payload.remember:
                     try:
                         prefs = await database(storage.preferences)
-                        recurring = [row['category'] for row in prefs['observations'] if row['recurring']]
+                        recurring = [row['category'] for row in prefs['observations'] if row['recurring'] and prefs['remember']]
                     except HTTPException:
                         pass
                 render_start = perf_counter()
-                relevant = rank(items, payload.question, recurring)
-                comments = fallback(relevant, payload.level)
+                relevant = rank(items, payload.focused_question, recurring)
+                comments = fallback(relevant, payload.teaching_level)
                 if stale():
                     return
                 yield event({'kind':'deterministic','blocks':comments,'extraction_ms':extraction_ms,
-                             'feedback_ms':(perf_counter()-render_start)*1000})
+                             'feedback_ms':(perf_counter()-render_start)*1000, 'limit':feedback_limit(items, payload.focused_question)})
                 if payload.remember and not payload.question and payload.packet.quality.stop_reason == 'budget':
                     try:
                         await database(storage.record, payload.packet, relevant[:40], comments, payload.level, payload.parent)
@@ -150,7 +150,7 @@ def configure_api(path: Path, ollama=None):
                 if payload.infer and not stale():
                     fingerprint = sha256(json.dumps([key, identity, payload.level, payload.question,
                         payload.history, recurring, payload.packet.engine.profile.model_dump(),
-                        [item.id for item in relevant[:40]]], ensure_ascii=False).encode()).digest()
+                        [item.id for item in relevant]], ensure_ascii=False).encode()).digest()
                     if fingerprint in cache:
                         cache.move_to_end(fingerprint)
                         for block in cache[fingerprint]:

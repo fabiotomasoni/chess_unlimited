@@ -135,3 +135,13 @@ da Gemma. Pubblicare solo blocchi riconducibili a evidenze verificate e
 annullare i flussi obsoleti. I database privati, journal e conversazioni
 sono esclusi dagli artefatti pubblicabili. Eseguire `python3 scripts/m3/run.py`
 e verificare la copia con `python3 scripts/m1/verify-sanitized.py --milestone m3`.
+
+## Protocollo M3.1
+
+M3.1 è autorizzata. Il report `benchmarks/reports/m3-1/report.md` aggiorna i
+30 criteri M3 senza alterare i risultati storici. Rieseguire il corpus e le
+regressioni tramite `python3 scripts/m3/run.py`, e la parità tramite
+`python3 scripts/m1/verify-sanitized.py --milestone m3`. Tenere distinti
+Stockfish WASM CLI, ASGI, trasporti simulati e browser reale. Le categorie
+memorizzabili richiedono una mossa di allenamento realmente giocata e
+un'evidenza riproducibile. M4 rimane non autorizzata.

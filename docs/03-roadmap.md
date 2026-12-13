@@ -198,3 +198,10 @@ quella consegna terminava al perimetro M2.
 
 M3 è autorizzata e ha stato PARTIAL. L’inferenza reale e la matrice browser
 restano bloccate nella sessione di verifica. M4 richiede autorizzazione distinta.
+
+### M3.1
+
+Consolidamento autorizzato e consegnato come PARTIAL per i blocchi ambientali
+di inferenza reale ed E2E. La revisione partita prevista da M4 è separata e
+non autorizzata. I 30 criteri aggiornati sono nel
+[report M3.1](../benchmarks/reports/m3-1/report.md).

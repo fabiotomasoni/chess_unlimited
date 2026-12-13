@@ -5,9 +5,7 @@ from pathlib import Path
 import sqlite3
 from threading import RLock
 
-from .evidence import Cp
-
-VERSION = 1
+VERSION = 2
 MAX_POSITIONS = 256
 SCHEMA = """
 CREATE TABLE profile (id INTEGER PRIMARY KEY CHECK(id=1), level TEXT NOT NULL,
@@ -25,10 +23,11 @@ CREATE TABLE evidence (position_id INTEGER NOT NULL REFERENCES position ON DELET
 CREATE TABLE comment (position_id INTEGER PRIMARY KEY REFERENCES position ON DELETE CASCADE,
                       level TEXT NOT NULL, payload TEXT NOT NULL);
 CREATE TABLE observed_error (position_id INTEGER NOT NULL, evidence_id TEXT NOT NULL, category TEXT NOT NULL,
+                             detector_version INTEGER NOT NULL,
                              PRIMARY KEY(position_id,category),
                              FOREIGN KEY(position_id,evidence_id) REFERENCES evidence ON DELETE CASCADE);
 CREATE INDEX error_category ON observed_error(category);
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 """
 
 
@@ -50,6 +49,10 @@ class Storage:
                 version = db.execute('PRAGMA user_version').fetchone()[0]
                 if version == 0:
                     db.executescript('BEGIN IMMEDIATE;'+SCHEMA+'COMMIT;')
+                elif version == 1:
+                    db.executescript(
+                        'BEGIN IMMEDIATE; ALTER TABLE observed_error ADD COLUMN detector_version '
+                        'INTEGER NOT NULL DEFAULT 1; PRAGMA user_version=2; COMMIT;')
                 elif version != VERSION:
                     raise sqlite3.DatabaseError('UNSUPPORTED_SCHEMA')
                 with db:
@@ -60,7 +63,8 @@ class Storage:
     @staticmethod
     def state(db):
         level, remember = db.execute('SELECT level,remember FROM profile WHERE id=1').fetchone()
-        counts = db.execute('SELECT category,COUNT(*) FROM observed_error GROUP BY category ORDER BY category')
+        counts = db.execute('SELECT category,COUNT(*) FROM observed_error WHERE detector_version=? '
+                            'GROUP BY category ORDER BY category', (VERSION,))
         return {'level':level, 'remember':bool(remember),
                 'observations':[{'category':category,'count':count,'recurring':count >= 3} for category,count in counts]}
 
@@ -75,19 +79,18 @@ class Storage:
 
     def record(self, packet, items, comments, level, parent):
         with self.connect() as db:
-            if not self.state(db)['remember']:
+            if not db.execute('SELECT remember FROM profile WHERE id=1').fetchone()[0]:
                 return
             ctx, pos = packet.context, packet.position
             game = ctx.session_id
             digest = packet.engine.profile.engine_digest
-            db.execute('DELETE FROM position WHERE id IN (SELECT position_id FROM analysis WHERE engine_digest<>? OR algorithm<>?)',
-                       (digest, VERSION))
             db.execute('INSERT OR IGNORE INTO game VALUES (?,?)', (game, pos.root_fen))
             inserted = db.execute('INSERT OR IGNORE INTO position(game_id,position_key,moves,fen,revision) VALUES (?,?,?,?,?)',
                                   (game,ctx.position_key,json.dumps(pos.moves_uci),pos.fen,ctx.revision))
             position_id = inserted.lastrowid if inserted.rowcount else db.execute(
                 'SELECT id FROM position WHERE game_id=? AND position_key=?',(game,ctx.position_key)).fetchone()[0]
-            if not inserted.rowcount and not (parent and packet.comparison and packet.comparison.state == 'consolidated'):
+            if not inserted.rowcount and not (parent and packet.comparison and packet.comparison.state == 'consolidated'
+                                              or any(item.category == 'missed_mate_in_one' for item in items)):
                 return
             assessment = packet.comparison
             result = [v.model_dump() for v in packet.alternatives]
@@ -96,16 +99,14 @@ class Storage:
             db.executemany('INSERT OR IGNORE INTO evidence VALUES (?,?,?)',
                            ((position_id,item.id,json.dumps(item.public(),ensure_ascii=False)) for item in items))
             db.execute('INSERT OR REPLACE INTO comment VALUES (?,?,?)', (position_id,level,json.dumps(comments,ensure_ascii=False)))
-            if (parent and assessment and assessment.state == 'consolidated' and (assessment.loss_cp or 0) >= 90 and
-                packet.alternatives and isinstance(packet.alternatives[0].score, Cp)):
-                import chess
-                board = chess.Board(pos.fen)
-                reply = chess.Move.from_uci(packet.alternatives[0].root_move_uci)
-                victim = board.piece_at(reply.to_square)
-                candidate = next((item for item in items if item.category == 'line_material' and
-                                  item.moves and item.moves[0] == reply.uci()), None)
-                if candidate and victim and victim.piece_type in (chess.KNIGHT,chess.BISHOP,chess.ROOK,chess.QUEEN):
-                    db.execute('INSERT OR IGNORE INTO observed_error VALUES (?,?,?)', (position_id,candidate.id,'capture_after_error'))
+            if packet.played_move_uci:
+                categories = {'comparison_capture': 'capture_after_error', 'missed_mate_in_one': 'missed_mate_in_one'}
+                for item in items:
+                    if item.category in categories:
+                        db.execute('INSERT INTO observed_error VALUES (?,?,?,?) '
+                                   'ON CONFLICT(position_id,category) DO UPDATE SET '
+                                   'evidence_id=excluded.evidence_id, detector_version=excluded.detector_version',
+                                   (position_id, item.id, categories[item.category], VERSION))
             db.execute('DELETE FROM position WHERE id IN (SELECT id FROM position ORDER BY id DESC LIMIT -1 OFFSET ?)',
                        (MAX_POSITIONS,))
             db.execute('DELETE FROM game WHERE id NOT IN (SELECT game_id FROM position)')

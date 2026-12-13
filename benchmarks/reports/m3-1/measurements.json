@@ -1,0 +1,180 @@
+{
+  "method": "Four synthetic legal positions, fresh SQLite rows; no browser or concurrent Stockfish",
+  "gemma": "offline",
+  "first_call_cold_state": "unknown",
+  "groups": [
+    {
+      "case": "opening",
+      "extraction_ms": {
+        "n": 20,
+        "median": 0.4022,
+        "p95": 0.4465,
+        "min": 0.3856,
+        "max": 0.5764
+      },
+      "fallback_ms": {
+        "n": 20,
+        "median": 0.0198,
+        "p95": 0.0268,
+        "min": 0.0173,
+        "max": 0.0648
+      },
+      "validation_ms": {
+        "n": 20,
+        "median": 0.0189,
+        "p95": 0.0275,
+        "min": 0.0156,
+        "max": 0.0408
+      },
+      "sqlite_ms": {
+        "n": 20,
+        "median": 0.5426,
+        "p95": 0.7912,
+        "min": 0.4512,
+        "max": 1.5293
+      },
+      "sqlite_read_ms": {
+        "n": 20,
+        "median": 0.112,
+        "p95": 0.1633,
+        "min": 0.1023,
+        "max": 0.1729
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "middle",
+      "extraction_ms": {
+        "n": 20,
+        "median": 0.64,
+        "p95": 0.7025,
+        "min": 0.6207,
+        "max": 0.7175
+      },
+      "fallback_ms": {
+        "n": 20,
+        "median": 0.0203,
+        "p95": 0.0219,
+        "min": 0.019,
+        "max": 0.022
+      },
+      "validation_ms": {
+        "n": 20,
+        "median": 0.0175,
+        "p95": 0.0203,
+        "min": 0.0154,
+        "max": 0.0225
+      },
+      "sqlite_ms": {
+        "n": 20,
+        "median": 0.6064,
+        "p95": 0.6743,
+        "min": 0.4984,
+        "max": 0.826
+      },
+      "sqlite_read_ms": {
+        "n": 20,
+        "median": 0.1118,
+        "p95": 0.1295,
+        "min": 0.1026,
+        "max": 0.1364
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "ending",
+      "extraction_ms": {
+        "n": 20,
+        "median": 0.181,
+        "p95": 0.2066,
+        "min": 0.1757,
+        "max": 0.2117
+      },
+      "fallback_ms": {
+        "n": 20,
+        "median": 0.0175,
+        "p95": 0.0195,
+        "min": 0.017,
+        "max": 0.0202
+      },
+      "validation_ms": {
+        "n": 20,
+        "median": 0.0154,
+        "p95": 0.0195,
+        "min": 0.0145,
+        "max": 0.0197
+      },
+      "sqlite_ms": {
+        "n": 20,
+        "median": 0.5254,
+        "p95": 0.6039,
+        "min": 0.4674,
+        "max": 1.8309
+      },
+      "sqlite_read_ms": {
+        "n": 20,
+        "median": 0.1029,
+        "p95": 0.1216,
+        "min": 0.0978,
+        "max": 0.1217
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "tactics",
+      "extraction_ms": {
+        "n": 20,
+        "median": 0.4268,
+        "p95": 0.4615,
+        "min": 0.4148,
+        "max": 0.5015
+      },
+      "fallback_ms": {
+        "n": 20,
+        "median": 0.0186,
+        "p95": 0.0212,
+        "min": 0.018,
+        "max": 0.0251
+      },
+      "validation_ms": {
+        "n": 20,
+        "median": 0.0157,
+        "p95": 0.0183,
+        "min": 0.0148,
+        "max": 0.0185
+      },
+      "sqlite_ms": {
+        "n": 20,
+        "median": 0.5858,
+        "p95": 0.6636,
+        "min": 0.5243,
+        "max": 0.8559
+      },
+      "sqlite_read_ms": {
+        "n": 20,
+        "median": 0.1042,
+        "p95": 0.1173,
+        "min": 0.0994,
+        "max": 0.1178
+      },
+      "gemma_runs": []
+    }
+  ],
+  "scheduler_only": {
+    "method": "asyncio slot, no model transport; reject 4 automatic contenders and preempt for one explicit request",
+    "contention_ms": {
+      "n": 80,
+      "median": 0.0401,
+      "p95": 0.0471,
+      "min": 0.0215,
+      "max": 0.0811
+    },
+    "logical_cancellation_ms": {
+      "n": 80,
+      "median": 0.05,
+      "p95": 0.0572,
+      "min": 0.0327,
+      "max": 0.0786
+    }
+  }
+}

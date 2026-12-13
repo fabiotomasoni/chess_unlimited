@@ -1,0 +1,192 @@
+{
+  "method": "Stockfish WASM 19 CLI, 1 thread, Hash 64 MiB, fixed depth 12, White POV",
+  "results": [
+    {
+      "case": "ingannevole-131",
+      "best": {
+        "san": [
+          "Kxd2",
+          "Ra8",
+          "Re5",
+          "Ra7",
+          "Kd1",
+          "Rd7+",
+          "Ke1",
+          "Kh8"
+        ],
+        "uci": [
+          "e1d2",
+          "e8a8",
+          "e2e5",
+          "a8a7",
+          "d2d1",
+          "a7d7",
+          "d1e1",
+          "g8h8"
+        ],
+        "score": {
+          "cp": 0
+        },
+        "bound": "exact"
+      }
+    },
+    {
+      "case": "tattica-133",
+      "best": {
+        "san": [
+          "Nd6+",
+          "Kf8",
+          "Kd1",
+          "Qb1+",
+          "Ke2",
+          "Qb2+",
+          "Kd1"
+        ],
+        "uci": [
+          "c4d6",
+          "f7f8",
+          "e1d1",
+          "g6b1",
+          "d1e2",
+          "b1b2",
+          "e2d1"
+        ],
+        "score": {
+          "cp": -644
+        },
+        "bound": "exact"
+      },
+      "constrained": {
+        "san": [
+          "Ne5+",
+          "fxe5",
+          "Kf2",
+          "Qb1",
+          "Ke2",
+          "Qe4+",
+          "Kd2",
+          "Ke6",
+          "Kd1",
+          "Qb1+",
+          "Kd2"
+        ],
+        "uci": [
+          "c4e5",
+          "f6e5",
+          "e1f2",
+          "g6b1",
+          "f2e2",
+          "b1e4",
+          "e2d2",
+          "f7e6",
+          "d2d1",
+          "e4b1",
+          "d1d2"
+        ],
+        "score": {
+          "cp": -736
+        },
+        "bound": "exact"
+      }
+    },
+    {
+      "case": "tattica-134",
+      "best": {
+        "san": [
+          "Nd3+",
+          "Ke3",
+          "Nb4",
+          "Qg6+",
+          "Kf8",
+          "Qf6+",
+          "Ke8"
+        ],
+        "uci": [
+          "c5d3",
+          "f2e3",
+          "d3b4",
+          "g3g6",
+          "e8f8",
+          "g6f6",
+          "f8e8"
+        ],
+        "score": {
+          "cp": 650
+        },
+        "bound": "exact"
+      },
+      "constrained": {
+        "san": [
+          "Ne4+",
+          "fxe4",
+          "Kd7",
+          "Kf3",
+          "Ke6",
+          "Qg2",
+          "Kf6",
+          "Qb2+",
+          "Ke7"
+        ],
+        "uci": [
+          "c5e4",
+          "f3e4",
+          "e8d7",
+          "f2f3",
+          "d7e6",
+          "g3g2",
+          "e6f6",
+          "g2b2",
+          "f6e7"
+        ],
+        "score": {
+          "cp": 694
+        },
+        "bound": "exact"
+      }
+    },
+    {
+      "case": "equilibrio-139",
+      "best": {
+        "san": [
+          "Kd2",
+          "Ke7",
+          "Rg3"
+        ],
+        "uci": [
+          "e1d2",
+          "e8e7",
+          "c3g3"
+        ],
+        "score": {
+          "cp": -1
+        },
+        "bound": "exact"
+      }
+    },
+    {
+      "case": "ingannevole-153",
+      "best": {
+        "san": [
+          "Qa4+",
+          "Kf8",
+          "Qe4",
+          "Kg8",
+          "Qg6+",
+          "Kh8"
+        ],
+        "uci": [
+          "d4a4",
+          "e8f8",
+          "a4e4",
+          "f8g8",
+          "e4g6",
+          "g8h8"
+        ],
+        "score": {
+          "cp": 682
+        },
+        "bound": "exact"
+      }
+    }
+  ]
+}

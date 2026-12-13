@@ -94,6 +94,13 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
             setError(e instanceof Error ? e.message : 'Operazione non riuscita.');
         }
     }, []);
+    const trainingMove = useRef<{sessionId:string;nodeId:string;revision:number}|null>(null);
+    const playByUser = useCallback((notation:Parameters<GameSession['play']>[0])=>{
+        const node=session.play(notation);
+        if(analysisService.getSnapshot().mode==='training'&&!preview){
+            trainingMove.current={sessionId:session.sessionId,nodeId:node.id,revision:session.getSnapshot().revision};
+        }
+    },[session,analysisService,preview]);
     const move = useCallback((from: string, to: string, piece?: string) => {
         if(analysisService.inputDisabled)return;
         const candidates = session.legalMoves().filter(m => m.from === from && m.to === to);
@@ -102,12 +109,12 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
             setModal('promotion');
             return;
         }
-        act(() => session.play({ from, to, promotion: piece }), 'move');
+        act(() => playByUser({ from, to, promotion: piece }), 'move');
         if (piece) {
             setModal(null);
             setPromotion(null);
         }
-    }, [session,act,analysisService]);
+    }, [session,act,analysisService,playByUser]);
     const shapes = useCallback((value: Shape[]) => { session.annotate(snapshot.view, { shapes: value }); },[session,snapshot.view]);
     function replace(next: GameSession) { setBackup(session); setSession(next); setMoveText(''); setNotice('Studio caricato. La sessione precedente è ripristinabile.'); close(); }
     function load() {
@@ -220,13 +227,14 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
       {windowStart + visible.length < line.length && <button className="window-control" onClick={() => act(() => session.navigate(line[windowStart + visible.length].id))}>Mostra mosse successive</button>}</>}
     </div><div className="result-line"><span>Risultato della partita corrente</span><strong>{session.status(snapshot.live).result}</strong></div>
     {node.children.length > 0 && <div className="continuations"><span>Continua da qui</span><div>{node.children.map(id => <button key={id} onClick={() => act(() => session.navigate(id))}>{session.node(id).san}</button>)}</div></div>}
-    <form className="move-entry" onSubmit={e => { e.preventDefault(); if(analysisService.inputDisabled)return; act(() => session.play(moveText), 'move'); setMoveText(''); }}><label htmlFor="move-input">Mossa da tastiera</label><div><input id="move-input" placeholder="es. Nf3 oppure g1f3" value={moveText} onChange={e => setMoveText(e.target.value)} disabled={status.terminal || !!promotion || analysisService.inputDisabled}/><button type="submit" disabled={!moveText || status.terminal || analysisService.inputDisabled}>Muovi</button></div></form>
+    <form className="move-entry" onSubmit={e => { e.preventDefault(); if(analysisService.inputDisabled)return; act(() => playByUser(moveText), 'move'); setMoveText(''); }}><label htmlFor="move-input">Mossa da tastiera</label><div><input id="move-input" placeholder="es. Nf3 oppure g1f3" value={moveText} onChange={e => setMoveText(e.target.value)} disabled={status.terminal || !!promotion || analysisService.inputDisabled}/><button type="submit" disabled={!moveText || status.terminal || analysisService.inputDisabled}>Muovi</button></div></form>
     <div className="game-actions"><button onClick={() => { setText(''); setKind('pgn'); setError(''); setModal('import'); }}><Icon name="upload"/>Importa PGN / FEN</button><button onClick={() => save('study')}><Icon name="download"/>Esporta PGN</button></div>
     <div className="secondary-actions"><button onClick={() => { setBackup(session); setSession(new GameSession(snapshot.rootFen, snapshot.historyComplete, { ...session.headers })); setNotice('Studio ricominciato dalla sua posizione iniziale.'); }}>Ricomincia studio</button><button disabled={history || status.terminal} onClick={() => { setClaimOptions(session.claimOptions()); setModal('claim'); setError(''); }}>Verifica patta</button></div>
   </section>
   <AnalysisPanel service={analysisService} view={analysis} preview={!!preview} onExplore={explore} onReturn={()=>{if(preview){setSession(preview.game);analysisService.setMode(preview.mode);setPreview(null);}}}/>
   {coachVisible&&<CoachPanel view={analysis} service={analysisService} sessionId={session.sessionId} revision={snapshot.revision}
-    nodeId={snapshot.view} played={node.parent?node.uci:null} rememberEligible={analysis.mode==='training'&&!history&&!preview}
+    nodeId={snapshot.view} played={node.parent?node.uci:null} rememberEligible={analysis.mode==='training'&&!history&&!preview&&trainingMove.current?.sessionId===session.sessionId&&
+      trainingMove.current.nodeId===node.id&&trainingMove.current.revision===snapshot.revision}
     onExplore={explore} onHighlight={squares=>setCoachMark({session:session.sessionId,revision:snapshot.revision,mode:analysis.mode,
         shapes:squares.map(orig=>({orig,brush:'engineReply'}))})}/>}
 

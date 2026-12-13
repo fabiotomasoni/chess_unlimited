@@ -47,6 +47,29 @@ def score_text(score):
     return score.outcome
 
 
+def capture_balance(board, moves, perspective):
+    variation = board.copy(stack=False)
+    balance = 0
+    for uci in moves:
+        move = chess.Move.from_uci(uci)
+        victim = variation.piece_at(move.to_square)
+        value = VALUES[victim.piece_type] if victim else int(variation.is_en_passant(move))
+        balance += value if variation.turn == perspective else -value
+        variation.push(move)
+    return balance
+
+
+def mate_in_one(board):
+    for move in board.legal_moves:
+        if board.gives_check(move):
+            board.push(move)
+            is_mate = board.is_checkmate()
+            board.pop()
+            if is_mate:
+                return move
+    return None
+
+
 def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alternate: EvidencePacket | None = None):
     board = chess.Board(packet.position.root_fen)
     for uci in packet.position.moves_uci:
@@ -64,6 +87,7 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
                                         source or ('stockfish' if certainty == 'engine' else 'python-chess'),
                                         method, condition, text))
 
+    outcome = board.outcome()
     if packet.played_move_uci and board.move_stack:
         last = board.pop()
         played_san = board.san(last)
@@ -71,6 +95,11 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
         board.push(last)
         add('played', 'fact', (last.from_square, last.to_square),
             f'Ultima mossa: {played_san}.', 'replay', san=(played_san,), condition='Mossa già giocata')
+        missed = mate_in_one(before) if not (outcome and outcome.termination == chess.Termination.CHECKMATE) else None
+        if missed:
+            add('missed_mate_in_one', 'legal', (missed.from_square, missed.to_square),
+                f'Prima di {played_san}, {before.san(missed)} dava matto in una mossa.',
+                'previous_mate_replay', san=(before.san(missed),), condition='Mossa disponibile nella posizione precedente.')
         current_material = sum(VALUES[p.piece_type] * (1 if p.color else -1) for p in board.piece_map().values())
         before_material = sum(VALUES[p.piece_type] * (1 if p.color else -1) for p in before.piece_map().values())
         if current_material != before_material:
@@ -103,11 +132,51 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
                 add('assessment', 'engine', (), f'{label}: {loss} centipawn di perdita stimata '
                     f'dalla prospettiva di chi ha mosso.', 'm2_comparison', condition='Stima a profondità limitata')
 
+                actual = next((line for line in packet.alternatives if line.rank == 1), None)
+                if loss >= 90 and actual and len(principal.moves_uci) >= 2:
+                    reply = chess.Move.from_uci(actual.root_move_uci)
+                    victim = board.piece_at(reply.to_square)
+                    if victim and victim.piece_type in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN):
+                        length = min(3, len(actual.moves_uci), len(principal.moves_uci)-1)
+                        observed = capture_balance(board, actual.moves_uci[:length], board.turn)
+                        alt = before.copy(stack=False)
+                        alt.push_uci(principal.moves_uci[0])
+                        alternative = capture_balance(alt, principal.moves_uci[1:1+length], board.turn)
+                        if observed >= 3 and alternative < observed:
+                            reply_san = actual.san[0]
+                            alt_reply = principal.san[1]
+                            add('comparison_capture', 'engine', (reply.from_square, reply.to_square),
+                                f'Dopo {played_san}, {reply_san} cattura in {chess.square_name(reply.to_square)}. '
+                                f'Dopo {principal.san[0]}, la linea proposta risponde con {alt_reply}: '
+                                f'il saldo delle catture nelle {length} semimosse successive è '
+                                f'{observed:+d} contro {alternative:+d} per il {color_name(board.turn)}.',
+                                'matched_reply_window', moves=actual.moves_uci[:length], san=actual.san[:length],
+                                condition='Confronto fra le linee mostrate, senza attribuzione causale del punteggio.')
+    if outcome:
+        result = f'Vince il {color_name(outcome.winner)}.' if outcome.winner is not None else 'Patta.'
+        reason = {'CHECKMATE':'Scacco matto', 'STALEMATE':'Stallo', 'INSUFFICIENT_MATERIAL':'Materiale insufficiente',
+                  'SEVENTYFIVE_MOVES':'Regola delle 75 mosse', 'FIVEFOLD_REPETITION':'Quinta ripetizione'}[outcome.termination.name]
+        add('terminal', 'fact', (), f'{reason}. {result}', 'board_outcome')
+        return observations
+
+    legal = list(board.legal_moves)
+    castles = [move for move in legal if board.is_castling(move)]
+    if castles:
+        for move in castles:
+            san = board.san(move)
+            add('castling', 'legal', (move.from_square, move.to_square), f'{san} è legale per il {color_name(board.turn)}.',
+                'legal_castling', moves=(move.uci(),), san=(san,))
+    else:
+        detail = (' Il re è sotto scacco.' if board.is_check() else
+                  ' Mancano i diritti di arrocco.' if not board.has_castling_rights(board.turn) else
+                  ' Il percorso non è libero o una casa necessaria è sotto attacco.')
+        add('castling', 'fact', (board.king(board.turn),), f'Il {color_name(board.turn)} non può arroccare.{detail}', 'legal_castling')
+
     if board.is_check():
         add('check', 'fact', (board.king(board.turn), *board.checkers()),
             f'Il re del {color_name(board.turn)} è sotto scacco.', 'checkers')
 
-    for move in list(board.legal_moves):
+    for move in legal:
         piece = board.piece_at(move.from_square)
         san = board.san(move)
         victim = board.piece_at(move.to_square)
@@ -119,13 +188,17 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
         if victim and victim.color != board.turn:
             add('capture', 'legal', squares, f'{san} è una cattura legale in {chess.square_name(move.to_square)} ({NAMES[victim.symbol().lower()]}).',
                 'legal_capture', moves=(move.uci(),), san=(san,), condition='La legalità della cattura non dimostra un guadagno netto.')
-        if piece.piece_type == chess.KNIGHT:
-            targets = [s for s in chess.SquareSet(chess.BB_KNIGHT_ATTACKS[move.to_square])
-                       if (target := board.piece_at(s)) and target.color != board.turn and
-                       target.piece_type in (chess.KING, chess.QUEEN, chess.ROOK)]
-            if len(targets) >= 2:
-                add('fork', 'geometry', (*squares, *targets), f'Con {san} il cavallo attaccherebbe più pezzi di valore.',
-                    'knight_attacks', moves=(move.uci(),), san=(san,), condition='Il seguito e le difese vanno verificati.')
+        if piece.piece_type in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN, chess.PAWN):
+            old_targets = board.attacks(move.from_square)
+            after = board.copy(stack=False)
+            after.push(move)
+            targets = [s for s in after.attacks(move.to_square)
+                       if (target := after.piece_at(s)) and target.color == after.turn and
+                       (target.piece_type == chess.KING or VALUES[target.piece_type] > VALUES[piece.piece_type])]
+            if len(targets) >= 2 and any(s not in old_targets for s in targets):
+                names = ', '.join(map(chess.square_name, targets))
+                add('fork', 'geometry', (*squares, *targets), f'Con {san} lo stesso pezzo attaccherebbe {names}.',
+                    'fork_after_legal_move', moves=(move.uci(),), san=(san,), condition='Verificare se l’avversario può catturare il pezzo o difendere entrambi i bersagli.')
 
     lines = [(line, False) for line in packet.alternatives]
     if alternate:
@@ -137,14 +210,7 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
         add('asked_line' if asked else 'engine_line', 'engine', squares,
             f'{prefix} di Stockfish: {" ".join(line.san[:4])}. Valutazione {score_text(line.score)}, profondità {line.depth}.',
             'legal_stockfish_pv', moves=line.moves_uci, san=line.san)
-        variation = board.copy(stack=False)
-        material_delta = 0
-        for uci in line.moves_uci[:3]:
-            step = chess.Move.from_uci(uci)
-            victim = variation.piece_at(step.to_square)
-            value = VALUES[victim.piece_type] if victim else int(variation.is_en_passant(step))
-            material_delta += value if variation.turn == board.turn else -value
-            variation.push(step)
+        material_delta = capture_balance(board, line.moves_uci[:3], board.turn)
         if material_delta:
             side = color_name(board.turn if material_delta > 0 else not board.turn)
             add('line_material', 'engine', squares,
@@ -158,8 +224,11 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
             add('absolute_pin', 'geometry', (square, board.king(piece.color)),
                 f'Inchiodatura al re: {NAMES[piece.symbol().lower()]} in {name}.',
                 'absolute_pin', condition='Le mosse lungo il raggio possono essere legali.')
-        if piece.piece_type != chess.KING and board.attackers(not piece.color, square) and not board.attackers(piece.color, square):
-            add('undefended', 'geometry', (square,), f'Pezzo attaccato in {name}: {NAMES[piece.symbol().lower()]} senza difese geometriche.',
+        if piece.piece_type != chess.KING and (attackers := board.attackers(not piece.color, square)):
+            defended = bool(board.attackers(piece.color, square))
+            add('attacked' if defended else 'undefended', 'geometry', (square, *attackers),
+                f'Pezzo attaccato in {name}: {NAMES[piece.symbol().lower()]}' +
+                (' con difese geometriche.' if defended else ' senza difese geometriche.'),
                 'attack_map', condition='Verificare turno, inchiodature e catture legali.')
         if piece.piece_type in (chess.BISHOP, chess.ROOK, chess.QUEEN):
             for direction in bishop_rook_rays(piece.piece_type):
@@ -170,14 +239,14 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
                 if first.color != piece.color != second.color and first.color == second.color:
                     first_value = 100 if first.piece_type == chess.KING else VALUES[first.piece_type]
                     second_value = 100 if second.piece_type == chess.KING else VALUES[second.piece_type]
-                    if first_value > second_value:
+                    if first_value > second_value and 0 < second_value and second.piece_type != chess.PAWN:
                         add('skewer', 'geometry', (square, first_sq, second_sq), 'Allineamento da infilata: il bersaglio più prezioso è davanti.',
                             'slider_ray', condition='L’allineamento non dimostra una cattura forzata.')
-                    if first_value < second_value and second.piece_type != chess.KING:
+                    if first.piece_type != chess.KING and first_value < second_value and second.piece_type != chess.KING:
                         add('relative_pin', 'geometry', (square, first_sq, second_sq), 'Inchiodatura relativa a un pezzo di maggior valore.',
                             'slider_ray', condition='Il pezzo inchiodato può muoversi legalmente.')
                 elif first.color == piece.color and second.color != piece.color and piece.color == board.turn:
-                    for move in board.legal_moves:
+                    for move in legal:
                         if move.from_square != first_sq:
                             continue
                         after = board.copy(stack=False)
@@ -187,14 +256,13 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
                             add('discovered_attack', 'geometry', (square, first_sq, second_sq),
                                 f'{san} apre un attacco del pezzo in {name}.', 'legal_move_and_ray',
                                 moves=(move.uci(),), san=(san,), condition='Conseguenza geometrica della mossa; risposta avversaria aperta.')
-                            if second_sq != move.to_square and any(
+                            if any(
                                 (target := after.piece_at(sq)) and target.color != piece.color and sq != second_sq
-                                for sq in after.attacks(move.to_square)
+                                for sq in after.attacks(move.to_square) & ~board.attacks(move.from_square)
                             ):
                                 add('double_attack', 'geometry', (move.to_square, second_sq), f'{san} crea due attacchi distinti.',
                                     'legal_move_and_attacks', moves=(move.uci(),), san=(san,),
                                     condition='Verificare catture e risposte legali.')
-                            break
 
     for side in (board.turn, not board.turn):
         name = color_name(side)

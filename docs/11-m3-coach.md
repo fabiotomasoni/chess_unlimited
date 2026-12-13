@@ -69,9 +69,9 @@ Il modello seleziona soltanto ID e concetti dal vocabolario controllato.
 Il renderer verifica esistenza, pertinenza del concetto e supporto;
 le affermazioni sono prodotte esclusivamente da template. JSON malformato,
 evidenza sconosciuta, concetto incompatibile, tag inatteso, risposta
-incompleta o timeout attivano il fallback. Il client rimuove gli eventuali
-blocchi AI precedenti alla conclusione fallita. Le unità pubblicate prima della
-chiusura sono già verificate singolarmente. Il sistema effettua un solo tentativo
+incompleta o timeout attivano il fallback. La verifica avviene sull'intero piano prima di pubblicare blocchi AI, così una
+risposta parziale o con chiavi duplicate non lascia frammenti visibili.
+Il livello deterministico continua a essere disponibile subito. Un tentativo
 di generazione per richiesta. API upstream [Ollama Generate](https://docs.ollama.com/api/generate).
 
 ## Preferenze e memoria
@@ -101,3 +101,45 @@ specifici; non vengono dedotte da una semplice etichetta geometrica.
 - Browser su server locale attivo: `node scripts/m3/browser.mjs`.
 - Copia sanitizzata: `python3 scripts/m1/verify-sanitized.py --milestone m3`.
 - [Report M3](../benchmarks/reports/m3/report.md) e [debito tecnico](10-technical-debt.md).
+
+
+## M3.1 — Consolidamento
+
+Il [corpus sintetico versionato](../tests/m3/fixtures/corpus-v1.json) contiene
+169 FEN finali distinti con FEN iniziale, cronologia, mossa di interesse,
+risultati attesi, categorie vietate dove pertinenti e metodo di verifica.
+Il test confronta catture, arrocchi, matti in una mossa, mobilità e risultati
+terminali con riferimenti precalcolati dal generatore legale e dal replay
+python-chess. Le annotazioni per i motivi provengono da costruzioni manuali.
+La legalità dipende quindi anche dalla stessa libreria usata a runtime.
+Cinque casi hanno un controllo supplementare Stockfish WASM CLI a profondità
+12, 1 thread e Hash 64 MiB, senza modificare la configurazione del browser.
+`scripts/m3/reference.py` ripete queste ricerche.
+
+Il confronto didattico affianca la prima risposta nelle linee della mossa
+giocata e di quella alternativa su finestre di eguale lunghezza. La perdita
+in centipawn non viene attribuita automaticamente alla cattura mostrata.
+Il matto in una mossa mancato è verificabile dalla posizione precedente
+mediante generazione legale e replay. Il coach risponde sull'arrocco e
+dichiara i limiti per minacce o confronti senza conseguenze concrete.
+Una forchetta resta uno schema geometrico; il corpus include una risposta
+che cattura il cavallo autore del doppio attacco. Il ramo scoperto e il doppio
+attacco si riferiscono ad attacchi geometrici effettivamente nuovi.
+
+SQLite v2 mantiene le osservazioni preesistenti ma esclude dai conteggi
+attivi le v1 che non sono state riesaminate. Le categorie v2 sono
+`capture_after_error` (perdita comparabile e saldo peggiore nella finestra
+delle risposte mostrate) e `missed_mate_in_one` (alternativa di matto
+immediato realmente legale). Si memorizzano soltanto mosse immesse
+dall'utente in allenamento. Nessuna registrazione per modalità computer,
+cronologia, import o rami ipotetici. Tre osservazioni deduplicate attivano
+la priorità didattica della categoria, senza inferire forza o Elo.
+
+Il prompt esplicita i limiti delle linee ed elenca una prova essenziale per
+categoria prima degli elementi facoltativi. La stima include schema/template,
+SAN, domanda, cronologia e riserva per l'output. La cronologia più vecchia
+viene omessa se non rientra. Un conteggio effettivo fuori budget produce
+fallback; ritenzione e tokenizzazione restano da misurare con Gemma reale.
+
+Per i numeri e la matrice di accettazione consultare il
+[report M3.1](../benchmarks/reports/m3-1/report.md).

@@ -8,12 +8,12 @@ import './coach.css';
 type Level = 'beginner' | 'intermediate' | 'advanced';
 type Block = {id:string; text:string; condition:string; certainty:string; category:string; squares:string[]; moves:string[]; san:string[]; suggestion:string};
 type Prefs = {level:Level; remember:boolean; observations:{category:string;count:number;recurring:boolean}[]};
-type Output = {key:string; deterministic:Block[]; ai:Block[]; status:string; answer:string};
-type Event = {kind:string; context:ContextRef; blocks?:Block[]; block?:Block; reason?:string};
+type Output = {key:string; deterministic:Block[]; ai:Block[]; status:string; answer:string; limit:string};
+type Event = {kind:string; context:ContextRef; blocks?:Block[]; block?:Block; reason?:string; limit?:string};
 const API = '/api/v1/coach';
 const DEFAULT_PREFS: Prefs = {level:'beginner',remember:false,observations:[]};
 const TYPES: Record<string,string> = {fact:'Fatto',legal:'Mossa verificata',geometry:'Schema geometrico',engine:'Analisi Stockfish',heuristic:'Indizio posizionale'};
-const fresh = (key:string, status='', answer=''): Output => ({key, status, answer, deterministic:[], ai:[]});
+const fresh = (key:string, status='', answer=''): Output => ({key, status, answer, deterministic:[], ai:[],limit:''});
 const jsonHeader = {'Content-Type':'application/json'};
 
 async function stream(response:Response, signal:AbortSignal, receive:(event:Event)=>void) {
@@ -88,12 +88,8 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
         const parent=proof?evidencePacket(proof.parent):null;
         const compared=proof?.played?evidencePacket(proof.played):null;
         try {
-            const alternate=alternative?await service.coachAlternative(alternative):null;
+            const alternate=alternative?await service.coachAlternative(alternative,signal).catch(()=>null):null;
             if(signal.aborted)return;
-            if(alternative&&!alternate){
-                setOutput(previous=>({...previous,status:'Alternativa non disponibile nella posizione corrente.'}));
-                return;
-            }
             const response=await fetch(API+'/jobs',{method:'POST',headers:jsonHeader,signal,
                 body:JSON.stringify({packet,parent,compared,alternate,question:prompt,
                     history:prompt?past.current.questions:[],level:prefs.level,infer,remember:rememberEligible&&prefs.remember})});
@@ -103,6 +99,7 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
                     found.revision!==context.revision||found.position_key!==context.position_key)return;
                 if(event.kind==='deterministic')setOutput(previous=>({
                     ...(previous.key===key?previous:fresh(key)),deterministic:event.blocks??[],answer:prompt,
+                    limit:[alternative&&!alternate?'La mossa richiesta non dispone di una linea verificata in questa posizione.':'',event.limit].filter(Boolean).join(' '),
                     status:infer?'Elaborazione con Gemma…':'Feedback deterministico disponibile',
                 }));
                 if(event.kind==='block'&&event.block){
@@ -146,7 +143,7 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
         const prompt=question.trim();
         if(!delivery||!prompt)return;
         const alternative=prompt.match(/\b([a-h][1-8][a-h][1-8][qrbn]?)\b/i)?.[1].toLowerCase()??
-            prompt.match(/(?:gioco|confronta)\s+((?:O-O(?:-O)?|[KQRBN]?[a-h1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?)(?=\s|[?.!,]|$)/)?.[1]??'';
+            prompt.match(/(?:gioco|confronta|catturo|provo)\s+((?:[O0]-[O0](?:-[O0])?|[KQRBN]?[a-h1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?)(?=\s|[?.!,]|$)/)?.[1]??'';
         running.current?.abort();
         const controller=new AbortController();
         running.current=controller;
@@ -172,10 +169,11 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
 
     async function erase(){
         setSaving(true);
+        running.current?.abort();
         try {
             const response=await fetch(API+'/memory',{method:'DELETE',headers:jsonHeader});
             if(!response.ok)throw new Error('STORAGE_UNAVAILABLE');
-            setPrefs(DEFAULT_PREFS);past.current={key,questions:[]};
+            setPrefs(DEFAULT_PREFS);past.current={key,questions:[]};setQuestion('');setOutput(fresh(key));explicit.current='';
             setMemoryNotice('Dati locali del coach cancellati.');
         } catch {setMemoryNotice('Cancellazione non riuscita.');}
         finally {setSaving(false);}
@@ -203,9 +201,10 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
             </select></label>
             <label><input type="checkbox" checked={useGemma} onChange={e=>{running.current?.abort();explicit.current='';setUseGemma(e.target.checked);}}/> Usa Gemma</label>
         </div>
-        <p role="status">{visible.status||(!ready?'In attesa di un’analisi Stockfish.':'Preparo il feedback…')}</p>
+        <p role="status">{visible.status||(view.phase==='terminal'?'Partita conclusa.':!ready?'In attesa di un’analisi Stockfish.':'Preparo il feedback…')}</p>
         {visible.answer&&<p className="coach-question">{visible.answer}</p>}
         <h3>Feedback deterministico</h3>
+        {visible.limit&&<p>{visible.limit}</p>}
         {visible.deterministic.length?blocks(visible.deterministic):delivery?.analysis.lines[0]&&
             <p>Stockfish propone {delivery.analysis.lines[0].san[0]} ({scoreText(delivery.analysis.lines[0].score)}).</p>}
         {visible.ai.length>0&&<><h3>Spiegazione AI validata</h3>{blocks(visible.ai)}</>}
@@ -217,7 +216,7 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
         <details><summary>Memoria locale</summary>
             <label><input type="checkbox" disabled={saving} checked={prefs.remember}
                 onChange={e=>void update({...prefs,remember:e.target.checked})}/> Registra le osservazioni di allenamento</label>
-            {prefs.observations.map(row=><p key={row.category}>Cattura nella risposta a un errore: {row.count}
+            {prefs.observations.map(row=><p key={row.category}>{row.category==='missed_mate_in_one'?'Matto in una mossa mancato':'Cattura nella risposta a un errore'}: {row.count}
                 {row.recurring?' · ricorrente nel campione':''}</p>)}
             <button type="button" disabled={saving} onClick={()=>void erase()}>Cancella dati locali del coach</button>
             {memoryNotice&&<p role="status">{memoryNotice}</p>}
