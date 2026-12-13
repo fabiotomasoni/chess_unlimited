@@ -1,0 +1,3281 @@
+{
+  "method": "40 successive roots of synthetic-40, standard profile, Stockfish WASM UCI 1 thread Hash 64 MiB",
+  "rows": [
+    {
+      "index": 0,
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "played": "d2d3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e2e4",
+        "moves_uci": [
+          "e2e4",
+          "c7c5",
+          "d2d4",
+          "c5d4",
+          "g1f3",
+          "b8c6",
+          "f3d4"
+        ],
+        "san": [
+          "e4",
+          "c5",
+          "d4",
+          "cxd4",
+          "Nf3",
+          "Nc6",
+          "Nxd4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 30,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 18898,
+        "nps": 1111647,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d2d3",
+        "moves_uci": [
+          "d2d3",
+          "d7d5",
+          "g1f3",
+          "g8f6",
+          "c2c3",
+          "c7c5",
+          "b1d2"
+        ],
+        "san": [
+          "d3",
+          "d5",
+          "Nf3",
+          "Nf6",
+          "c3",
+          "c5",
+          "Nbd2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -8,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 14,
+        "nodes": 5217,
+        "nps": 745285,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 1,
+      "fen": "rnbqkbnr/pppppppp/8/8/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "played": "c7c5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d7d5",
+        "moves_uci": [
+          "d7d5",
+          "g1f3",
+          "g8f6",
+          "c2c3",
+          "b8d7",
+          "d3d4",
+          "c7c5"
+        ],
+        "san": [
+          "d5",
+          "Nf3",
+          "Nf6",
+          "c3",
+          "Nbd7",
+          "d4",
+          "c5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -7,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 11346,
+        "nps": 1134600,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "c7c5",
+        "moves_uci": [
+          "c7c5",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "b8c6",
+          "f1g2",
+          "g8f6"
+        ],
+        "san": [
+          "c5",
+          "c4",
+          "e6",
+          "g3",
+          "Nc6",
+          "Bg2",
+          "Nf6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 4,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 9,
+        "nodes": 2152,
+        "nps": 1076000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 2,
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/8/3P4/PPP1PPPP/RNBQKBNR w KQkq c6 0 2",
+      "played": "f2f4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "g1f3",
+        "moves_uci": [
+          "g1f3",
+          "d7d6",
+          "g2g3",
+          "g7g6",
+          "f1g2",
+          "f8g7",
+          "e1g1",
+          "g8f6",
+          "c2c3",
+          "e8g8",
+          "f1e1"
+        ],
+        "san": [
+          "Nf3",
+          "d6",
+          "g3",
+          "g6",
+          "Bg2",
+          "Bg7",
+          "O-O",
+          "Nf6",
+          "c3",
+          "O-O",
+          "Re1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 7,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 6744,
+        "nps": 1124000,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "f2f4",
+        "moves_uci": [
+          "f2f4",
+          "d7d5",
+          "e2e4"
+        ],
+        "san": [
+          "f4",
+          "d5",
+          "e4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -5,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 1452,
+        "nps": 726000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 3,
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/5P2/3P4/PPP1P1PP/RNBQKBNR b KQkq f3 0 2",
+      "played": "h7h6",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "b8c6",
+        "moves_uci": [
+          "b8c6",
+          "e2e4",
+          "e7e6",
+          "g1f3",
+          "f8e7",
+          "c2c4"
+        ],
+        "san": [
+          "Nc6",
+          "e4",
+          "e6",
+          "Nf3",
+          "Be7",
+          "c4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -7,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 10461,
+        "nps": 1162333,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "h7h6",
+        "moves_uci": [
+          "h7h6",
+          "e2e4",
+          "b8c6"
+        ],
+        "san": [
+          "h6",
+          "e4",
+          "Nc6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 13,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 1267,
+        "nps": 1267000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 4,
+      "fen": "rnbqkbnr/pp1pppp1/7p/2p5/5P2/3P4/PPP1P1PP/RNBQKBNR w KQkq - 0 3",
+      "played": "b1a3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e2e4",
+        "moves_uci": [
+          "e2e4",
+          "b8c6",
+          "g1f3",
+          "e7e6",
+          "f1e2",
+          "d7d5",
+          "e1g1",
+          "f8d6"
+        ],
+        "san": [
+          "e4",
+          "Nc6",
+          "Nf3",
+          "e6",
+          "Be2",
+          "d5",
+          "O-O",
+          "Bd6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 13,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 13,
+        "nodes": 7687,
+        "nps": 1281166,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "b1a3",
+        "moves_uci": [
+          "b1a3",
+          "b8c6",
+          "e2e4",
+          "g8f6",
+          "g1f3",
+          "e7e6",
+          "e4e5",
+          "f6d5",
+          "c2c4"
+        ],
+        "san": [
+          "Na3",
+          "Nc6",
+          "e4",
+          "Nf6",
+          "Nf3",
+          "e6",
+          "e5",
+          "Nd5",
+          "c4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -8,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 1357,
+        "nps": 678500,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 5,
+      "fen": "rnbqkbnr/pp1pppp1/7p/2p5/5P2/N2P4/PPP1P1PP/R1BQKBNR b KQkq - 1 3",
+      "played": "e7e5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e7e6",
+        "moves_uci": [
+          "e7e6",
+          "e2e4",
+          "g8f6",
+          "f1e2",
+          "d7d6",
+          "g1f3",
+          "b8c6",
+          "c2c3",
+          "f8e7",
+          "a3c4",
+          "e8g8"
+        ],
+        "san": [
+          "e6",
+          "e4",
+          "Nf6",
+          "Be2",
+          "d6",
+          "Nf3",
+          "Nc6",
+          "c3",
+          "Be7",
+          "Nc4",
+          "O-O"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 8,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 23,
+        "nodes": 51412,
+        "nps": 934763,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e7e5",
+        "moves_uci": [
+          "e7e5",
+          "f4e5",
+          "b8c6",
+          "g1f3",
+          "d7d6",
+          "e5d6",
+          "g8f6",
+          "e2e4",
+          "f8d6",
+          "f1e2",
+          "c8e6",
+          "e1g1",
+          "a7a6",
+          "c2c3"
+        ],
+        "san": [
+          "e5",
+          "fxe5",
+          "Nc6",
+          "Nf3",
+          "d6",
+          "exd6",
+          "Nf6",
+          "e4",
+          "Bxd6",
+          "Be2",
+          "Be6",
+          "O-O",
+          "a6",
+          "c3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 47,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 5024,
+        "nps": 1256000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 6,
+      "fen": "rnbqkbnr/pp1p1pp1/7p/2p1p3/5P2/N2P4/PPP1P1PP/R1BQKBNR w KQkq e6 0 4",
+      "played": "d1d2",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f4e5",
+        "moves_uci": [
+          "f4e5",
+          "b8c6",
+          "g1f3",
+          "d7d6",
+          "e5d6",
+          "g8f6",
+          "d6d7",
+          "c8d7",
+          "e2e4",
+          "f8d6"
+        ],
+        "san": [
+          "fxe5",
+          "Nc6",
+          "Nf3",
+          "d6",
+          "exd6",
+          "Nf6",
+          "d7+",
+          "Bxd7",
+          "e4",
+          "Bd6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 47,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 19,
+        "nodes": 44345,
+        "nps": 1198513,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d1d2",
+        "moves_uci": [
+          "d1d2",
+          "e5f4",
+          "d2f4",
+          "d7d5",
+          "e2e4",
+          "f8d6",
+          "e4e5",
+          "d8e7",
+          "g1f3",
+          "b8c6",
+          "a3b5",
+          "d6b8",
+          "d3d4",
+          "c5d4",
+          "b5d4",
+          "c6e5",
+          "f4e3",
+          "g8f6",
+          "f1b5",
+          "e8f8"
+        ],
+        "san": [
+          "Qd2",
+          "exf4",
+          "Qxf4",
+          "d5",
+          "e4",
+          "Bd6",
+          "e5",
+          "Qe7",
+          "Nf3",
+          "Nc6",
+          "Nb5",
+          "Bb8",
+          "d4",
+          "cxd4",
+          "Nbxd4",
+          "Nxe5",
+          "Qe3",
+          "Nf6",
+          "Bb5+",
+          "Kf8"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -140,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 28,
+        "nodes": 24031,
+        "nps": 750968,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 7,
+      "fen": "rnbqkbnr/pp1p1pp1/7p/2p1p3/5P2/N2P4/PPPQP1PP/R1B1KBNR b KQkq - 1 4",
+      "played": "h6h5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e5f4",
+        "moves_uci": [
+          "e5f4",
+          "c2c4",
+          "g7g5",
+          "e2e3",
+          "f4e3",
+          "d2e3",
+          "f8e7",
+          "g1e2",
+          "d7d6",
+          "g2g3"
+        ],
+        "san": [
+          "exf4",
+          "c4",
+          "g5",
+          "e3",
+          "fxe3",
+          "Qxe3+",
+          "Be7",
+          "Ne2",
+          "d6",
+          "g3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -128,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 50837,
+        "nps": 959188,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "h6h5",
+        "moves_uci": [
+          "h6h5",
+          "f4e5",
+          "b8c6",
+          "g1f3",
+          "d7d6",
+          "e5d6",
+          "f8d6",
+          "a3b5",
+          "d6e7",
+          "e2e4",
+          "g8f6",
+          "f1e2"
+        ],
+        "san": [
+          "h5",
+          "fxe5",
+          "Nc6",
+          "Nf3",
+          "d6",
+          "exd6",
+          "Bxd6",
+          "Nb5",
+          "Be7",
+          "e4",
+          "Nf6",
+          "Be2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 78,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 13,
+        "nodes": 834,
+        "nps": 834000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 8,
+      "fen": "rnbqkbnr/pp1p1pp1/8/2p1p2p/5P2/N2P4/PPPQP1PP/R1B1KBNR w KQkq - 0 5",
+      "played": "a1b1",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f4e5",
+        "moves_uci": [
+          "f4e5",
+          "d7d6",
+          "g1f3"
+        ],
+        "san": [
+          "fxe5",
+          "d6",
+          "Nf3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": 109,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 22,
+        "nodes": 58251,
+        "nps": 954934,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a1b1",
+        "moves_uci": [
+          "a1b1",
+          "e5f4",
+          "d2f4",
+          "d7d5",
+          "e2e4",
+          "f8d6",
+          "f4g5",
+          "g8e7",
+          "e4d5",
+          "e8g8",
+          "f1e2",
+          "f8e8"
+        ],
+        "san": [
+          "Rb1",
+          "exf4",
+          "Qxf4",
+          "d5",
+          "e4",
+          "Bd6",
+          "Qg5",
+          "Ne7",
+          "exd5",
+          "O-O",
+          "Be2",
+          "Re8"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -59,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 4576,
+        "nps": 1144000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 9,
+      "fen": "rnbqkbnr/pp1p1pp1/8/2p1p2p/5P2/N2P4/PPPQP1PP/1RB1KBNR b Kkq - 1 5",
+      "played": "e5f4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e5f4",
+        "moves_uci": [
+          "e5f4",
+          "d2f4",
+          "d7d5",
+          "e2e4",
+          "b8c6",
+          "g1f3",
+          "f8d6",
+          "f4g5",
+          "g8f6",
+          "e4e5",
+          "c6e5",
+          "f3e5",
+          "e8g8",
+          "f1e2"
+        ],
+        "san": [
+          "exf4",
+          "Qxf4",
+          "d5",
+          "e4",
+          "Nc6",
+          "Nf3",
+          "Bd6",
+          "Qg5",
+          "Nf6",
+          "e5",
+          "Nxe5",
+          "Nxe5",
+          "O-O",
+          "Be2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -43,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 18,
+        "nodes": 73314,
+        "nps": 952129,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e5f4",
+        "moves_uci": [
+          "e5f4",
+          "d2f4",
+          "d7d5",
+          "e2e4",
+          "b8c6",
+          "g1f3",
+          "f8d6",
+          "f4g5",
+          "g8f6",
+          "e4e5",
+          "c6e5",
+          "f3e5",
+          "e8g8",
+          "f1e2"
+        ],
+        "san": [
+          "exf4",
+          "Qxf4",
+          "d5",
+          "e4",
+          "Nc6",
+          "Nf3",
+          "Bd6",
+          "Qg5",
+          "Nf6",
+          "e5",
+          "Nxe5",
+          "Nxe5",
+          "O-O",
+          "Be2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -43,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 18,
+        "nodes": 73314,
+        "nps": 952129,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Migliore mossa",
+      "confirmed": true
+    },
+    {
+      "index": 10,
+      "fen": "rnbqkbnr/pp1p1pp1/8/2p4p/5p2/N2P4/PPPQP1PP/1RB1KBNR w Kkq - 0 6",
+      "played": "b2b4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d2f4",
+        "moves_uci": [
+          "d2f4",
+          "b8c6",
+          "e2e4",
+          "g8e7",
+          "f4f2",
+          "d7d5"
+        ],
+        "san": [
+          "Qxf4",
+          "Nc6",
+          "e4",
+          "Nge7",
+          "Qf2",
+          "d5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -40,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 20,
+        "nodes": 71359,
+        "nps": 926740,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "b2b4",
+        "moves_uci": [
+          "b2b4",
+          "c5b4",
+          "a3b5",
+          "a7a6",
+          "b5d4",
+          "d7d5",
+          "d2f4",
+          "f8d6",
+          "f4e3",
+          "g8e7",
+          "g1f3",
+          "c8g4",
+          "c1b2"
+        ],
+        "san": [
+          "b4",
+          "cxb4",
+          "Nb5",
+          "a6",
+          "Nd4",
+          "d5",
+          "Qxf4",
+          "Bd6",
+          "Qe3+",
+          "Ne7",
+          "Ngf3",
+          "Bg4",
+          "Bb2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -283,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 25,
+        "nodes": 10531,
+        "nps": 752214,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 11,
+      "fen": "rnbqkbnr/pp1p1pp1/8/2p4p/1P3p2/N2P4/P1PQP1PP/1RB1KBNR b Kkq b3 0 6",
+      "played": "c5b4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "c5b4",
+        "moves_uci": [
+          "c5b4",
+          "b1b4",
+          "f8b4",
+          "d2b4",
+          "b8c6",
+          "b4f4",
+          "d7d5",
+          "a3b5",
+          "d8a5",
+          "f4d2"
+        ],
+        "san": [
+          "cxb4",
+          "Rxb4",
+          "Bxb4",
+          "Qxb4",
+          "Nc6",
+          "Qxf4",
+          "d5",
+          "Nb5",
+          "Qa5+",
+          "Qd2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -229,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 13,
+        "nodes": 7700,
+        "nps": 1100000,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "c5b4",
+        "moves_uci": [
+          "c5b4",
+          "b1b4",
+          "f8b4",
+          "d2b4",
+          "b8c6",
+          "b4f4",
+          "d7d5",
+          "a3b5",
+          "d8a5",
+          "f4d2"
+        ],
+        "san": [
+          "cxb4",
+          "Rxb4",
+          "Bxb4",
+          "Qxb4",
+          "Nc6",
+          "Qxf4",
+          "d5",
+          "Nb5",
+          "Qa5+",
+          "Qd2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -229,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 13,
+        "nodes": 7700,
+        "nps": 1100000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Migliore mossa",
+      "confirmed": true
+    },
+    {
+      "index": 12,
+      "fen": "rnbqkbnr/pp1p1pp1/8/7p/1p3p2/N2P4/P1PQP1PP/1RB1KBNR w Kkq - 0 7",
+      "played": "a3c4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "a3b5",
+        "moves_uci": [
+          "a3b5",
+          "a7a6",
+          "b5d4",
+          "d7d5",
+          "d2f4",
+          "f8d6",
+          "f4g5",
+          "d6e7",
+          "g5f4",
+          "b8c6",
+          "g1f3",
+          "g8f6",
+          "d4c6",
+          "b7c6",
+          "e2e4",
+          "d5e4",
+          "d3e4"
+        ],
+        "san": [
+          "Nb5",
+          "a6",
+          "Nd4",
+          "d5",
+          "Qxf4",
+          "Bd6",
+          "Qg5",
+          "Be7",
+          "Qf4",
+          "Nc6",
+          "Ngf3",
+          "Nf6",
+          "Nxc6",
+          "bxc6",
+          "e4",
+          "dxe4",
+          "dxe4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -258,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 20,
+        "nodes": 59525,
+        "nps": 773051,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a3c4",
+        "moves_uci": [
+          "a3c4",
+          "d7d5",
+          "c4e5",
+          "f8d6",
+          "g1f3",
+          "g8e7",
+          "d3d4",
+          "e8g8",
+          "g2g3",
+          "c8f5",
+          "g3f4",
+          "f7f6"
+        ],
+        "san": [
+          "Nc4",
+          "d5",
+          "Ne5",
+          "Bd6",
+          "Ngf3",
+          "Ne7",
+          "d4",
+          "O-O",
+          "g3",
+          "Bf5",
+          "gxf4",
+          "f6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -471,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 26,
+        "nodes": 59525,
+        "nps": 773051,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 13,
+      "fen": "rnbqkbnr/pp1p1pp1/8/7p/1pN2p2/3P4/P1PQP1PP/1RB1KBNR b Kkq - 1 7",
+      "played": "f8e7",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d7d5",
+        "moves_uci": [
+          "d7d5",
+          "c4e5",
+          "f8d6",
+          "g1f3",
+          "g8e7",
+          "d3d4",
+          "e8g8",
+          "g2g3",
+          "f7f6",
+          "g3f4",
+          "b8c6",
+          "e5c6",
+          "b7c6",
+          "f1g2"
+        ],
+        "san": [
+          "d5",
+          "Ne5",
+          "Bd6",
+          "Ngf3",
+          "Ne7",
+          "d4",
+          "O-O",
+          "g3",
+          "f6",
+          "gxf4",
+          "Nbc6",
+          "Nxc6",
+          "bxc6",
+          "Bg2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -446,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 49635,
+        "nps": 752045,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "f8e7",
+        "moves_uci": [
+          "f8e7",
+          "d2f4",
+          "d7d5",
+          "c4e5",
+          "g8h6",
+          "g1f3",
+          "e8g8",
+          "e2e4",
+          "d8a5",
+          "f1e2",
+          "a5a2",
+          "b1b2"
+        ],
+        "san": [
+          "Be7",
+          "Qxf4",
+          "d5",
+          "Ne5",
+          "Nh6",
+          "Ngf3",
+          "O-O",
+          "e4",
+          "Qa5",
+          "Be2",
+          "Qxa2",
+          "Rb2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -291,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 13,
+        "nodes": 3029,
+        "nps": 1009666,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 14,
+      "fen": "rnbqk1nr/pp1pbpp1/8/7p/1pN2p2/3P4/P1PQP1PP/1RB1KBNR w Kkq - 2 8",
+      "played": "e2e3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "g1h3",
+        "moves_uci": [
+          "g1h3",
+          "d7d5",
+          "c4e5",
+          "g8f6",
+          "h3f4",
+          "b8c6",
+          "e5c6",
+          "b7c6"
+        ],
+        "san": [
+          "Nh3",
+          "d5",
+          "Ne5",
+          "Nf6",
+          "Nxf4",
+          "Nc6",
+          "Nxc6",
+          "bxc6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -410,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 9,
+        "nodes": 3730,
+        "nps": 1243333,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e2e3",
+        "moves_uci": [
+          "e2e3",
+          "d7d5",
+          "c4e5",
+          "f4e3",
+          "d2e3",
+          "g8f6",
+          "f1e2",
+          "e8g8"
+        ],
+        "san": [
+          "e3",
+          "d5",
+          "Ne5",
+          "fxe3",
+          "Qxe3",
+          "Nf6",
+          "Be2",
+          "O-O"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -575,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 201,
+        "nps": 201000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 15,
+      "fen": "rnbqk1nr/pp1pbpp1/8/7p/1pN2p2/3PP3/P1PQ2PP/1RB1KBNR b Kkq - 0 8",
+      "played": "e7f8",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d7d5",
+        "moves_uci": [
+          "d7d5",
+          "c4e5",
+          "f4e3",
+          "d2e3",
+          "g8f6",
+          "d3d4",
+          "e8g8",
+          "f1d3",
+          "b8c6",
+          "g1e2",
+          "f6g4",
+          "e5g4",
+          "c8g4"
+        ],
+        "san": [
+          "d5",
+          "Ne5",
+          "fxe3",
+          "Qxe3",
+          "Nf6",
+          "d4",
+          "O-O",
+          "Bd3",
+          "Nc6",
+          "Ne2",
+          "Ng4",
+          "Nxg4",
+          "Bxg4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -428,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 31306,
+        "nps": 802717,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e7f8",
+        "moves_uci": [
+          "e7f8",
+          "e3f4",
+          "b8c6",
+          "d3d4",
+          "d7d5",
+          "c4e5",
+          "g8f6",
+          "d2e3",
+          "f8e7",
+          "f1d3",
+          "f6e4",
+          "g1e2",
+          "c8f5"
+        ],
+        "san": [
+          "Bf8",
+          "exf4",
+          "Nc6",
+          "d4",
+          "d5",
+          "Ne5",
+          "Nf6",
+          "Qe3",
+          "Be7",
+          "Bd3",
+          "Ne4",
+          "Ne2",
+          "Bf5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -191,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 22,
+        "nodes": 12653,
+        "nps": 843533,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 16,
+      "fen": "rnbqkbnr/pp1p1pp1/8/7p/1pN2p2/3PP3/P1PQ2PP/1RB1KBNR w Kkq - 1 9",
+      "played": "c4b2",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "g1f3",
+        "moves_uci": [
+          "g1f3",
+          "b8c6",
+          "e3f4",
+          "d7d5",
+          "c4e5",
+          "g8h6",
+          "f1e2",
+          "d8b6",
+          "c1b2",
+          "c8e6",
+          "d3d4",
+          "f8e7",
+          "e1g1"
+        ],
+        "san": [
+          "Nf3",
+          "Nc6",
+          "exf4",
+          "d5",
+          "Nce5",
+          "Nh6",
+          "Be2",
+          "Qb6",
+          "Bb2",
+          "Be6",
+          "d4",
+          "Be7",
+          "O-O"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -173,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 21,
+        "nodes": 57873,
+        "nps": 792780,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "c4b2",
+        "moves_uci": [
+          "c4b2",
+          "d7d5",
+          "g1f3",
+          "b8c6",
+          "f1e2",
+          "g8f6",
+          "e1g1",
+          "f4e3",
+          "d2e3",
+          "f8e7",
+          "d3d4",
+          "f6e4"
+        ],
+        "san": [
+          "Nb2",
+          "d5",
+          "Nf3",
+          "Nc6",
+          "Be2",
+          "Nf6",
+          "O-O",
+          "fxe3",
+          "Qxe3+",
+          "Be7",
+          "d4",
+          "Ne4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -432,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 13,
+        "nodes": 2065,
+        "nps": 1032500,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 17,
+      "fen": "rnbqkbnr/pp1p1pp1/8/7p/1p3p2/3PP3/PNPQ2PP/1RB1KBNR b Kkq - 2 9",
+      "played": "a7a6",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "b8c6",
+        "moves_uci": [
+          "b8c6",
+          "g1h3",
+          "f4e3",
+          "d2e3",
+          "d8e7",
+          "b2c4"
+        ],
+        "san": [
+          "Nc6",
+          "Nh3",
+          "fxe3",
+          "Qxe3+",
+          "Qe7",
+          "Nc4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -389,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 23,
+        "nodes": 33066,
+        "nps": 847846,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a7a6",
+        "moves_uci": [
+          "a7a6",
+          "g1e2",
+          "b8c6",
+          "e2f4",
+          "d7d5",
+          "f1e2",
+          "g8f6",
+          "b2d1",
+          "g7g5",
+          "f4h3",
+          "c8h3",
+          "g2h3",
+          "g5g4",
+          "h1f1",
+          "f8d6",
+          "c1b2"
+        ],
+        "san": [
+          "a6",
+          "Ne2",
+          "Nc6",
+          "Nxf4",
+          "d5",
+          "Be2",
+          "Nf6",
+          "Nd1",
+          "g5",
+          "Nh3",
+          "Bxh3",
+          "gxh3",
+          "g4",
+          "Rf1",
+          "Bd6",
+          "Bb2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -225,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 19,
+        "nodes": 9420,
+        "nps": 724615,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": false
+    },
+    {
+      "index": 18,
+      "fen": "rnbqkbnr/1p1p1pp1/p7/7p/1p3p2/3PP3/PNPQ2PP/1RB1KBNR w Kkq - 0 10",
+      "played": "b2a4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "g1e2",
+        "moves_uci": [
+          "g1e2",
+          "b8c6",
+          "e2f4",
+          "d7d5",
+          "f1e2",
+          "g8f6",
+          "b2d1",
+          "h8h6",
+          "e1g1",
+          "g7g5",
+          "f4h3",
+          "c8h3",
+          "g2h3",
+          "f8d6"
+        ],
+        "san": [
+          "Ne2",
+          "Nc6",
+          "Nxf4",
+          "d5",
+          "Be2",
+          "Nf6",
+          "Nd1",
+          "Rh6",
+          "O-O",
+          "g5",
+          "Nh3",
+          "Bxh3",
+          "gxh3",
+          "Bd6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -226,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 36258,
+        "nps": 863285,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "b2a4",
+        "moves_uci": [
+          "b2a4",
+          "d8a5",
+          "c1a3",
+          "a5a4",
+          "a3b4",
+          "f4e3",
+          "d2e3",
+          "f8e7"
+        ],
+        "san": [
+          "Na4",
+          "Qa5",
+          "Ba3",
+          "Qxa4",
+          "Bxb4",
+          "fxe3",
+          "Qxe3+",
+          "Be7"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -724,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 16,
+        "nodes": 3429,
+        "nps": 857250,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 19,
+      "fen": "rnbqkbnr/1p1p1pp1/p7/7p/Np3p2/3PP3/P1PQ2PP/1RB1KBNR b Kkq - 1 10",
+      "played": "a6a5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d8a5",
+        "moves_uci": [
+          "d8a5",
+          "c2c4",
+          "a5a4",
+          "f1e2",
+          "g8f6",
+          "e2d1",
+          "a4c6",
+          "d1f3",
+          "c6c7"
+        ],
+        "san": [
+          "Qa5",
+          "c4",
+          "Qxa4",
+          "Be2",
+          "Nf6",
+          "Bd1",
+          "Qc6",
+          "Bf3",
+          "Qc7"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -734,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 22649,
+        "nps": 838851,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a6a5",
+        "moves_uci": [
+          "a6a5",
+          "d3d4",
+          "d7d5",
+          "e3f4",
+          "g8f6",
+          "f1d3",
+          "f8e7",
+          "g1f3",
+          "f6e4",
+          "d2e3",
+          "c8d7",
+          "a4c5",
+          "e4c5",
+          "d4c5"
+        ],
+        "san": [
+          "a5",
+          "d4",
+          "d5",
+          "exf4",
+          "Nf6",
+          "Bd3",
+          "Be7",
+          "Nf3",
+          "Ne4",
+          "Qe3",
+          "Bd7",
+          "Nc5",
+          "Nxc5",
+          "dxc5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -262,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 22,
+        "nodes": 11068,
+        "nps": 851384,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 20,
+      "fen": "rnbqkbnr/1p1p1pp1/8/p6p/Np3p2/3PP3/P1PQ2PP/1RB1KBNR w Kkq - 0 11",
+      "played": "e1e2",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d3d4",
+        "moves_uci": [
+          "d3d4",
+          "d7d5",
+          "e3f4",
+          "g8f6",
+          "f1d3",
+          "f8e7",
+          "g1f3",
+          "f6e4",
+          "d2e3",
+          "c8d7",
+          "a4c5"
+        ],
+        "san": [
+          "d4",
+          "d5",
+          "exf4",
+          "Nf6",
+          "Bd3",
+          "Be7",
+          "Nf3",
+          "Ne4",
+          "Qe3",
+          "Bd7",
+          "Nc5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -262,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 21,
+        "nodes": 82452,
+        "nps": 749563,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e1e2",
+        "moves_uci": [
+          "e1e2",
+          "g8f6",
+          "e3e4",
+          "b7b5",
+          "a4b2",
+          "f8d6",
+          "b2d1",
+          "e8g8",
+          "e2e1",
+          "f8e8",
+          "f1e2"
+        ],
+        "san": [
+          "Ke2",
+          "Nf6",
+          "e4",
+          "b5",
+          "Nb2",
+          "Bd6",
+          "Nd1",
+          "O-O",
+          "Ke1",
+          "Re8",
+          "Be2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -604,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 2067,
+        "nps": 689000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 21,
+      "fen": "rnbqkbnr/1p1p1pp1/8/p6p/Np3p2/3PP3/P1PQK1PP/1RB2BNR b kq - 1 11",
+      "played": "d7d5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "b7b5",
+        "moves_uci": [
+          "b7b5",
+          "a4b2",
+          "d7d5",
+          "e3f4",
+          "b8c6",
+          "d3d4"
+        ],
+        "san": [
+          "b5",
+          "Nb2",
+          "d5",
+          "exf4",
+          "Nc6",
+          "d4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -665,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 2680,
+        "nps": 893333,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d7d5",
+        "moves_uci": [
+          "d7d5",
+          "e3f4",
+          "d5d4",
+          "e2d1",
+          "b7b5",
+          "a4b2",
+          "b8c6",
+          "d2e1",
+          "c8e6"
+        ],
+        "san": [
+          "d5",
+          "exf4",
+          "d4",
+          "Kd1",
+          "b5",
+          "Nb2",
+          "Nc6",
+          "Qe1+",
+          "Be6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -567,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 259,
+        "nps": 259000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 22,
+      "fen": "rnbqkbnr/1p3pp1/8/p2p3p/Np3p2/3PP3/P1PQK1PP/1RB2BNR w kq d6 0 12",
+      "played": "a4c5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e3f4",
+        "moves_uci": [
+          "e3f4",
+          "d5d4",
+          "g2g3",
+          "b7b5",
+          "f1g2",
+          "a8a7",
+          "a4b2",
+          "g8f6",
+          "g1f3",
+          "a7e7",
+          "e2f1"
+        ],
+        "san": [
+          "exf4",
+          "d4",
+          "g3",
+          "b5",
+          "Bg2",
+          "Ra7",
+          "Nb2",
+          "Nf6",
+          "Nf3",
+          "Re7+",
+          "Kf1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -598,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 18251,
+        "nps": 829590,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a4c5",
+        "moves_uci": [
+          "a4c5",
+          "f8c5",
+          "d3d4",
+          "c5e7",
+          "e2e1",
+          "f4e3",
+          "d2e3",
+          "e8f8"
+        ],
+        "san": [
+          "Nc5",
+          "Bxc5",
+          "d4",
+          "Be7",
+          "Ke1",
+          "fxe3",
+          "Qxe3",
+          "Kf8"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1046,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 5201,
+        "nps": 743000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 23,
+      "fen": "rnbqkbnr/1p3pp1/8/p1Np3p/1p3p2/3PP3/P1PQK1PP/1RB2BNR b kq - 1 12",
+      "played": "h5h4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f8c5",
+        "moves_uci": [
+          "f8c5",
+          "d3d4",
+          "c5e7",
+          "e3f4",
+          "c8g4",
+          "e2e1"
+        ],
+        "san": [
+          "Bxc5",
+          "d4",
+          "Be7",
+          "exf4",
+          "Bg4+",
+          "Ke1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1032,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 2752,
+        "nps": 917333,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "h5h4",
+        "moves_uci": [
+          "h5h4",
+          "c5b3",
+          "b8c6",
+          "g1f3",
+          "g8f6"
+        ],
+        "san": [
+          "h4",
+          "Nb3",
+          "Nc6",
+          "Nf3",
+          "Nf6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -710,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 471,
+        "nps": 471000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 24,
+      "fen": "rnbqkbnr/1p3pp1/8/p1Np4/1p3p1p/3PP3/P1PQK1PP/1RB2BNR w kq - 0 13",
+      "played": "e3f4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "c5a4",
+        "moves_uci": [
+          "c5a4",
+          "a8a6",
+          "e3f4",
+          "g8f6"
+        ],
+        "san": [
+          "Na4",
+          "Ra6",
+          "exf4",
+          "Nf6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -657,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 9,
+        "nodes": 2272,
+        "nps": 1136000,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "e3f4",
+        "moves_uci": [
+          "e3f4",
+          "f8c5",
+          "d3d4",
+          "c5b6",
+          "e2e1",
+          "h4h3",
+          "g1h3"
+        ],
+        "san": [
+          "exf4",
+          "Bxc5",
+          "d4",
+          "Bb6",
+          "Ke1",
+          "h3",
+          "Nxh3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1015,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 9,
+        "nodes": 475,
+        "nps": 475000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 25,
+      "fen": "rnbqkbnr/1p3pp1/8/p1Np4/1p3P1p/3P4/P1PQK1PP/1RB2BNR b kq - 0 13",
+      "played": "g8f6",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f8c5",
+        "moves_uci": [
+          "f8c5",
+          "e2e1",
+          "g8h6",
+          "d3d4"
+        ],
+        "san": [
+          "Bxc5",
+          "Ke1",
+          "Nh6",
+          "d4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1011,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 3761,
+        "nps": 940250,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "g8f6",
+        "moves_uci": [
+          "g8f6",
+          "c5b3",
+          "f8d6",
+          "d2e3",
+          "d6e7",
+          "c1b2",
+          "e8g8",
+          "b1e1"
+        ],
+        "san": [
+          "Nf6",
+          "Nb3",
+          "Bd6",
+          "Qe3+",
+          "Be7",
+          "Bb2",
+          "O-O",
+          "Re1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -553,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 12,
+        "nodes": 297,
+        "nps": 297000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 26,
+      "fen": "rnbqkb1r/1p3pp1/5n2/p1Np4/1p3P1p/3P4/P1PQK1PP/1RB2BNR w kq - 1 14",
+      "played": "f4f5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "c5b3",
+        "moves_uci": [
+          "c5b3",
+          "f8d6",
+          "c1b2",
+          "e8g8",
+          "g2g3"
+        ],
+        "san": [
+          "Nb3",
+          "Bd6",
+          "Bb2",
+          "O-O",
+          "g3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -627,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 46491,
+        "nps": 693895,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "f4f5",
+        "moves_uci": [
+          "f4f5",
+          "f8c5",
+          "e2d1",
+          "c5e7",
+          "g1f3",
+          "b8c6",
+          "d3d4",
+          "e8g8"
+        ],
+        "san": [
+          "f5",
+          "Bxc5",
+          "Kd1",
+          "Be7",
+          "Nf3",
+          "Nc6",
+          "d4",
+          "O-O"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -923,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 2751,
+        "nps": 687750,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 27,
+      "fen": "rnbqkb1r/1p3pp1/5n2/p1Np1P2/1p5p/3P4/P1PQK1PP/1RB2BNR b kq - 0 14",
+      "played": "a5a4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f8c5",
+        "moves_uci": [
+          "f8c5",
+          "d3d4",
+          "c5e7",
+          "e2d1",
+          "f6g4"
+        ],
+        "san": [
+          "Bxc5",
+          "d4",
+          "Be7",
+          "Kd1",
+          "Ng4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -977,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 3332,
+        "nps": 666400,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a5a4",
+        "moves_uci": [
+          "a5a4",
+          "d3d4",
+          "b8c6",
+          "d2d3",
+          "f8e7"
+        ],
+        "san": [
+          "a4",
+          "d4",
+          "Nc6",
+          "Qd3",
+          "Be7"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -750,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 452,
+        "nps": 452000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 28,
+      "fen": "rnbqkb1r/1p3pp1/5n2/2Np1P2/pp5p/3P4/P1PQK1PP/1RB2BNR w kq - 0 15",
+      "played": "c5b3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d2e3",
+        "moves_uci": [
+          "d2e3",
+          "f8e7",
+          "b1b4",
+          "d8c7",
+          "d3d4",
+          "b8c6",
+          "b4a4",
+          "a8a4",
+          "c5a4",
+          "e8g8"
+        ],
+        "san": [
+          "Qe3+",
+          "Be7",
+          "Rxb4",
+          "Qc7",
+          "d4",
+          "Nc6",
+          "Rxa4",
+          "Rxa4",
+          "Nxa4",
+          "O-O"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -616,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 16318,
+        "nps": 777047,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "c5b3",
+        "moves_uci": [
+          "c5b3",
+          "a4b3",
+          "a2b3",
+          "c8f5",
+          "e2e1",
+          "d8e7",
+          "e1d1",
+          "f5g4",
+          "f1e2",
+          "g4e6",
+          "g1f3"
+        ],
+        "san": [
+          "Nb3",
+          "axb3",
+          "axb3",
+          "Bxf5",
+          "Ke1",
+          "Qe7+",
+          "Kd1",
+          "Bg4+",
+          "Be2",
+          "Be6",
+          "Nf3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -960,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 16,
+        "nodes": 1764,
+        "nps": 882000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": false
+    },
+    {
+      "index": 29,
+      "fen": "rnbqkb1r/1p3pp1/5n2/3p1P2/pp5p/1N1P4/P1PQK1PP/1RB2BNR b kq - 1 15",
+      "played": "b7b5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "a4b3",
+        "moves_uci": [
+          "a4b3",
+          "a2b3",
+          "c8f5",
+          "c1b2",
+          "f5g4",
+          "e2e1"
+        ],
+        "san": [
+          "axb3",
+          "axb3",
+          "Bxf5",
+          "Bb2",
+          "Bg4+",
+          "Ke1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -964,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 13111,
+        "nps": 874066,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "b7b5",
+        "moves_uci": [
+          "b7b5",
+          "b3d4",
+          "f8c5",
+          "d2e3",
+          "e8d7",
+          "g1f3",
+          "b8c6",
+          "d4c6",
+          "d7c6",
+          "f3e5",
+          "c6b6",
+          "b1b4",
+          "c5e3",
+          "c1e3",
+          "b6b7",
+          "b4b5",
+          "b7c7",
+          "e5f7"
+        ],
+        "san": [
+          "b5",
+          "Nd4",
+          "Bc5",
+          "Qe3+",
+          "Kd7",
+          "Ngf3",
+          "Nc6",
+          "Nxc6",
+          "Kxc6",
+          "Ne5+",
+          "Kb6",
+          "Rxb4",
+          "Bxe3",
+          "Bxe3+",
+          "Kb7",
+          "Rxb5+",
+          "Kc7",
+          "Nxf7"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -304,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 20,
+        "nodes": 6127,
+        "nps": 680777,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 30,
+      "fen": "rnbqkb1r/5pp1/5n2/1p1p1P2/pp5p/1N1P4/P1PQK1PP/1RB2BNR w kq b6 0 16",
+      "played": "d2b4",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "b3d4",
+        "moves_uci": [
+          "b3d4",
+          "f8c5",
+          "d2e3",
+          "e8d7",
+          "e2d1",
+          "b8c6",
+          "d4c6",
+          "d7c6",
+          "d3d4",
+          "c5d6",
+          "f1d3",
+          "h8e8"
+        ],
+        "san": [
+          "Nd4",
+          "Bc5",
+          "Qe3+",
+          "Kd7",
+          "Kd1",
+          "Nc6",
+          "Nxc6",
+          "Kxc6",
+          "d4",
+          "Bd6",
+          "Bd3",
+          "Re8"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -299,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 19,
+        "nodes": 23435,
+        "nps": 836964,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d2b4",
+        "moves_uci": [
+          "d2b4",
+          "f8b4",
+          "c1d2",
+          "c8f5",
+          "b3d4",
+          "f5g4",
+          "e2f2",
+          "b4d2"
+        ],
+        "san": [
+          "Qxb4",
+          "Bxb4",
+          "Bd2",
+          "Bxf5",
+          "Nd4",
+          "Bg4+",
+          "Kf2",
+          "Bxd2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -979,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 1475,
+        "nps": 737500,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Grave errore",
+      "confirmed": true
+    },
+    {
+      "index": 31,
+      "fen": "rnbqkb1r/5pp1/5n2/1p1p1P2/pQ5p/1N1P4/P1P1K1PP/1RB2BNR b kq - 0 16",
+      "played": "g7g6",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f8b4",
+        "moves_uci": [
+          "f8b4",
+          "b3d4",
+          "d8e7",
+          "d4e6",
+          "c8e6",
+          "c1e3",
+          "e6f5"
+        ],
+        "san": [
+          "Bxb4",
+          "Nd4",
+          "Qe7+",
+          "Ne6",
+          "Bxe6",
+          "Be3",
+          "Bxf5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1069,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 15058,
+        "nps": 792526,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "g7g6",
+        "moves_uci": [
+          "g7g6",
+          "b3c5",
+          "d8e7",
+          "c1e3",
+          "f8h6",
+          "b4b5",
+          "b8d7",
+          "c5e6",
+          "f7e6",
+          "b5c6",
+          "h6e3",
+          "c6a8"
+        ],
+        "san": [
+          "g6",
+          "Nc5",
+          "Qe7+",
+          "Be3",
+          "Bh6",
+          "Qxb5+",
+          "Nbd7",
+          "Ne6",
+          "fxe6",
+          "Qc6",
+          "Bxe3",
+          "Qxa8"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -410,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 1168,
+        "nps": 1168000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 32,
+      "fen": "rnbqkb1r/5p2/5np1/1p1p1P2/pQ5p/1N1P4/P1P1K1PP/1RB2BNR w kq - 0 17",
+      "played": "b4d6",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "b3c5",
+        "moves_uci": [
+          "b3c5",
+          "d8e7",
+          "c1e3",
+          "f8h6",
+          "b4b5",
+          "b8d7",
+          "c5e6",
+          "f7e6",
+          "e3h6",
+          "e6f5",
+          "e2d2",
+          "h8h6"
+        ],
+        "san": [
+          "Nc5",
+          "Qe7+",
+          "Be3",
+          "Bh6",
+          "Qxb5+",
+          "Nbd7",
+          "Ne6",
+          "fxe6",
+          "Bxh6",
+          "exf5+",
+          "Kd2",
+          "Rxh6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -478,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 24,
+        "nodes": 35299,
+        "nps": 820906,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "b4d6",
+        "moves_uci": [
+          "b4d6",
+          "f8d6",
+          "b3c5",
+          "c8a6",
+          "e2f3",
+          "d6c5",
+          "c1d2",
+          "h8h5"
+        ],
+        "san": [
+          "Qd6",
+          "Bxd6",
+          "Nc5",
+          "Ba6",
+          "Kf3",
+          "Bxc5",
+          "Bd2",
+          "Rh5"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1107,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 16,
+        "nodes": 2508,
+        "nps": 627000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Errore",
+      "confirmed": true
+    },
+    {
+      "index": 33,
+      "fen": "rnbqkb1r/5p2/3Q1np1/1p1p1P2/p6p/1N1P4/P1P1K1PP/1RB2BNR b kq - 1 17",
+      "played": "a4b3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f8d6",
+        "moves_uci": [
+          "f8d6",
+          "c1b2",
+          "c8f5",
+          "b3c5",
+          "d8e7",
+          "e2d1",
+          "d6c5",
+          "d3d4"
+        ],
+        "san": [
+          "Bxd6",
+          "Bb2",
+          "Bxf5",
+          "Nc5",
+          "Qe7+",
+          "Kd1",
+          "Bxc5",
+          "d4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1120,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 14,
+        "nodes": 11956,
+        "nps": 996333,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a4b3",
+        "moves_uci": [
+          "a4b3",
+          "d6d8",
+          "e8d8",
+          "b1b3",
+          "c8f5",
+          "g1f3",
+          "f8g7"
+        ],
+        "san": [
+          "axb3",
+          "Qxd8+",
+          "Kxd8",
+          "Rxb3",
+          "Bxf5",
+          "Nf3",
+          "Bg7"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -668,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 17,
+        "nodes": 11956,
+        "nps": 996333,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 34,
+      "fen": "rnbqkb1r/5p2/3Q1np1/1p1p1P2/7p/1p1P4/P1P1K1PP/1RB2BNR w kq - 0 18",
+      "played": "d6d5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d6d8",
+        "moves_uci": [
+          "d6d8",
+          "e8d8",
+          "c1b2",
+          "f8g7",
+          "a2b3",
+          "b8c6",
+          "g1f3"
+        ],
+        "san": [
+          "Qxd8+",
+          "Kxd8",
+          "Bb2",
+          "Bg7",
+          "axb3",
+          "Nc6",
+          "Nf3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -683,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 94097,
+        "nps": 758846,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d6d5",
+        "moves_uci": [
+          "d6d5",
+          "f6d5",
+          "b1b3",
+          "b5b4",
+          "c1d2",
+          "d8e7",
+          "e2d1"
+        ],
+        "san": [
+          "Qxd5",
+          "Nxd5",
+          "Rxb3",
+          "b4",
+          "Bd2",
+          "Qe7+",
+          "Kd1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1327,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 16,
+        "nodes": 2660,
+        "nps": 665000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 35,
+      "fen": "rnbqkb1r/5p2/5np1/1p1Q1P2/7p/1p1P4/P1P1K1PP/1RB2BNR b kq - 0 18",
+      "played": "a8a2",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f6d5",
+        "moves_uci": [
+          "f6d5",
+          "b1b3",
+          "a8a2",
+          "e2d1",
+          "a2a1",
+          "d3d4"
+        ],
+        "san": [
+          "Nxd5",
+          "Rxb3",
+          "Rxa2",
+          "Kd1",
+          "Ra1",
+          "d4"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1338,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 18,
+        "nodes": 13925,
+        "nps": 870312,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "a8a2",
+        "moves_uci": [
+          "a8a2",
+          "d5b3",
+          "a2a5",
+          "f5g6",
+          "f7g6",
+          "e2d1",
+          "f8e7",
+          "g1f3",
+          "b8c6"
+        ],
+        "san": [
+          "Rxa2",
+          "Qxb3",
+          "Ra5",
+          "fxg6",
+          "fxg6",
+          "Kd1",
+          "Be7",
+          "Nf3",
+          "Nc6"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -585,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 22,
+        "nodes": 11009,
+        "nps": 786357,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": false
+    },
+    {
+      "index": 36,
+      "fen": "1nbqkb1r/5p2/5np1/1p1Q1P2/7p/1p1P4/r1P1K1PP/1RB2BNR w k - 0 19",
+      "played": "d5f7",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d5b3",
+        "moves_uci": [
+          "d5b3",
+          "a2a6",
+          "g1f3",
+          "b8c6",
+          "e2d1",
+          "f8e7",
+          "f5g6",
+          "f7g6",
+          "f1e2"
+        ],
+        "san": [
+          "Qxb3",
+          "Ra6",
+          "Nf3",
+          "Nc6",
+          "Kd1",
+          "Be7",
+          "fxg6",
+          "fxg6",
+          "Be2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -536,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 19,
+        "nodes": 46964,
+        "nps": 796000,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "d5f7",
+        "moves_uci": [
+          "d5f7",
+          "e8f7",
+          "f5g6",
+          "f7g7",
+          "b1b3",
+          "c8g4",
+          "g1f3",
+          "g4f3",
+          "g2f3",
+          "d8e8",
+          "c1e3"
+        ],
+        "san": [
+          "Qxf7+",
+          "Kxf7",
+          "fxg6+",
+          "Kg7",
+          "Rxb3",
+          "Bg4+",
+          "Nf3",
+          "Bxf3+",
+          "gxf3",
+          "Qe8+",
+          "Be3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1257,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 12,
+        "seldepth": 15,
+        "nodes": 909,
+        "nps": 909000,
+        "replay_validated": true
+      },
+      "depth": 12,
+      "grade": "Imprecisione",
+      "confirmed": true
+    },
+    {
+      "index": 37,
+      "fen": "1nbqkb1r/5Q2/5np1/1p3P2/7p/1p1P4/r1P1K1PP/1RB2BNR b k - 0 19",
+      "played": "e8f7",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "e8f7",
+        "moves_uci": [
+          "e8f7",
+          "b1b3",
+          "d8e7",
+          "e2d1",
+          "c8f5",
+          "b3b5",
+          "f5g4",
+          "g1f3"
+        ],
+        "san": [
+          "Kxf7",
+          "Rxb3",
+          "Qe7+",
+          "Kd1",
+          "Bxf5",
+          "Rxb5",
+          "Bg4+",
+          "Nf3"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1181,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 208,
+        "nps": 208000,
+        "replay_validated": true
+      },
+      "constrained": null,
+      "depth": 8,
+      "grade": "Mossa forzata",
+      "confirmed": true
+    },
+    {
+      "index": 38,
+      "fen": "1nbq1b1r/5k2/5np1/1p3P2/7p/1p1P4/r1P1K1PP/1RB2BNR w - - 0 20",
+      "played": "h2h3",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "f5g6",
+        "moves_uci": [
+          "f5g6",
+          "f7g7",
+          "b1b3",
+          "d8e8",
+          "e2d1"
+        ],
+        "san": [
+          "fxg6+",
+          "Kg7",
+          "Rxb3",
+          "Qe8+",
+          "Kd1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1284,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 11,
+        "nodes": 2023,
+        "nps": 1011500,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "h2h3",
+        "moves_uci": [
+          "h2h3",
+          "d8e7",
+          "e2f2",
+          "e7c5",
+          "f2e1"
+        ],
+        "san": [
+          "h3",
+          "Qe7+",
+          "Kf2",
+          "Qc5+",
+          "Ke1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1628,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 14,
+        "nodes": 499,
+        "nps": 499000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    },
+    {
+      "index": 39,
+      "fen": "1nbq1b1r/5k2/5np1/1p3P2/7p/1p1P3P/r1P1K1P1/1RB2BNR b - - 0 20",
+      "played": "f6d5",
+      "best": {
+        "rank": 1,
+        "root_move_uci": "d8e7",
+        "moves_uci": [
+          "d8e7",
+          "e2f3",
+          "c8b7",
+          "f3f2",
+          "a2c2",
+          "g1e2"
+        ],
+        "san": [
+          "Qe7+",
+          "Kf3",
+          "Bb7+",
+          "Kf2",
+          "Rxc2+",
+          "Ne2"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1564,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 13,
+        "nodes": 3345,
+        "nps": 1115000,
+        "replay_validated": true
+      },
+      "constrained": {
+        "rank": 1,
+        "root_move_uci": "f6d5",
+        "moves_uci": [
+          "f6d5",
+          "b1b3",
+          "a2c2",
+          "e2d1",
+          "c2c1",
+          "d1c1"
+        ],
+        "san": [
+          "Nd5",
+          "Rxb3",
+          "Rxc2+",
+          "Kd1",
+          "Rxc1+",
+          "Kxc1"
+        ],
+        "score": {
+          "kind": "cp",
+          "value": -1336,
+          "pov": "white",
+          "bound": "exact"
+        },
+        "depth": 8,
+        "seldepth": 10,
+        "nodes": 306,
+        "nps": 306000,
+        "replay_validated": true
+      },
+      "depth": 8,
+      "grade": "Buona mossa",
+      "confirmed": true
+    }
+  ]
+}

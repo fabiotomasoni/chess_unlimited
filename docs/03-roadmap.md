@@ -205,3 +205,9 @@ Consolidamento autorizzato e consegnato come PARTIAL per i blocchi ambientali
 di inferenza reale ed E2E. La revisione partita prevista da M4 è separata e
 non autorizzata. I 30 criteri aggiornati sono nel
 [report M3.1](../benchmarks/reports/m3-1/report.md).
+
+## Stato M4
+
+M4 è autorizzata con riserva. Game Review è implementata e verificata
+in CLI e ASGI. La milestone resta PARTIAL per validazione browser, Gemma
+applicativa e copertura tattica limitata. M5 e M6 non sono autorizzate.

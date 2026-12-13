@@ -33,3 +33,11 @@ Playwright, interfaccia nel browser, input touch attendibile, emulazione mobile,
 compatibilità fra browser, profiling memoria e long task. Restano da misurare
 inferenza reale, ritenzione del contesto, contesa e rilascio delle risorse del
 modello. La verifica CLI di Stockfish non chiude nessuno di questi debiti.
+
+## Debito M4
+
+Persistono bind locale e IPC Chromium. Restano aperti Playwright effettivo,
+coach e Game Review nel browser, touch attendibile, emulazione mobile,
+compatibilità tra browser, memoria e long task. Restano inoltre aperti Gemma
+reale, qualità, contesa, ritenzione del contesto e rilascio delle risorse.
+La copertura delle tattiche avanzate e dei sacrifici è parziale.

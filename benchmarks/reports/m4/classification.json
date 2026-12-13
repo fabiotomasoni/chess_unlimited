@@ -1,0 +1,8 @@
+{
+  "method": "Classifier and line evidence with recorded Stockfish PV and reconstructed metadata",
+  "n": 800,
+  "min": 0.6025000000000205,
+  "median": 1.7465830000000437,
+  "p95": 2.9314580000000205,
+  "max": 3.947207999999989
+}

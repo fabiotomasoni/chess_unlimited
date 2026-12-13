@@ -32,7 +32,7 @@ export class SearchScheduler{
  private async pump(){
   if(this.pumping||this.disposed)return;this.pumping=true;
   try{while(!this.disposed){
-   const now=performance.now();const effective=(j:Job)=>j.request.purpose==='play'?0:Math.max(1,PRIORITY[j.request.purpose]-Math.floor((now-j.created)/600));
+   const now=performance.now();const effective=(j:Job)=>j.request.purpose==='play'?0:Math.max(j.request.purpose==='review'||j.request.purpose==='review_deep'?5:1,PRIORITY[j.request.purpose]-Math.floor((now-j.created)/600));
    const job=[...this.jobs.values()].filter(j=>j.consumers.size).sort((a,b)=>effective(a)-effective(b)||a.sequence-b.sequence)[0];if(!job)break;
    this.active=job;job.abort=new AbortController();job.preempted=false;
    try{

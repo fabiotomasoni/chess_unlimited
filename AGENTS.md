@@ -109,8 +109,7 @@ superato prima della sua esecuzione effettiva.
 ## Stato autorizzazioni e protocollo M2
 
 M0 è approvata; M1/M1.1 sono funzionalmente approvate ma restano PARTIAL nella
-validazione E2E. M2 e M3 sono autorizzate esplicitamente. Non avviare M4 senza
-nuova approvazione. Touch attendibile, emulazione mobile e runner Playwright CLI
+validazione E2E. M2 e M3 sono autorizzate esplicitamente. M4 è autorizzata con riserva. Touch attendibile, emulazione mobile e runner Playwright CLI
 mancanti restano debito obbligatorio e bloccante per la distribuzione definitiva.
 Un viewport stretto verificato non dimostra un dispositivo touch emulato.
 
@@ -144,4 +143,14 @@ regressioni tramite `python3 scripts/m3/run.py`, e la parità tramite
 `python3 scripts/m1/verify-sanitized.py --milestone m3`. Tenere distinti
 Stockfish WASM CLI, ASGI, trasporti simulati e browser reale. Le categorie
 memorizzabili richiedono una mossa di allenamento realmente giocata e
-un'evidenza riproducibile. M4 rimane non autorizzata.
+un'evidenza riproducibile.
+
+## Protocollo M4
+
+M4 è autorizzata con riserva. Non avviare M5 o M6 senza nuova approvazione.
+Seguire `docs/12-m4-review.md`, mantenere un solo scheduler per gioco e
+revisione e preservare la priorità della partita attiva. Rieseguire
+`python3 scripts/m4/run.py` e verificare offline
+`python3 scripts/m1/verify-sanitized.py --milestone m4`.
+I risultati CLI non sanano il debito browser e la validazione applicativa
+con Gemma reale rimane obbligatoria per la distribuzione.

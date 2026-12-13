@@ -418,3 +418,11 @@ conclusione dello stream e budget dichiarato. La richiesta Stockfish vincolata
 è cancellabile indipendentemente dall'inferenza. La memoria SQLite v2
 registra al massimo una osservazione per partita, posizione e categoria. Vedere
 [protocollo e corpus](11-m3-coach.md#m31--consolidamento).
+
+## Checkpoint M4
+
+`/api/v1/reviews` espone creazione, elenco, lettura, checkpoint incrementale e
+cancellazione. La scrittura richiede revisione attesa, serie contigua e
+pacchetti M2 legati alla radice della semimossa. Un checkpoint identico può
+essere ritentato senza duplicare la scrittura. Il server ricontrolla le
+classificazioni numeriche prima del salvataggio. Vedere [M4](12-m4-review.md).

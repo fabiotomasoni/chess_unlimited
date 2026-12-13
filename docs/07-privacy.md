@@ -103,3 +103,11 @@ partite, evidenze, commenti, preferenze e conversazione corrente. Sono state
 verificate deduplicazione, opt-in, cancellazione e assenza di residui sidecar
 su database sintetici. Le misure pubblicate contengono solo metriche anonime
 e posizioni sintetiche. La copia per la verifica offline non crea commit.
+
+## Privacy M4
+
+Le revisioni sono private, opt-in e prive di intestazioni PGN. Le tabelle
+di checkpoint sono separate dalla profilazione M3. L'audit intercetta
+intestazioni PGN di giocatore, sito o annotatore da rivedere e riporta
+la categoria senza riscrivere i valori. I database e sidecar restano
+nella cache privata. Le fixture pubblicabili sono sintetiche.

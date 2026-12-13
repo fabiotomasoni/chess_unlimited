@@ -6,7 +6,7 @@ import {scoreText} from '../../engine/assessment.ts';
 import './coach.css';
 
 type Level = 'beginner' | 'intermediate' | 'advanced';
-type Block = {id:string; text:string; condition:string; certainty:string; category:string; squares:string[]; moves:string[]; san:string[]; suggestion:string};
+export type Block = {id:string; text:string; condition:string; certainty:string; category:string; squares:string[]; moves:string[]; san:string[]; suggestion:string};
 type Prefs = {level:Level; remember:boolean; observations:{category:string;count:number;recurring:boolean}[]};
 type Output = {key:string; deterministic:Block[]; ai:Block[]; status:string; answer:string; limit:string};
 type Event = {kind:string; context:ContextRef; blocks?:Block[]; block?:Block; reason?:string; limit?:string};
@@ -16,7 +16,7 @@ const TYPES: Record<string,string> = {fact:'Fatto',legal:'Mossa verificata',geom
 const fresh = (key:string, status='', answer=''): Output => ({key, status, answer, deterministic:[], ai:[],limit:''});
 const jsonHeader = {'Content-Type':'application/json'};
 
-async function stream(response:Response, signal:AbortSignal, receive:(event:Event)=>void) {
+export async function stream(response:Response, signal:AbortSignal, receive:(event:Event)=>void) {
     if(!response.ok || !response.body || !response.headers.get('content-type')?.startsWith('application/x-ndjson')) {
         throw new Error('COACH_UNAVAILABLE');
     }

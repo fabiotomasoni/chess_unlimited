@@ -77,12 +77,12 @@ class Storage:
             db.execute('UPDATE profile SET level=?,remember=? WHERE id=1', (level, int(remember)))
             return self.state(db)
 
-    def record(self, packet, items, comments, level, parent):
+    def record(self, packet, items, comments, level, parent, observation_game=None):
         with self.connect() as db:
             if not db.execute('SELECT remember FROM profile WHERE id=1').fetchone()[0]:
                 return
             ctx, pos = packet.context, packet.position
-            game = ctx.session_id
+            game = observation_game or ctx.session_id
             digest = packet.engine.profile.engine_digest
             db.execute('INSERT OR IGNORE INTO game VALUES (?,?)', (game, pos.root_fen))
             inserted = db.execute('INSERT OR IGNORE INTO position(game_id,position_key,moves,fen,revision) VALUES (?,?,?,?,?)',

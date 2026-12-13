@@ -40,21 +40,22 @@ async def body(request: Request, model):
         raise HTTPException(422, 'INVALID_COACH_INPUT') from None
 
 
-def configure_api(path: Path, ollama=None):
+def require_local(request):
+    origin = request.headers.get('origin')
+    if ((origin and origin != str(request.base_url).rstrip('/')) or
+        request.headers.get('sec-fetch-site') in ('cross-site', 'same-site')):
+        raise HTTPException(403, 'SAME_ORIGIN_REQUIRED')
+
+
+def configure_api(path: Path | Storage, ollama=None):
     router = APIRouter(prefix='/api/v1/coach')
-    storage = Storage(path)
+    storage = path if isinstance(path, Storage) else Storage(path)
     model = ollama or Ollama()
     slot = GenerationSlot()
     current = OrderedDict()
     active = set()
     cache = OrderedDict()
     cache_pending = set()
-
-    def local(request):
-        origin = request.headers.get('origin')
-        if ((origin and origin != str(request.base_url).rstrip('/')) or
-            request.headers.get('sec-fetch-site') in ('cross-site', 'same-site')):
-            raise HTTPException(403, 'SAME_ORIGIN_REQUIRED')
 
     async def database(operation, *args):
         try:
@@ -64,23 +65,23 @@ def configure_api(path: Path, ollama=None):
 
     @router.get('/health')
     async def health(request: Request):
-        local(request)
+        require_local(request)
         return {'gemma': await model.availability()}
 
     @router.get('/preferences')
     async def preferences(request: Request):
-        local(request)
+        require_local(request)
         return await database(storage.preferences)
 
     @router.put('/preferences')
     async def configure(request: Request):
-        local(request)
+        require_local(request)
         prefs = await body(request, Preferences)
         return await database(storage.configure, prefs.level, prefs.remember)
 
     @router.delete('/memory')
     async def erase(request: Request):
-        local(request)
+        require_local(request)
         if request.headers.get('content-type') != 'application/json':
             raise HTTPException(415, 'JSON_REQUIRED')
         for _, obsolete in current.values():
@@ -92,7 +93,7 @@ def configure_api(path: Path, ollama=None):
 
     @router.post('/jobs')
     async def job(request: Request):
-        local(request)
+        require_local(request)
         if len(active) >= MAX_IN_FLIGHT:
             raise HTTPException(429, 'BACKPRESSURE')
         job_id = uuid4().hex
@@ -142,9 +143,12 @@ def configure_api(path: Path, ollama=None):
                     return
                 yield event({'kind':'deterministic','blocks':comments,'extraction_ms':extraction_ms,
                              'feedback_ms':(perf_counter()-render_start)*1000, 'limit':feedback_limit(items, payload.focused_question)})
-                if payload.remember and not payload.question and payload.packet.quality.stop_reason == 'budget':
+                completed_evidence = (payload.packet.quality.stop_reason == 'budget' or
+                                      payload.observation_game is not None and payload.parent is not None and
+                                      payload.packet.quality.multipv_complete)
+                if payload.remember and not payload.question and completed_evidence:
                     try:
-                        await database(storage.record, payload.packet, relevant[:40], comments, payload.level, payload.parent)
+                        await database(storage.record, payload.packet, relevant[:40], comments, payload.level, payload.parent, payload.observation_game)
                     except HTTPException:
                         yield event({'kind':'storage_unavailable'})
                 if payload.infer and not stale():

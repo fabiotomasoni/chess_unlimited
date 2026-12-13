@@ -33,3 +33,9 @@ di Chessground. Nessuna dipendenza viene aggiunta per le sole funzionalità futu
 - Il codice è GPL-3.0-or-later; Chessground GPL-3.0-or-later è compatibile con
   questa scelta. React MIT e Chess.js BSD-2-Clause conservano i propri avvisi.
   I manifest completi delle copie effettive sono in `third_party`.
+
+## Fonti M4
+
+Nessuna nuova dipendenza o risorsa d'apertura. PGN, FEN e serie di mosse
+delle prove M4 sono sintetici. Le variazioni UCI misurate usano gli stessi
+binari Stockfish e le attribuzioni già inventariate in M0 e M2.

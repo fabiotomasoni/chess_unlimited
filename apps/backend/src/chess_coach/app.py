@@ -4,6 +4,8 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .api import configure_api
+from .storage import Storage
+from .review import review_api
 
 ROOT = Path(__file__).resolve().parents[4]
 app = FastAPI(title='Scacchi', docs_url=None, redoc_url=None)
@@ -26,7 +28,9 @@ def health():
     return {'milestone': 'M1', 'status': 'ready'}
 
 
-app.include_router(configure_api(ROOT / '.cache' / 'coach' / 'memory.sqlite3'))
+storage = Storage(ROOT / '.cache' / 'coach' / 'memory.sqlite3')
+app.include_router(configure_api(storage))
+app.include_router(review_api(storage))
 
 
 if (ROOT / 'dist').is_dir():

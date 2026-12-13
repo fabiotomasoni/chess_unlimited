@@ -1,0 +1,21 @@
+.review-page { max-width: 84rem; margin: 0 auto; padding: clamp(.7rem, 3vw, 2rem); }
+.review-page section { min-width: 0; }
+.review-page button, .review-page select, .review-page input { max-width: 100%; }
+.review-page button { min-height: 2.35rem; padding: .35rem .6rem; white-space: normal; }
+.review-head, .review-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-block: .65rem; }
+.review-head { justify-content: space-between; }
+.review-graph, .review-notes, .review-summary { border: 1px solid #656554; border-radius: .65rem; padding: clamp(.65rem, 2vw, 1.2rem); margin-block: 1rem; }
+.review-graph svg { display: block; width: 100%; height: clamp(4rem, 17vw, 11rem); color: #779556; }
+.review-graph line { stroke: currentColor; opacity: .45; }
+.review-graph polyline { stroke: currentColor; stroke-width: 2; fill: none; }
+.review-graph circle { fill: currentColor; cursor: pointer; }
+.review-graph label { display: flex; align-items: center; gap: .5rem; }
+.review-graph input { width: min(70vw, 42rem); }
+.review-columns, .review-stats { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.review-columns .board-layout { width: 100%; }
+.review-columns label input[readonly] { width: 100%; }
+.review-notes { margin-top: 0; overflow-wrap: anywhere; }
+.review-moves { max-height: 11rem; overflow: auto; padding-inline-start: 2.3rem; }
+.review-page [aria-current="step"] { outline: 2px solid #779556; }
+.review-page button:focus-visible, .review-page input:focus-visible { outline: 2px solid #EBECD0; outline-offset: 2px; }
+@media (max-width: 760px) { .review-columns, .review-stats { grid-template-columns: minmax(0, 1fr); } }

@@ -74,3 +74,10 @@ M3.1 consolida il coach con 169 posizioni di riferimento, confronti concreti
 fra le risposte, verifica semantica prima della pubblicazione e memoria
 facoltativa con due categorie. Le prove con Gemma reale e nel browser restano
 aperte. Esiti e misure nel [report M3.1](benchmarks/reports/m3-1/report.md).
+
+## Game Review M4
+
+La revisione inizia dalla linea viva, conserva la partita originale e mostra
+la scansione prima degli approfondimenti. Sono disponibili tre profili,
+ripresa da checkpoint locale e riepilogo deterministico.
+[Guida M4](docs/12-m4-review.md) e [report M4](benchmarks/reports/m4/report.md).

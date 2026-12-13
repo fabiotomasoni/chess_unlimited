@@ -118,6 +118,12 @@ def file_metadata(path: Path) -> list[str]:
 def inspect_bytes(path: Path, data: bytes, scanner: Scanner) -> list[str]:
     if database_path(path) or data.startswith(b'SQLite format 3\0'): return ['PRIVATE_DATABASE_FILE']
     categories = scanner.text(data)
+    if path.suffix.lower() == '.pgn':
+        text = data.decode('utf-8', errors='replace')
+        metadata = re.findall(r'^\s*\[(?:White|Black|Site|Annotator)\s+"([^"\n]*)"\]', text, re.M | re.I)
+        neutral = {'?', '-', 'Synthetic White', 'Synthetic Black', 'Synthetic Study'}
+        if any(value not in neutral for value in metadata):
+            categories.append('PGN_HEADER_REVIEW')
     if path.suffix == '.wasm' and categories == ['UNREVIEWED_BINARY']:
         receipt = scanner.repo / 'third_party/stockfish.json'
         if receipt.exists():
@@ -202,6 +208,8 @@ def audit(repo: Path = ROOT, artifacts: list[Path] | None = None, commit: bool =
                 historical_name = Path(os.fsdecode(name))
                 name_categories = scanner.text(name)
                 if historical_name.name in PRIVATE_NAMES or database_path(historical_name) or any(p in PRIVATE_PARTS for p in historical_name.parts): name_categories.append('PRIVATE_HISTORICAL_FILE')
+                if historical_name.suffix.lower() == '.pgn':
+                    name_categories += inspect_bytes(historical_name, git(repo,'cat-file','blob',blob).stdout,scanner)
                 if meta.split()[0] == b'120000': name_categories.append('HISTORICAL_SYMLINK')
                 for category in name_categories: history_findings.append({'scope':'history','commit':label,'file':scanner.safe_name(os.fsdecode(name)),'category':category})
                 for category in blob_categories.get(blob, []):
@@ -234,7 +242,7 @@ def audit(repo: Path = ROOT, artifacts: list[Path] | None = None, commit: bool =
         if any(part in PRIVATE_PARTS for part in relative.parts) or relative.parts[:2] == ('benchmarks', 'runs'):
             categories.append('PRIVATE_GENERATED_FILE')
         data = path.read_bytes()
-        categories += scanner.text(data)
+        categories += inspect_bytes(relative, data, scanner)
         if relative.parts[:2] == ('benchmarks', 'reports') and path.suffix == '.json':
             if report_keys(json.loads(data)): categories.append('PRIVATE_REPORT_FIELDS')
         for category in sorted(set(categories)):

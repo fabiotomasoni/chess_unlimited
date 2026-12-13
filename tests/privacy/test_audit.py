@@ -120,3 +120,14 @@ def test_contracts_in_source_snapshot_privacy_gate(tmp_path):
     contract.write_text(leak())
     assert Path('contracts/evidence.json') in gate.public_files(tmp_path)
     assert gate.audit(tmp_path)['current_tree']=='FAIL'
+
+
+def test_pgn_headers_are_checked_without_echoing_player_names(tmp_path):
+    repo=repository(tmp_path)
+    fixture=repo/'review.pgn'
+    value='Unreviewed Fixture Player'
+    fixture.write_text(f'[White "{value}"]\n[Black "Synthetic Black"]\n\n1. e4 *\n')
+    command(repo,'add','review.pgn')
+    result=gate.audit(repo)
+    assert {finding['scope'] for finding in result['findings'] if finding['category']=='PGN_HEADER_REVIEW'}=={'worktree','index'}
+    assert value not in str(result)

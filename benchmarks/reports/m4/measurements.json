@@ -1,0 +1,511 @@
+{
+  "method": "Stockfish WASM via UCI process, production scheduler and review engine, one thread Hash 64 MiB",
+  "presets": {
+    "quick": {
+      "label": "Rapido",
+      "scan": 6,
+      "deep": 9,
+      "time": 160,
+      "deepTime": 400,
+      "multipv": 1,
+      "stable": 1
+    },
+    "standard": {
+      "label": "Standard",
+      "scan": 8,
+      "deep": 12,
+      "time": 250,
+      "deepTime": 750,
+      "multipv": 3,
+      "stable": 2
+    },
+    "deep": {
+      "label": "Approfondito",
+      "scan": 10,
+      "deep": 15,
+      "time": 500,
+      "deepTime": 1600,
+      "multipv": 3,
+      "stable": 3
+    }
+  },
+  "groups": [
+    {
+      "id": "synthetic-40",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 40,
+      "first_ms": 17.0395,
+      "first_confirmed_ms": 382.8192,
+      "scan_ms": 414.0969,
+      "complete_ms": 753.199,
+      "plies_per_s": 53.1068,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 4.2732,
+        "median": 9.6555,
+        "p95": 15.5276,
+        "max": 17.0395
+      },
+      "depths": {
+        "n": 40,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 25,
+      "refined": 24,
+      "hits": 0,
+      "misses": 127,
+      "hit_rate": 0,
+      "summary_ms": 0.1261,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.1878,
+        "median": 0.5677,
+        "p95": 1.0353,
+        "max": 1.291
+      }
+    },
+    {
+      "id": "synthetic-40",
+      "preset": "quick",
+      "cache": "warm",
+      "plies": 40,
+      "first_ms": 0.8562,
+      "first_confirmed_ms": 37.4633,
+      "scan_ms": 39.7802,
+      "complete_ms": 74.0938,
+      "plies_per_s": 539.8566,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 0.396,
+        "median": 1.0175,
+        "p95": 1.4459,
+        "max": 1.6164
+      },
+      "depths": {
+        "n": 40,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 25,
+      "refined": 24,
+      "hits": 127,
+      "misses": 0,
+      "hit_rate": 1,
+      "summary_ms": 0.033,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.1841,
+        "median": 0.5578,
+        "p95": 0.9871,
+        "max": 1.26
+      }
+    },
+    {
+      "id": "synthetic-40",
+      "preset": "standard",
+      "cache": "cold",
+      "plies": 40,
+      "first_ms": 29.3855,
+      "first_confirmed_ms": 29.3855,
+      "scan_ms": 638.9497,
+      "complete_ms": 2417.9384,
+      "plies_per_s": 16.543,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 6.1788,
+        "median": 15.5862,
+        "p95": 21.5903,
+        "max": 29.3855
+      },
+      "depths": {
+        "n": 40,
+        "min": 8,
+        "median": 12,
+        "p95": 12,
+        "max": 12
+      },
+      "confirmed": 37,
+      "refined": 26,
+      "hits": 0,
+      "misses": 125,
+      "hit_rate": 0,
+      "summary_ms": 0.0396,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.1882,
+        "median": 0.8131,
+        "p95": 1.6543,
+        "max": 2.3025
+      }
+    },
+    {
+      "id": "synthetic-40",
+      "preset": "standard",
+      "cache": "warm",
+      "plies": 40,
+      "first_ms": 1.0236,
+      "first_confirmed_ms": 1.0236,
+      "scan_ms": 49.2611,
+      "complete_ms": 104.3244,
+      "plies_per_s": 383.4195,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 0.644,
+        "median": 1.2356,
+        "p95": 1.7102,
+        "max": 1.8879
+      },
+      "depths": {
+        "n": 40,
+        "min": 8,
+        "median": 12,
+        "p95": 12,
+        "max": 12
+      },
+      "confirmed": 37,
+      "refined": 26,
+      "hits": 125,
+      "misses": 0,
+      "hit_rate": 1,
+      "summary_ms": 0.0214,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.1872,
+        "median": 0.8109,
+        "p95": 1.4981,
+        "max": 2.3612
+      }
+    },
+    {
+      "id": "synthetic-40",
+      "preset": "deep",
+      "cache": "cold",
+      "plies": 40,
+      "first_ms": 46.7877,
+      "first_confirmed_ms": 46.7877,
+      "scan_ms": 1043.5854,
+      "complete_ms": 24678.8017,
+      "plies_per_s": 1.6208,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 7.5095,
+        "median": 24.188,
+        "p95": 46.7877,
+        "max": 51.4625
+      },
+      "depths": {
+        "n": 40,
+        "min": 10,
+        "median": 15,
+        "p95": 15,
+        "max": 15
+      },
+      "confirmed": 38,
+      "refined": 39,
+      "hits": 0,
+      "misses": 147,
+      "hit_rate": 0,
+      "summary_ms": 0.0492,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.3203,
+        "median": 1.2377,
+        "p95": 2.186,
+        "max": 2.435
+      }
+    },
+    {
+      "id": "synthetic-40",
+      "preset": "deep",
+      "cache": "warm",
+      "plies": 40,
+      "first_ms": 61.8206,
+      "first_confirmed_ms": 61.8206,
+      "scan_ms": 1135.5402,
+      "complete_ms": 27404.0287,
+      "plies_per_s": 1.4596,
+      "scan_intervals_ms": {
+        "n": 40,
+        "min": 7.208,
+        "median": 24.6348,
+        "p95": 50.7548,
+        "max": 61.8206
+      },
+      "depths": {
+        "n": 40,
+        "min": 10,
+        "median": 15,
+        "p95": 15,
+        "max": 15
+      },
+      "confirmed": 36,
+      "refined": 39,
+      "hits": 0,
+      "misses": 147,
+      "hit_rate": 0,
+      "summary_ms": 0.0429,
+      "evidence_replay_ms": {
+        "n": 40,
+        "min": 0.4405,
+        "median": 1.351,
+        "p95": 2.2267,
+        "max": 3.1504
+      }
+    },
+    {
+      "id": "synthetic-80",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 80,
+      "first_ms": 8.2398,
+      "first_confirmed_ms": 927.1241,
+      "scan_ms": 916.3178,
+      "complete_ms": 1799.4816,
+      "plies_per_s": 44.4572,
+      "scan_intervals_ms": {
+        "n": 80,
+        "min": 5.4248,
+        "median": 11.5612,
+        "p95": 16.7772,
+        "max": 17.527
+      },
+      "depths": {
+        "n": 80,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 56,
+      "refined": 56,
+      "hits": 0,
+      "misses": 265,
+      "hit_rate": 0,
+      "summary_ms": 0.0551,
+      "evidence_replay_ms": {
+        "n": 80,
+        "min": 0.2487,
+        "median": 0.684,
+        "p95": 1.0578,
+        "max": 1.2914
+      }
+    },
+    {
+      "id": "synthetic-80",
+      "preset": "quick",
+      "cache": "warm",
+      "plies": 80,
+      "first_ms": 4.7312,
+      "first_confirmed_ms": 882.0967,
+      "scan_ms": 871.2857,
+      "complete_ms": 1671.9743,
+      "plies_per_s": 47.8476,
+      "scan_intervals_ms": {
+        "n": 80,
+        "min": 4.0524,
+        "median": 11.1661,
+        "p95": 16.6906,
+        "max": 17.7002
+      },
+      "depths": {
+        "n": 80,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 48,
+      "refined": 48,
+      "hits": 0,
+      "misses": 242,
+      "hit_rate": 0,
+      "summary_ms": 0.0508,
+      "evidence_replay_ms": {
+        "n": 80,
+        "min": 0.1349,
+        "median": 0.6521,
+        "p95": 1.0515,
+        "max": 1.3121
+      }
+    },
+    {
+      "id": "synthetic-120",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 120,
+      "first_ms": 7.4329,
+      "first_confirmed_ms": 1503.6108,
+      "scan_ms": 1484.3603,
+      "complete_ms": 3080.4512,
+      "plies_per_s": 38.9553,
+      "scan_intervals_ms": {
+        "n": 120,
+        "min": 4.0748,
+        "median": 12.3405,
+        "p95": 18.4006,
+        "max": 36.3097
+      },
+      "depths": {
+        "n": 120,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 61,
+      "refined": 66,
+      "hits": 0,
+      "misses": 349,
+      "hit_rate": 0,
+      "summary_ms": 0.0715,
+      "evidence_replay_ms": {
+        "n": 120,
+        "min": 0.1624,
+        "median": 0.7834,
+        "p95": 1.4357,
+        "max": 2.6488
+      }
+    },
+    {
+      "id": "synthetic-120",
+      "preset": "quick",
+      "cache": "warm",
+      "plies": 120,
+      "first_ms": 6.7399,
+      "first_confirmed_ms": 2477.86,
+      "scan_ms": 2465.5253,
+      "complete_ms": 4179.0901,
+      "plies_per_s": 28.7144,
+      "scan_intervals_ms": {
+        "n": 120,
+        "min": 5.0922,
+        "median": 21.1369,
+        "p95": 32.5107,
+        "max": 37.068
+      },
+      "depths": {
+        "n": 120,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 59,
+      "refined": 66,
+      "hits": 0,
+      "misses": 352,
+      "hit_rate": 0,
+      "summary_ms": 0.0521,
+      "evidence_replay_ms": {
+        "n": 120,
+        "min": 0.2123,
+        "median": 0.8311,
+        "p95": 1.4423,
+        "max": 1.8715
+      }
+    },
+    {
+      "id": "synthetic-192",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 192,
+      "first_ms": 8.7299,
+      "first_confirmed_ms": 3972.678,
+      "scan_ms": 5007.767,
+      "complete_ms": 7227.3309,
+      "plies_per_s": 26.5658,
+      "scan_intervals_ms": {
+        "n": 192,
+        "min": 6.9949,
+        "median": 25.9358,
+        "p95": 44.7407,
+        "max": 47.5753
+      },
+      "depths": {
+        "n": 192,
+        "min": 6,
+        "median": 6,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 57,
+      "refined": 82,
+      "hits": 0,
+      "misses": 526,
+      "hit_rate": 0,
+      "summary_ms": 0.0599,
+      "evidence_replay_ms": {
+        "n": 192,
+        "min": 0.1268,
+        "median": 0.6745,
+        "p95": 1.4342,
+        "max": 2.5092
+      }
+    },
+    {
+      "id": "synthetic-192",
+      "preset": "quick",
+      "cache": "warm",
+      "plies": 192,
+      "first_ms": 6.476,
+      "first_confirmed_ms": 3650.969,
+      "scan_ms": 4631.3214,
+      "complete_ms": 7031.5128,
+      "plies_per_s": 27.3056,
+      "scan_intervals_ms": {
+        "n": 192,
+        "min": 6.476,
+        "median": 23.6785,
+        "p95": 44.0796,
+        "max": 47.9052
+      },
+      "depths": {
+        "n": 192,
+        "min": 6,
+        "median": 6,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 53,
+      "refined": 87,
+      "hits": 0,
+      "misses": 520,
+      "hit_rate": 0,
+      "summary_ms": 0.0619,
+      "evidence_replay_ms": {
+        "n": 192,
+        "min": 0.1137,
+        "median": 0.7444,
+        "p95": 1.5762,
+        "max": 2.5685
+      }
+    }
+  ],
+  "cancellation_ms": {
+    "n": 3,
+    "min": 0.036,
+    "median": 0.0385,
+    "p95": 0.0763,
+    "max": 0.0763
+  },
+  "resume_first_row_ms": {
+    "n": 3,
+    "min": 5.7503,
+    "median": 7.405,
+    "p95": 10.4477,
+    "max": 10.4477
+  },
+  "inflight_drain_ms": {
+    "n": 3,
+    "min": 1.6001,
+    "median": 3.1125,
+    "p95": 3.862,
+    "max": 3.862
+  }
+}

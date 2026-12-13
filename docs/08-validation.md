@@ -139,3 +139,10 @@ del DOM e requestAnimationFrame: non sono la latenza del touchscreen fisico.
 Il runner M3 esegue regressioni M0–M3, build e privacy. Le prove HTTP di
 integrazione ASGI separano trasporti simulati e Ollama reale. Preflight Chromium
 e bind loopback hanno confermato i blocchi della matrice completa.
+
+## Verifiche M4
+
+`scripts/m4/run.py` include regressioni e corpus. `scripts/m4/bench.ts`
+esegue Stockfish WASM UCI senza browser. `scripts/m4/sqlite_bench.py`
+misura transazioni locali con input sintetico. Il runner browser M4
+rimane distinto e il preflight bloccato non vale come prova E2E.

@@ -45,6 +45,7 @@ class CoachRequest(Strict):
     history: list[str] = Field(default_factory=list, max_length=2)
     infer: bool = True
     remember: bool = False
+    observation_game: str | None = Field(default=None, pattern=r'^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$')
 
     @property
     def simpler(self):
@@ -61,6 +62,8 @@ class CoachRequest(Strict):
     @model_validator(mode='after')
     def verify_links(self):
         packet = self.packet
+        if self.observation_game and (not self.remember or not packet.played_move_uci or self.question):
+            raise ValueError('REVIEW_MEMORY_REQUIRES_PLAYED_MOVE')
         pos = packet.position
         if any(len(message.encode('utf-8')) > 1200 for message in [self.question, *self.history]):
             raise ValueError('QUESTION_BUDGET')

@@ -1,0 +1,199 @@
+{
+  "method": "Stockfish WASM via UCI process, production scheduler and review engine, one thread Hash 64 MiB",
+  "presets": {
+    "quick": {
+      "label": "Rapido",
+      "scan": 6,
+      "deep": 9,
+      "time": 160,
+      "deepTime": 400,
+      "multipv": 1,
+      "stable": 1
+    },
+    "standard": {
+      "label": "Standard",
+      "scan": 8,
+      "deep": 12,
+      "time": 250,
+      "deepTime": 750,
+      "multipv": 3,
+      "stable": 2
+    },
+    "deep": {
+      "label": "Approfondito",
+      "scan": 10,
+      "deep": 15,
+      "time": 500,
+      "deepTime": 1600,
+      "multipv": 3,
+      "stable": 3
+    }
+  },
+  "groups": [
+    {
+      "id": "fools-mate",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 4,
+      "first_ms": 18.2777,
+      "scan_ms": 33.5355,
+      "complete_ms": 70.6025,
+      "plies_per_s": 56.6553,
+      "scan_intervals_ms": {
+        "n": 4,
+        "min": 2.062,
+        "median": 6.5965,
+        "p95": 18.2777,
+        "max": 18.2777
+      },
+      "depths": {
+        "n": 4,
+        "min": 6,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 1,
+      "refined": 3,
+      "hits": 0,
+      "misses": 11,
+      "hit_rate": 0,
+      "summary_ms": 0.1075
+    },
+    {
+      "id": "promotion",
+      "preset": "standard",
+      "cache": "cold",
+      "plies": 1,
+      "first_ms": 4.5945,
+      "scan_ms": 4.5972,
+      "complete_ms": 7.874,
+      "plies_per_s": 126.9996,
+      "scan_intervals_ms": {
+        "n": 1,
+        "min": 4.5945,
+        "median": 4.5945,
+        "p95": 4.5945,
+        "max": 4.5945
+      },
+      "depths": {
+        "n": 1,
+        "min": 12,
+        "median": 12,
+        "p95": 12,
+        "max": 12
+      },
+      "confirmed": 0,
+      "refined": 1,
+      "hits": 0,
+      "misses": 2,
+      "hit_rate": 0,
+      "summary_ms": 0.0092
+    },
+    {
+      "id": "stalemate",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 1,
+      "first_ms": 6.2189,
+      "scan_ms": 6.2206,
+      "complete_ms": 11.7697,
+      "plies_per_s": 84.9639,
+      "scan_intervals_ms": {
+        "n": 1,
+        "min": 6.2189,
+        "median": 6.2189,
+        "p95": 6.2189,
+        "max": 6.2189
+      },
+      "depths": {
+        "n": 1,
+        "min": 9,
+        "median": 9,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 0,
+      "refined": 1,
+      "hits": 0,
+      "misses": 4,
+      "hit_rate": 0,
+      "summary_ms": 0.0127
+    },
+    {
+      "id": "castle",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 2,
+      "first_ms": 16.8396,
+      "scan_ms": 31.3617,
+      "complete_ms": 53.7731,
+      "plies_per_s": 37.1933,
+      "scan_intervals_ms": {
+        "n": 2,
+        "min": 14.5186,
+        "median": 15.6791,
+        "p95": 16.8396,
+        "max": 16.8396
+      },
+      "depths": {
+        "n": 2,
+        "min": 6,
+        "median": 7.5,
+        "p95": 9,
+        "max": 9
+      },
+      "confirmed": 1,
+      "refined": 1,
+      "hits": 0,
+      "misses": 7,
+      "hit_rate": 0,
+      "summary_ms": 0.0205
+    },
+    {
+      "id": "en-passant",
+      "preset": "quick",
+      "cache": "cold",
+      "plies": 1,
+      "first_ms": 4.839,
+      "scan_ms": 4.8418,
+      "complete_ms": 6.4344,
+      "plies_per_s": 155.4153,
+      "scan_intervals_ms": {
+        "n": 1,
+        "min": 4.839,
+        "median": 4.839,
+        "p95": 4.839,
+        "max": 4.839
+      },
+      "depths": {
+        "n": 1,
+        "min": 6,
+        "median": 6,
+        "p95": 6,
+        "max": 6
+      },
+      "confirmed": 0,
+      "refined": 0,
+      "hits": 0,
+      "misses": 3,
+      "hit_rate": 0,
+      "summary_ms": 0.0036
+    }
+  ],
+  "references": [],
+  "cancellation_ms": {
+    "n": 3,
+    "min": 0.0222,
+    "median": 0.0287,
+    "p95": 0.1399,
+    "max": 0.1399
+  },
+  "resume_first_row_ms": {
+    "n": 3,
+    "min": 7.3769,
+    "median": 8.6436,
+    "p95": 9.6211,
+    "max": 9.6211
+  }
+}
