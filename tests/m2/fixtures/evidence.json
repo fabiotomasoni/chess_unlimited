@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "evidence_id": "fixture-evidence",
+  "language_model": "gemma4:12b",
+  "context": {
+    "session_id": "fixture-session",
+    "game_id": null,
+    "node_id": "root",
+    "revision": 0,
+    "position_key": "b0212beb81f73e2c231ab8755500ae3ceccca36948ee7223c9c6795199de5131"
+  },
+  "position": {
+    "variant": "standard",
+    "root_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "moves_uci": [],
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "history_complete": true
+  },
+  "played_move_uci": null,
+  "engine": {
+    "name": "Stockfish explicit test fixture",
+    "profile": {
+      "id": "sf-19.0.1-1-64-skill20",
+      "threads": 1,
+      "hash_mib": 64,
+      "skill": 20,
+      "engine_digest": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740",
+      "nnue_digest": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740"
+    },
+    "worker_epoch": 1,
+    "source_request_id": "fixture-search",
+    "source_context": {
+      "session_id": "fixture-session",
+      "game_id": null,
+      "node_id": "root",
+      "revision": 0,
+      "position_key": "b0212beb81f73e2c231ab8755500ae3ceccca36948ee7223c9c6795199de5131"
+    }
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "root_move_uci": "e2e4",
+      "moves_uci": [
+        "e2e4",
+        "e7e5"
+      ],
+      "san": [
+        "e4",
+        "e5"
+      ],
+      "score": {
+        "kind": "cp",
+        "value": 20,
+        "pov": "white",
+        "bound": "exact"
+      },
+      "depth": 10,
+      "seldepth": 15,
+      "nodes": 100,
+      "nps": 1000,
+      "replay_validated": true
+    }
+  ],
+  "comparison": null,
+  "quality": {
+    "stage": "refined",
+    "stop_reason": "budget",
+    "multipv_complete": true,
+    "multipv_requested": 1,
+    "depth": 10,
+    "budget_ms": 200,
+    "stable_best_depths": 3
+  },
+  "source": "engine",
+  "limitations": [
+    "Engine evaluation is computational evidence, not an exhaustive tactical proof.",
+    "Budget the future language-model context; never silently truncate verified lines."
+  ]
+}

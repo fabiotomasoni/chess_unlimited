@@ -113,3 +113,10 @@ def test_source_snapshot_without_git_includes_ci_workflow_in_audit(tmp_path):
     assert Path('.github/workflows/validate.yml') in gate.public_files(tmp_path)
     workflow.write_text(leak())
     assert gate.audit(tmp_path)['current_tree']=='FAIL'
+
+
+def test_contracts_in_source_snapshot_privacy_gate(tmp_path):
+    contract=tmp_path/'contracts/evidence.json';contract.parent.mkdir()
+    contract.write_text(leak())
+    assert Path('contracts/evidence.json') in gate.public_files(tmp_path)
+    assert gate.audit(tmp_path)['current_tree']=='FAIL'

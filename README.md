@@ -1,13 +1,19 @@
 # AI Chess Coach
 
-Studio scacchistico locale e gratuito. M1 introduce una scacchiera interattiva
-con regole Chess.js, navigazione con varianti, annotazioni e PGN/FEN. L'analisi
-Stockfish e l'istruttore Gemma non sono ancora attivi nell'interfaccia.
+Studio scacchistico locale e gratuito. M2 integra Stockfish WASM in Web Worker:
+analisi progressiva, MultiPV, prediction limitata, cache, barra e gioco contro
+il computer. La scacchiera M1 conserva regole Chess.js, navigazione con varianti,
+annotazioni e PGN/FEN. L'istruttore Gemma resta una funzione futura M3.
 
-React, TypeScript, Chessground e gli SVG classici funzionano con risorse locali.
-Il backend Python serve la build; nessun servizio cloud è richiesto. SQLite,
-Stockfish WASM in Worker e Ollama `gemma4:12b` restano i componenti approvati per
-le integrazioni successive.
+React, TypeScript, Chessground e gli SVG classici usano risorse locali. Python
+serve la build; nessun servizio cloud è richiesto. SQLite e Ollama `gemma4:12b`
+restano componenti approvati, senza nuove chiamate al modello in M2.
+
+M2 ha implementazione funzionale PASS e validazione E2E PARTIAL; vedere il report.
+M1/M1.1 restano PARTIAL per touch, emulazione mobile e runner E2E CLI mancanti.
+La distribuzione definitiva è bloccata fino alla chiusura del debito tecnico;
+lo stato privacy del repository originale è valutato separatamente dalla copia
+sanitizzata.
 
 Dalla radice del progetto, con toolchain e ambiente virtuale attivi:
 
@@ -22,6 +28,9 @@ conservarlo. Non è prevista assistenza durante partite competitive online.
 
 | Documento | Contenuto |
 | --- | --- |
+| [Motore M2](docs/09-m2-engine.md) | Architettura effettiva, configurazione, priorità, cache e classificazione |
+| [Report M2](benchmarks/reports/m2/report.md) | Esiti, benchmark reali e criteri separati |
+| [Debito tecnico](docs/10-technical-debt.md) | Verifiche ancora bloccate e criteri di chiusura |
 | [Guida M1](docs/06-m1-guide.md) | Avvio, interazioni, PGN/FEN, limiti e test |
 | [Report M1](benchmarks/reports/m1/report.md) | Risultati realmente verificati e criteri di accettazione |
 | [Privacy](docs/07-privacy.md) | Gate, hook, copia sanitizzata e blocco della pubblicazione originale |
@@ -33,6 +42,7 @@ conservarlo. Non è prevista assistenza durante partite competitive online.
 | [Fonti](docs/04-sources.md) | Documentazione e licenze |
 
 ```sh
+python3 scripts/m2/run.py
 python3 scripts/m1/run.py
 python3 scripts/m1/run.py --browser
 python3 scripts/privacy/audit.py --strict
@@ -43,9 +53,15 @@ Lo storico originale resta bloccato per la pubblicazione. Una copia sanitizzata
 è distinta dal repository originale e deve superare il gate strict. Nessuna
 pubblicazione o riscrittura distruttiva viene eseguita automaticamente.
 Il codice è GPL-3.0-or-later; le licenze e attribuzioni upstream sono conservate
-in `third_party`. Nessuna dipendenza aggiunta in M1.
+in `third_party`. Nessuna dipendenza aggiunta in M1 o M2.
 
 Il consolidamento M1.1 e i fallback consentiti sono descritti in
 [Verifiche autonome](docs/08-validation.md). Gli esiti aggiornati sono nel
 [report M1.1](benchmarks/reports/m1-1/report.md). Le prove DOM non sostituiscono
 la matrice E2E; il suo blocco mantiene M1 PARTIAL.
+
+Per i test browser M2 usare `python3 scripts/m2/run.py --browser`: il runner
+avvia il proprio server e distingue BLOCKED da FAIL. Se il lancio CLI è negato,
+sono disponibili le pagine locali `/m2-validation.html` (motore e benchmark) e
+`/m2-app-validation.html` (React reale, controlli DOM sintetici). La matrice M1
+resta attiva; i test DOM non equivalgono a E2E con touch attendibile.

@@ -1,0 +1,19 @@
+{
+  "desktop": {
+    "width": 1280,
+    "observed": "PASS",
+    "keyboard_move": "e4",
+    "legal_pv_and_score": "PASS"
+  },
+  "narrow": {
+    "width": 360,
+    "height": 800,
+    "client_width": 360,
+    "scroll_width": 360,
+    "observed": "PASS"
+  },
+  "input": "managed browser keyboard; narrow viewport is not mobile device emulation",
+  "touch": "BLOCKED",
+  "cli_e2e": "BLOCKED; prior startup denial, not retried",
+  "screenshots_distributed": false
+}

@@ -4,14 +4,16 @@ import type { Api } from '@lichess-org/chessground/api';
 import type { Key } from '@lichess-org/chessground/types';
 import type { Square } from 'chess.js';
 import type { GameSession, Shape, Snapshot } from '../../domain/game.ts';
+const NO_SHAPES:readonly Shape[]=Object.freeze([]);
 const names: Record<string, string> = { k: 're', q: 'donna', r: 'torre', b: 'alfiere', n: 'cavallo', p: 'pedone' };
-export const Board = memo(function Board({ session, snapshot, orientation, disabled, onMove, onShapes }: {
+export const Board = memo(function Board({ session, snapshot, orientation, disabled, onMove, onShapes, autoShapes=NO_SHAPES }: {
     session: GameSession;
     snapshot: Snapshot;
     orientation: 'white' | 'black';
     disabled: boolean;
     onMove: (from: string, to: string) => void;
     onShapes: (shapes: Shape[]) => void;
+    autoShapes?:readonly Shape[];
 }) {
     const host = useRef<HTMLDivElement>(null), api = useRef<Api | null>(null);
     const moveRef = useRef(onMove), shapeRef = useRef(onShapes);
@@ -24,7 +26,7 @@ export const Board = memo(function Board({ session, snapshot, orientation, disab
         api.current = Chessground(host.current, { coordinates: true, viewOnly: false, autoCastle: true, disableContextMenu: true, blockTouchScroll: true,
             movable: { free: false, showDests: true, rookCastle: false, events: { after: (from, to) => moveRef.current(from, to) } },
             premovable: { enabled: false }, predroppable: { enabled: false }, draggable: { enabled: true, showGhost: true, deleteOnDropOff: false },
-            selectable: { enabled: true }, drawable: { enabled: true, visible: true, onChange: shapes => shapeRef.current(shapes.map(s => ({ orig: s.orig, dest: s.dest, brush: s.brush ?? 'green' }))) } });
+            selectable: { enabled: true }, drawable: { brushes:{green:{key:'g',color:'#15781B',opacity:1,lineWidth:10},red:{key:'r',color:'#882020',opacity:1,lineWidth:10},blue:{key:'b',color:'#003088',opacity:1,lineWidth:10},yellow:{key:'y',color:'#e68f00',opacity:1,lineWidth:10},engineBest:{key:'engineBest',color:'#299dd1',opacity:.8,lineWidth:8},engineAlt:{key:'engineAlt',color:'#a7c7d7',opacity:.55,lineWidth:5},engineReply:{key:'engineReply',color:'#e4a449',opacity:.7,lineWidth:6}},enabled: true, visible: true, onChange: shapes => shapeRef.current(shapes.map(s => ({ orig: s.orig, dest: s.dest, brush: s.brush ?? 'green' }))) } });
         return () => { api.current?.destroy(); api.current = null; };
     }, []);
     useLayoutEffect(() => {
@@ -43,6 +45,7 @@ export const Board = memo(function Board({ session, snapshot, orientation, disab
             movable: { color: disabled || status.terminal ? undefined : session.turn() === 'w' ? 'white' : 'black', dests },
             draggable: { enabled: !disabled }, selectable: { enabled: !disabled }, drawable: { shapes: node.shapes.map(s => ({ ...s, orig: s.orig as Key, dest: s.dest as Key | undefined })) } });
     }, [session, snapshot.revision, orientation, disabled]);
+    useLayoutEffect(()=>{api.current?.setAutoShapes(autoShapes.map(s=>({...s,orig:s.orig as Key,dest:s.dest as Key|undefined})));},[autoShapes]);
     const files = (orientation === 'white' ? 'abcdefgh' : 'hgfedcba').split(''), ranks = (orientation === 'white' ? '87654321' : '12345678').split('');
     return <div className="board-frame" data-orientation={orientation}>
     <div ref={host} className="board-ground" aria-hidden="true" data-testid="board"/>

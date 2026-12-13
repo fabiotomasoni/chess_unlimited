@@ -1,0 +1,666 @@
+{
+  "$defs": {
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "provisional",
+            "consolidated",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "loss_cp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Loss Cp"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cp"
+            },
+            {
+              "$ref": "#/$defs/Mate"
+            },
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before"
+        },
+        "played": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cp"
+            },
+            {
+              "$ref": "#/$defs/Mate"
+            },
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Played"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cp"
+            },
+            {
+              "$ref": "#/$defs/Mate"
+            },
+            {
+              "$ref": "#/$defs/Terminal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After"
+        },
+        "depth": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Depth"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "label",
+        "loss_cp",
+        "before",
+        "played",
+        "after",
+        "depth",
+        "reason",
+        "evidence_ids"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "game_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Game Id"
+        },
+        "node_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Node Id"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "position_key": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "game_id",
+        "node_id",
+        "revision",
+        "position_key"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "Cp": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "cp",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "integer"
+        },
+        "pov": {
+          "const": "white",
+          "title": "Pov",
+          "type": "string"
+        },
+        "bound": {
+          "enum": [
+            "exact",
+            "lower",
+            "upper"
+          ],
+          "title": "Bound",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "pov",
+        "bound"
+      ],
+      "title": "Cp",
+      "type": "object"
+    },
+    "Engine": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/EngineProfile"
+        },
+        "worker_epoch": {
+          "minimum": 1,
+          "title": "Worker Epoch",
+          "type": "integer"
+        },
+        "source_request_id": {
+          "title": "Source Request Id",
+          "type": "string"
+        },
+        "source_context": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "required": [
+        "name",
+        "profile",
+        "worker_epoch",
+        "source_request_id",
+        "source_context"
+      ],
+      "title": "Engine",
+      "type": "object"
+    },
+    "EngineProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "threads": {
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Threads",
+          "type": "integer"
+        },
+        "hash_mib": {
+          "enum": [
+            32,
+            64
+          ],
+          "title": "Hash Mib",
+          "type": "integer"
+        },
+        "skill": {
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Skill",
+          "type": "integer"
+        },
+        "engine_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Engine Digest",
+          "type": "string"
+        },
+        "nnue_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Nnue Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "threads",
+        "hash_mib",
+        "skill",
+        "engine_digest",
+        "nnue_digest"
+      ],
+      "title": "EngineProfile",
+      "type": "object"
+    },
+    "Mate": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "mate",
+          "title": "Kind",
+          "type": "string"
+        },
+        "winner": {
+          "enum": [
+            "white",
+            "black"
+          ],
+          "title": "Winner",
+          "type": "string"
+        },
+        "distance_moves": {
+          "minimum": 0,
+          "title": "Distance Moves",
+          "type": "integer"
+        },
+        "bound": {
+          "enum": [
+            "exact",
+            "lower",
+            "upper"
+          ],
+          "title": "Bound",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "winner",
+        "distance_moves",
+        "bound"
+      ],
+      "title": "Mate",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "const": "standard",
+          "title": "Variant",
+          "type": "string"
+        },
+        "root_fen": {
+          "title": "Root Fen",
+          "type": "string"
+        },
+        "moves_uci": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "title": "Moves Uci",
+          "type": "array"
+        },
+        "fen": {
+          "title": "Fen",
+          "type": "string"
+        },
+        "history_complete": {
+          "title": "History Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "variant",
+        "root_fen",
+        "moves_uci",
+        "fen",
+        "history_complete"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": [
+            "preliminary",
+            "refined"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "stop_reason": {
+          "enum": [
+            "running",
+            "budget",
+            "terminal",
+            "cancelled"
+          ],
+          "title": "Stop Reason",
+          "type": "string"
+        },
+        "multipv_complete": {
+          "title": "Multipv Complete",
+          "type": "boolean"
+        },
+        "multipv_requested": {
+          "enum": [
+            1,
+            3,
+            5
+          ],
+          "title": "Multipv Requested",
+          "type": "integer"
+        },
+        "depth": {
+          "minimum": 0,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "budget_ms": {
+          "maximum": 10000,
+          "minimum": 10,
+          "title": "Budget Ms",
+          "type": "integer"
+        },
+        "stable_best_depths": {
+          "minimum": 0,
+          "title": "Stable Best Depths",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stage",
+        "stop_reason",
+        "multipv_complete",
+        "multipv_requested",
+        "depth",
+        "budget_ms",
+        "stable_best_depths"
+      ],
+      "title": "Quality",
+      "type": "object"
+    },
+    "Terminal": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "terminal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "white_win",
+            "black_win",
+            "draw"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "outcome",
+        "reason"
+      ],
+      "title": "Terminal",
+      "type": "object"
+    },
+    "Variation": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "root_move_uci": {
+          "title": "Root Move Uci",
+          "type": "string"
+        },
+        "moves_uci": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Moves Uci",
+          "type": "array"
+        },
+        "san": {
+          "items": {
+            "type": "string"
+          },
+          "title": "San",
+          "type": "array"
+        },
+        "score": {
+          "discriminator": {
+            "mapping": {
+              "cp": "#/$defs/Cp",
+              "mate": "#/$defs/Mate",
+              "terminal": "#/$defs/Terminal"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Cp"
+            },
+            {
+              "$ref": "#/$defs/Mate"
+            },
+            {
+              "$ref": "#/$defs/Terminal"
+            }
+          ],
+          "title": "Score"
+        },
+        "depth": {
+          "maximum": 255,
+          "minimum": 1,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "seldepth": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Seldepth"
+        },
+        "nodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nodes"
+        },
+        "nps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nps"
+        },
+        "replay_validated": {
+          "const": true,
+          "title": "Replay Validated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rank",
+        "root_move_uci",
+        "moves_uci",
+        "san",
+        "score",
+        "depth",
+        "seldepth",
+        "nodes",
+        "nps",
+        "replay_validated"
+      ],
+      "title": "Variation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "language_model": {
+      "const": "gemma4:12b",
+      "title": "Language Model",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "position": {
+      "$ref": "#/$defs/Position"
+    },
+    "played_move_uci": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Played Move Uci"
+    },
+    "engine": {
+      "$ref": "#/$defs/Engine"
+    },
+    "alternatives": {
+      "items": {
+        "$ref": "#/$defs/Variation"
+      },
+      "maxItems": 5,
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Comparison"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quality": {
+      "$ref": "#/$defs/Quality"
+    },
+    "source": {
+      "enum": [
+        "engine",
+        "cache",
+        "prediction",
+        "shared"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "language_model",
+    "context",
+    "position",
+    "played_move_uci",
+    "engine",
+    "alternatives",
+    "comparison",
+    "quality",
+    "source",
+    "limitations"
+  ],
+  "title": "EvidencePacket",
+  "type": "object"
+}

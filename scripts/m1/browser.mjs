@@ -20,7 +20,7 @@ async function fresh(mobile=false){
  context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1400,height:1050},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
  await context.route('**/*',route=>{const url=route.request().url();if(new URL(url).origin===new URL(base).origin||/^(data:|blob:)/.test(url))return route.continue();remote.push('OFF_ORIGIN_REQUEST');return route.abort();});
  page=await context.newPage();page.on('pageerror',()=>errors.push('JAVASCRIPT_ERROR'));
- await page.goto(base,{waitUntil:'networkidle'});await expect(page.locator('cg-board piece')).toHaveCount(32);
+ await page.goto(base+'/?analysis=off',{waitUntil:'networkidle'});await expect(page.locator('cg-board piece')).toHaveCount(32);
  await page.evaluate(async()=>{const urls=[...new Set([...document.querySelectorAll('cg-board piece')].map(e=>getComputedStyle(e).backgroundImage.slice(4,-1).replace(/^['"]|['"]$/g,'')))];await Promise.all(urls.map(async src=>{const image=new Image();image.src=src;await image.decode();}));});
 }
 async function fen(){return page.getByLabel('FEN della posizione visualizzata').inputValue();}

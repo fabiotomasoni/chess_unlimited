@@ -105,3 +105,25 @@ il controllo di Chessground. Conservare separatamente implementazione funzionale
 validazione E2E e idoneità privacy. Verificare build e test anche dal checkout
 sanitizzato con dipendenze locali separate. Nessun workflow predisposto è un test
 superato prima della sua esecuzione effettiva.
+
+## Stato autorizzazioni e protocollo M2
+
+M0 è approvata; M1/M1.1 sono funzionalmente approvate ma restano PARTIAL nella
+validazione E2E. M2 è autorizzata esplicitamente; non avviare M3 senza nuova
+approvazione. Touch attendibile, emulazione mobile e runner Playwright CLI
+mancanti restano debito obbligatorio e bloccante per la distribuzione definitiva.
+Un viewport stretto verificato non dimostra un dispositivo touch emulato.
+
+Seguire `docs/09-m2-engine.md` e `docs/10-technical-debt.md`. Mantenere un solo
+motore attivo, due thread/Hash 64 MiB iniziali e fallback single-thread; nessun
+risultato può contaminare un'altra sessione/posizione/revisione. Prima di un nuovo
+job drenare quello cancellato. Cache, scheduler e prediction devono conservare
+origine computazionale e identità del consumatore. Non trasformare bound, matto
+o profondità incompatibili in classificazioni certe. Nessuna probabilità umana
+inventata. I benchmark distinguono motore reale, controlli sintetici, input
+attendibile e verifiche non eseguite. Nessuna chiamata Gemma per ogni mossa M2.
+
+Eseguire `python3 scripts/m2/run.py` per le regressioni. Il runner browser resta
+predisposto senza ripetere autorizzazioni negate. Verificare anche la copia con
+`python3 scripts/m1/verify-sanitized.py --milestone m2`; tutti i file pubblicabili
+modificati successivamente richiedono un nuovo controllo di corrispondenza.

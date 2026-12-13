@@ -24,6 +24,8 @@ jobs:
       - name: Install browser and generic runtime prerequisites
         run: PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright" node node_modules/@playwright/test/cli.js install --with-deps chromium > /tmp/chess-browser-setup.log 2>&1
       - name: Regression and real browser suite
-        run: .venv/bin/python scripts/m1/run.py --browser
+        run: |
+          .venv/bin/python scripts/m1/run.py --browser
+          .venv/bin/python scripts/m2/run.py --browser
       - name: Audit publication boundary
         run: .venv/bin/python scripts/privacy/audit.py --strict

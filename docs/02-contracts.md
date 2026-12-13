@@ -384,3 +384,21 @@ anche a runtime. Il DTO del Worker non permette di modificare indirettamente lo
 stato autorevole della sessione. Le callback della scacchiera sono stabili e il
 componente è memorizzato; digitare nel campo SAN non aggiorna il DOM della tavola.
 Listener diagnostici e istanze Chessground seguono il montaggio/smontaggio React.
+
+## Contratti implementati in M2
+
+I tipi eseguibili sono in `apps/web/src/engine/types.ts`. SearchRequest schema 1
+contiene request_id univoco, ContextRef, PositionContext completo, Profile con
+digest motore/NNUE, Budget, MultiPV, eventuali searchmoves e Purpose. Snapshot
+conserva origine, epoca, PV con SAN e replay validato, centipawn dal Bianco oppure
+matto/terminale separati, bound e qualità. Delivery aggiunge l'identità del
+consumatore e la fonte engine/cache/prediction/shared senza sovrascrivere l'origine.
+La cancellazione è completata solo dopo drain e barriera UCI; vecchi messaggi non
+possono essere rietichettati come nuova richiesta. Un ID attivo duplicato è errore.
+
+`contracts/evidence-v1.schema.json` deriva dal modello Python rigoroso e viene
+controllato nei test. `engine/evidence.ts` costruisce il pacchetto per M3; Python
+verifica SHA256 del contesto, replay, SAN, legalità, completezza MultiPV dichiarata
+e modello unico `gemma4:12b`. I campi extra sono vietati. Evidenza e confronto
+restano distinti da una prova esaustiva delle valutazioni computazionali.
+Nessuna inferenza linguistica è implementata in questa milestone.

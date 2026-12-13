@@ -3,7 +3,7 @@
 Ogni incremento consegna un comportamento completo e verificabile. Nessuna
 scadenza o latenza viene promessa prima del preflight e dei benchmark. Questa
 prima consegna definisce le fondamenta approvate. M0 è approvata. M1 è implementata con verifiche residue esplicite nel report;
-M2 non è avviata e richiede nuova approvazione.
+M2 è autorizzata e implementata; la validazione resta distinta dal debito E2E M1.
 
 ## 1. Incrementi e dipendenze
 
@@ -30,7 +30,8 @@ non mediante una modalità nascosta di prosa scacchistica incontrollata.
 | Scacchiera, drag, legali, ultima mossa, PGN/FEN, pannello mosse | M1 |
 | Computer, analisi dopo ogni mossa, barra, migliori mosse e continuazioni | M2 |
 | Frecce suggerite e UI di analisi progressiva | M2 |
-| Classificazione, suggerimenti deterministici, indicatori delle minacce verificabili | M3a |
+| Classificazione preliminare comparabile | M2 |
+| Suggerimenti deterministici, indicatori delle minacce verificabili | M3a |
 | Materiale, forchette, inchiodature, indifesi, centro, mobilità, struttura e re | M3a |
 | Commenti AI, confronto alternative e conversazione contestuale | M3b |
 | Infilate, scoperte, sovraccarichi, sacrifici, combinazioni e piani più estesi | M4 |
@@ -183,4 +184,12 @@ sanitizzata distinta, senza alcuna riscrittura o push automatico.
 La verifica della copia con installazioni offline separate, l'immutabilità del
 dominio, le identità di sessione e i cicli di distruzione sono consolidati.
 L'esito aggiornato è in `../benchmarks/reports/m1-1/report.md`. Le verifiche DOM
-restano distinte dagli E2E e M2 non viene avviata senza approvazione.
+restano distinte dagli E2E. M2 è stata successivamente autorizzata con questo
+debito esplicitamente aperto.
+
+## Consegna M2
+
+L'implementazione e i budget sono descritti in `09-m2-engine.md`, gli esiti in
+`../benchmarks/reports/m2/report.md`. Il debito bloccante è in
+`10-technical-debt.md`. Il contratto M3 è definito e verificato senza inferenza;
+la milestone M3 non è autorizzata da questa consegna.

@@ -2,7 +2,7 @@
 
 Il percorso locale resta quello primario; la CI è opzionale. Nessuna inferenza,
 servizio a pagamento o modifica alle impostazioni di sicurezza è necessaria.
-Il solo modello linguistico previsto rimane `gemma4:12b`; M2 non è implementata.
+Il solo modello linguistico previsto rimane `gemma4:12b`; M2 è ora implementata; vedere `09-m2-engine.md`.
 
 ## Livelli distinti di evidenza
 
@@ -94,4 +94,42 @@ M1 diventa PASS soltanto quando tutta la matrice E2E obbligatoria ha prove reali
 PASS, inclusi touch ed emulazione mobile. Implementazione funzionale, validazione
 E2E e pubblicabilità restano tre giudizi separati. La pubblicazione dell'originale
 resta bloccata finché il suo storico non supera l'audit; la copia ha un giudizio
-separato. Non si avvia M2 senza approvazione.
+separato. M2 è stata autorizzata conservando questo debito; M3 richiede approvazione.
+
+## Estensione M2
+
+```sh
+python3 scripts/m2/run.py
+python3 scripts/m2/run.py --browser
+python3 scripts/m1/verify-sanitized.py --milestone m2
+```
+
+Il runner M2 prepara asset, verifica licenze, esegue tutti i test M0/M1/M2 e
+privacy. La build precede i test server, anche nel checkout nuovo. `--browser` avvia e termina il proprio server; `--base`
+consente un server locale esplicitamente fornito. Non tenta elevazioni e non
+cambia protezioni. I log restano nella cache esclusa dalla pubblicazione.
+Il workflow CI comprende entrambe le matrici M1 e M2, ma non è stato eseguito.
+Il runner M2 include touch attendibile in un contesto mobile con verifica
+congiunta della FEN, della PV corrispondente e dell'overflow orizzontale.
+Il preflight della sessione di recupero ha confermato il blocco IPC di
+Chromium. Anche il bind del server locale è stato negato.
+
+Fallback autorizzato nel browser gestito:
+
+- `/m2-validation.html`: UCI/Worker Stockfish reali, 180 ricerche, inizializzazioni,
+  cancellazione, preemption, cache e prediction. Nessun input scacchiera simulato.
+- `/m2-app-validation.html`: stessa App React e motore reale, controlli DOM
+  sintetici per mosse, modalità, cronologia, preview e cicli di distruzione.
+- `/m2-results.html`: esportazione locale JSON delle misure lette dalle fixture;
+  nessun upload, telemetria o salvataggio remoto.
+- `/?m1-metrics`: metriche anonime della UI, senza inventario del dispositivo.
+
+Il benchmark completo usa cinque campioni per combinazione: thread 1/2, MultiPV
+1/3/5, budget 200/700 ms e tre posizioni (apertura, mediogioco, finale). Ogni
+campione parte con una nuova sessione UCI e Hash azzerata; non vengono svuotate
+cache HTTP o cache di compilazione WASM. p95 è nearest rank e con cinque campioni
+coincide con il massimo. Non aggregare i p95 di gruppi diversi come p95 globale.
+
+Conservare soltanto misure anonimizzate e auditabili. Memoria heap/GPU e touch
+attendibile mancanti restano non misurati. I test sintetici usano API di input
+del DOM e requestAnimationFrame: non sono la latenza del touchscreen fisico.

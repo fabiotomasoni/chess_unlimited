@@ -1,0 +1,250 @@
+[
+  {
+    "status": "M",
+    "file": ".github/workflows/validate.yml"
+  },
+  {
+    "status": "M",
+    "file": "AGENTS.md"
+  },
+  {
+    "status": "M",
+    "file": "README.md"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/index.html"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/src/app/entry.tsx"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/src/app/main.tsx"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/src/app/style.css"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/src/features/board/Board.tsx"
+  },
+  {
+    "status": "M",
+    "file": "apps/web/src/validation/dom.tsx"
+  },
+  {
+    "status": "M",
+    "file": "docs/01-architecture.md"
+  },
+  {
+    "status": "M",
+    "file": "docs/02-contracts.md"
+  },
+  {
+    "status": "M",
+    "file": "docs/03-roadmap.md"
+  },
+  {
+    "status": "M",
+    "file": "docs/07-privacy.md"
+  },
+  {
+    "status": "M",
+    "file": "docs/08-validation.md"
+  },
+  {
+    "status": "M",
+    "file": "package.json"
+  },
+  {
+    "status": "M",
+    "file": "scripts/m1/browser.mjs"
+  },
+  {
+    "status": "M",
+    "file": "scripts/m1/verify-sanitized.py"
+  },
+  {
+    "status": "M",
+    "file": "scripts/privacy/audit.py"
+  },
+  {
+    "status": "M",
+    "file": "scripts/privacy/sanitize.py"
+  },
+  {
+    "status": "M",
+    "file": "tests/privacy/test_audit.py"
+  },
+  {
+    "status": "M",
+    "file": "tsconfig.json"
+  },
+  {
+    "status": "M",
+    "file": "vite.config.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/backend/src/chess_coach/evidence.py"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/m2-app-validation.html"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/m2-results.html"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/m2-validation.html"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/assessment.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/cache.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/client.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/engine.worker.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/evidence.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/profile.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/scheduler.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/service.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/transport.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/types.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/engine/uci.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/features/analysis/AnalysisPanel.tsx"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/validation/app.tsx"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/validation/engine.ts"
+  },
+  {
+    "status": "??",
+    "file": "apps/web/src/validation/export.ts"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/app.json"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/checks.json"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/engine.json"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/files.json"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/privacy.json"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/report.md"
+  },
+  {
+    "status": "??",
+    "file": "benchmarks/reports/m2/visual.json"
+  },
+  {
+    "status": "??",
+    "file": "contracts/evidence-v1.schema.json"
+  },
+  {
+    "status": "??",
+    "file": "docs/09-m2-engine.md"
+  },
+  {
+    "status": "??",
+    "file": "docs/10-technical-debt.md"
+  },
+  {
+    "status": "??",
+    "file": "scripts/m2/browser.mjs"
+  },
+  {
+    "status": "??",
+    "file": "scripts/m2/run.py"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/evidence-fixture.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/evidence.test.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/fixtures/evidence.json"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/helpers.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/scheduler.test.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/service.test.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/test_evidence.py"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/transport.test.ts"
+  },
+  {
+    "status": "??",
+    "file": "tests/m2/uci.test.ts"
+  }
+]

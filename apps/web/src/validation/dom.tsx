@@ -14,7 +14,7 @@ function button(name:string){const result=[...host.querySelectorAll<HTMLButtonEl
 const publish=()=>{output.textContent=JSON.stringify({kind:'DOM_INTEGRATION_SYNTHETIC_INPUT',rows,errors},null,2);};
 async function wait(condition:()=>boolean){const end=performance.now()+8000;while(!condition()){if(performance.now()>end)throw new Error('CONDITION_TIMEOUT');await new Promise(r=>setTimeout(r,20));}await tick();}
 async function click(name:string){button(name).click();await tick();}
-async function fresh(){flushSync(()=>root.render(<App key={++generation}/>));await tick();assert(query('cg-board'));}
+async function fresh(){flushSync(()=>root.render(<App key={++generation} engineEnabled={false}/>));await tick();assert(query('cg-board'));}
 async function input(el:HTMLInputElement|HTMLTextAreaElement,text:string){const proto=el instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value')!.set!.call(el,text);el.dispatchEvent(new Event('input',{bubbles:true}));await tick();}
 async function enter(san:string){await input(query<HTMLInputElement>('#move-input'),san);await click('Muovi');}
 async function load(text:string,kind='pgn'){

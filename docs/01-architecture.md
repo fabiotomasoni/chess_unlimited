@@ -399,3 +399,13 @@ Stockfish e Gemma non sono avviati dall'interfaccia M1. La futura configurazione
 Stockfish è 2 thread, Hash 64 MiB. I dati identificativi dell'ambiente non fanno
 parte dei report pubblici; le direttive P0 di AGENTS prevalgono su precedenti
 indicazioni di inventario diagnostico.
+
+## Realizzazione M2
+
+Il percorso attivo è GameSession → AnalysisService → SearchScheduler →
+EngineClient → coordinatore Worker → Worker Stockfish. Le risposte verificate
+rientrano con riferimenti di origine e del consumatore separati. La UI applica
+soltanto risultati della sessione/nodo/revisione correnti; forme automatiche e
+manuali restano separate. Python valida il contratto preparato per M3, senza
+nuove API o inferenza. Dettagli, lifecycle, profili e limiti in `09-m2-engine.md`.
+La cache M2 resta in memoria; SQLite non è anticipato per persistenza avanzata.

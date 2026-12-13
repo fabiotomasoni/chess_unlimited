@@ -73,3 +73,17 @@ mtime, UID/GID, nomi autore e metadati tar neutralizzati. L'export non certifica
 lo storico originale e non autorizza alcuna pubblicazione. Non vengono eseguiti
 force push, push o modifiche ai remoti. Una riscrittura dell'originale richiede
 un'autorizzazione distinta.
+
+## Confine M2
+
+Anche `contracts/`, fixture di verifica, JSON dei benchmark e bundle dei
+coordinatori Worker fanno parte dell'audit. I report non includono inventari
+hardware, user agent, screenshot grezzi, timestamp o percorsi del dispositivo.
+I test di regressione verificano che i contratti siano controllati anche senza
+Git. I pacchetti di evidenze non vengono caricati su servizi esterni.
+Il verificatore M2 ricostruisce una copia sanitizzata con i file nello stage
+di un repository vuoto. Verifica sorgenti, archivio, installazioni offline
+separate, regressioni e corrispondenza byte per byte della build senza creare
+commit.
+L'originale resta preservato e bloccato alla pubblicazione; non viene effettuato
+alcun push o cambiamento ai remoti.

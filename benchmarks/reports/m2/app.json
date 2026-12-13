@@ -1,0 +1,103 @@
+{
+  "kind": "REAL_BROWSER_REACT_WASM_SYNTHETIC_CONTROLS",
+  "rows": [
+    {
+      "name": "automatic-real-engine-and-legal-pv",
+      "status": "PASS"
+    },
+    {
+      "name": "move-first-eval-pv-best-and-frame-20-samples",
+      "status": "PASS"
+    },
+    {
+      "name": "multipv-one-three-five",
+      "status": "PASS"
+    },
+    {
+      "name": "pv-preview-preserves-original",
+      "status": "PASS"
+    },
+    {
+      "name": "orientation-and-manual-versus-automatic-arrows",
+      "status": "PASS"
+    },
+    {
+      "name": "rapid-history-60-switches-keeps-analysis-position",
+      "status": "PASS"
+    },
+    {
+      "name": "rapid-mode-changes-invalidate-old-requests",
+      "status": "PASS"
+    },
+    {
+      "name": "computer-plays-both-colors-and-all-levels",
+      "status": "PASS"
+    },
+    {
+      "name": "history-pauses-computer-without-duplicate-move",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal-state-no-computer-move",
+      "status": "PASS"
+    },
+    {
+      "name": "conservative-profile-restart",
+      "status": "PASS"
+    },
+    {
+      "name": "five-active-mount-dispose-cycles",
+      "status": "PASS"
+    },
+    {
+      "name": "no-javascript-errors-or-remote-requests",
+      "status": "PASS"
+    }
+  ],
+  "errors": 0,
+  "measurements": {
+    "eval_ms": {
+      "n": 20,
+      "median": 3.619999974966049,
+      "p95": 4.310000002384186,
+      "min": 3.2049999833106995,
+      "max": 4.335000038146973
+    },
+    "pv_ms": {
+      "n": 20,
+      "median": 3.619999974966049,
+      "p95": 4.310000002384186,
+      "min": 3.2049999833106995,
+      "max": 4.335000038146973
+    },
+    "best_ms": {
+      "n": 20,
+      "median": 3.619999974966049,
+      "p95": 4.310000002384186,
+      "min": 3.2049999833106995,
+      "max": 4.335000038146973
+    },
+    "input_ms": {
+      "n": 20,
+      "median": 8.300000011920929,
+      "p95": 9.230000019073486,
+      "min": 7.319999992847443,
+      "max": 9.375
+    },
+    "load_ms": {
+      "n": 7,
+      "median": 8.320000052452087,
+      "p95": 8.770000040531158,
+      "min": 5.849999964237213,
+      "max": 8.770000040531158
+    },
+    "navigation_ms": {
+      "n": 60,
+      "median": 8.405000001192093,
+      "p95": 9.405000030994415,
+      "min": 7.409999966621399,
+      "max": 9.425000011920929
+    }
+  },
+  "method": "Load is React mount-to-frame, excluding navigation and isolated engine initialization. Input uses synthetic pointerup followed by rAF while real engine runs. No trusted touch claim."
+}

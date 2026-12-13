@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "name": "assets",
+      "status": "PASS"
+    },
+    {
+      "name": "licenses",
+      "status": "PASS"
+    },
+    {
+      "name": "build",
+      "status": "PASS"
+    },
+    {
+      "name": "python",
+      "status": "PASS"
+    },
+    {
+      "name": "node",
+      "status": "PASS"
+    },
+    {
+      "name": "privacy",
+      "status": "PASS"
+    },
+    {
+      "name": "browser",
+      "status": "NOT_RUN"
+    }
+  ],
+  "browser_capability": {
+    "chromium_preflight": "BLOCKED",
+    "reason": "IPC_PERMISSION_DENIED",
+    "local_server_bind": "BLOCKED",
+    "matrix": "NOT_RUN"
+  },
+  "tests": {
+    "node_passed": 146,
+    "python_passed": 44
+  }
+}

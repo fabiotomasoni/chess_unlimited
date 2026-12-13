@@ -4,6 +4,7 @@
 No original Git writes, history rewrites, remote configuration or network install.
 """
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import os
@@ -17,12 +18,13 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/privacy'))
 from sanitize import prepare
-from audit import audit,public_files
+from audit import audit,export_source,public_files
 
 
-def verify():
-    target,privacy=prepare()
-    private=ROOT/'.cache/m1-1';private.mkdir(parents=True,exist_ok=True)
+def verify(milestone="m1"):
+    commit_snapshot = milestone != 'm2'
+    target,privacy=prepare(commit_snapshot=commit_snapshot)
+    private=ROOT/('.cache/m2' if milestone=='m2' else '.cache/m1-1');private.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy();env['PATH']=str(ROOT/'.toolchain/node/bin')+os.pathsep+env.get('PATH','')
     env['PIP_DISABLE_PIP_VERSION_CHECK']='1';env['PIP_CACHE_DIR']=str(target/'.cache/pip');env['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.cache/playwright')
     steps=[]
@@ -63,24 +65,32 @@ def verify():
     command('copy-python-install',[python,'-m','pip','install','--no-index','--find-links',wheels,'--require-hashes','-r','requirements.lock'])
     command('copy-python-check',[python,'-m','pip','check'])
     command('copy-npm-ci',[shutil.which('npm',path=env['PATH']),'ci','--offline','--cache',ROOT/'.cache/npm','--no-fund','--no-audit'])
-    command('copy-checks',[python,'scripts/m1/run.py'])
-    checks=json.loads((target/'.cache/m1/checks.json').read_text())
+    command('copy-checks',[python,f'scripts/{milestone}/run.py'])
+    checks=json.loads((target/f'.cache/{milestone}/checks.json').read_text())
     original_files=public_files(ROOT)
-    identical=all((target/f).read_bytes()==(ROOT/f).read_bytes() for f in original_files)
+    identical=public_files(target)==original_files and all((target/f).read_bytes()==(ROOT/f).read_bytes() for f in original_files)
     def bundles(repo):return {p.relative_to(repo/'dist').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (repo/'dist').rglob('*') if p.is_file()}
     equivalent=bundles(target)==bundles(ROOT)
     clean=audit(target)
-    tracked_clean=not subprocess.run(['git','-C',str(target),'diff','--name-only','HEAD'],capture_output=True,check=True).stdout.strip()
+    comparison = ['HEAD'] if commit_snapshot else []
+    tracked_clean=not subprocess.run(['git','-C',str(target),'diff','--name-only',*comparison],capture_output=True,check=True).stdout.strip()
+    if milestone == 'm2':
+        archive = export_source(target)
+        archive_audit = audit(target, artifacts=[target/'dist', archive])
+        if archive_audit['publication'] != 'PASS':
+            raise RuntimeError('SANITIZED_ARCHIVE_PRIVACY_FAILED')
+        steps.append({'name':'copy-source-archive','status':'PASS'})
     report={'privacy':clean['publication'],'dependency_install':'offline, separate node_modules and venv, npm lock integrity and Python hashes',
             'steps':steps,'checks':checks,'source_identical':identical,'build_byte_equivalent':equivalent,'tracked_files_unchanged':tracked_clean,
-            'original_preserved':True,'remote_changes':False,'push_performed':False}
+            'copy_commit_count':privacy['copy_commit_count'],'original_preserved':True,'remote_changes':False,'push_performed':False}
     (private/'sanitized-checks.json').write_text(json.dumps(report,indent=2)+'\n')
     if not identical or not equivalent or not tracked_clean or clean['publication']!='PASS':raise RuntimeError('SANITIZED_PARITY_FAILED')
     print('Sanitized build, tests, privacy and source parity: PASS')
 
 
 if __name__=='__main__':
-    try:verify()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2'],default='m1');args=parser.parse_args()
+    try:verify(args.milestone)
     except Exception:
         print('Sanitized validation incomplete; private diagnostics retained.')
         raise SystemExit(1)

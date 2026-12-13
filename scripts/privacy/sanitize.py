@@ -12,7 +12,7 @@ import tempfile
 from audit import ROOT, NEUTRAL_NAME, NEUTRAL_EMAIL, audit, public_files
 
 
-def prepare() -> tuple[Path, dict]:
+def prepare(*, commit_snapshot: bool = True) -> tuple[Path, dict]:
     source = audit(ROOT)
     if source['findings']: raise RuntimeError('SOURCE_PRIVACY_GATE_FAILED')
     parent = ROOT / '.cache'
@@ -35,14 +35,15 @@ def prepare() -> tuple[Path, dict]:
     for key, value in [('user.name', NEUTRAL_NAME), ('user.email', NEUTRAL_EMAIL), ('commit.gpgsign', 'false'), ('tag.gpgsign', 'false'), ('core.hooksPath', '.githooks')]:
         run('config', '--local', key, value)
     run('add', '--all')
-    # Initial snapshot only. The hook performs its own strict staged/history audit.
-    run('commit', '-m', 'chore: create sanitized source snapshot')
+    if commit_snapshot:
+        # The hook performs its own strict staged/history audit.
+        run('commit', '-m', 'chore: create sanitized source snapshot')
     clean = audit(target)
     if clean['publication'] != 'PASS': raise RuntimeError('SANITIZED_HISTORY_VERIFICATION_FAILED')
     (parent / 'sanitized-location.json').write_text(json.dumps({'directory': target.name}) + '\n')
     report = {'original_publication': source['publication'], 'original_preserved': True,
-              'copy_publication': clean['publication'], 'copy_commit_count': 1,
-              'neutral_authorship': True, 'neutral_commit_time': True, 'remotes': 0,
+              'copy_publication': clean['publication'], 'copy_commit_count': int(commit_snapshot),
+              'neutral_authorship': True, 'neutral_commit_time': commit_snapshot, 'remotes': 0,
               'history_rewritten': False, 'remote_modified': False, 'push_performed': False}
     return target, report
 
