@@ -3,6 +3,8 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .api import configure_api
+
 ROOT = Path(__file__).resolve().parents[4]
 app = FastAPI(title='Scacchi', docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost', 'testserver'])
@@ -22,6 +24,9 @@ async def headers(request, call_next):
 @app.get('/health')
 def health():
     return {'milestone': 'M1', 'status': 'ready'}
+
+
+app.include_router(configure_api(ROOT / '.cache' / 'coach' / 'memory.sqlite3'))
 
 
 if (ROOT / 'dist').is_dir():

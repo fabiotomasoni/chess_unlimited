@@ -8,6 +8,7 @@ import '@lichess-org/chessground/assets/chessground.base.css';
 import './style.css';
 import {metrics,installMetrics,publishMetrics} from './metrics.ts';
 import {AnalysisService,type Mode} from '../engine/service.ts';
+import {CoachPanel} from '../features/coach/CoachPanel.tsx';
 import {AnalysisPanel,EvaluationBar} from '../features/analysis/AnalysisPanel.tsx';
 function Icon({ name }: {
     name: string;
@@ -18,6 +19,7 @@ function Icon({ name }: {
 export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
     const [analysisService]=useState(()=>new AnalysisService(2,64,engineEnabled));
     const analysis=useSyncExternalStore(analysisService.subscribe,analysisService.getSnapshot);
+    const [coachMark,setCoachMark]=useState<{session:string;revision:number;mode:Mode;shapes:Shape[]}|null>(null);
     const [preview,setPreview]=useState<{game:GameSession;mode:Mode}|null>(null);
     useLayoutEffect(installMetrics, []);
     useLayoutEffect(() => { const frame=requestAnimationFrame(() => { metrics.load_frame_ms = performance.now(); publishMetrics(); }); return()=>cancelAnimationFrame(frame); }, []);
@@ -178,12 +180,25 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
             setError('Web Worker non disponibile.');
         }
     }
+    const coachVisible=engineEnabled&&analysisService.assistanceVisible;
+    const autoShapes=coachVisible&&coachMark?.session===session.sessionId&&coachMark.revision===snapshot.revision&&coachMark.mode===analysis.mode
+        ? [...analysisService.autoShapes,...coachMark.shapes] : analysisService.autoShapes;
+    function explore(moves:readonly string[]){
+        try {
+            const next=analysisService.explore(moves);
+            if(next){
+                setPreview(original=>original??{game:session,mode:analysis.mode});
+                analysisService.setMode('analysis');setSession(next);
+                setNotice('Esplorazione temporanea: la partita originale è preservata.');
+            }
+        } catch {setError('Variante non più disponibile.');}
+    }
     const nav = (label: string, icon: string, fn: () => void, disabled = false) => <button className="nav-button" aria-label={label} title={label} onClick={() => act(fn)} disabled={disabled}><Icon name={icon}/></button>;
     return <><header className="topbar"><a className="brand" href="#" aria-label="Scacchi, studio locale"><span className="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h10v10H5zm12 12h10v10H17z" fill="currentColor"/><path d="M17 5h10v10H17zM5 17h10v10H5z" fill="none" stroke="currentColor" strokeWidth="2"/></svg></span><span>scacchi<span className="brand-sub">AI CHESS COACH</span></span></a><nav aria-label="Sezioni"><span className="tab active">Studio</span><button className="tab" onClick={()=>analysisService.setMode('analysis')}>Analisi <small>M2</small></button><button className="tab" disabled>Lezioni <small>M5</small></button></nav><span className="local-badge"><i /> Sessione locale</span></header>
   <main className="workspace"><section className="board-column" aria-label="Area di gioco"><div className="section-heading"><div><span className="eyebrow">IL TUO SPAZIO DI STUDIO</span><h1>Ogni mossa, una possibilità.</h1></div><button className="quiet-button" onClick={() => { setBackup(session); setSession(new GameSession()); setNotice('Nuova partita. Puoi ripristinare lo studio precedente.'); }}><Icon name="new"/> Nuova partita</button></div>
     <div className="player-strip"><img src={`/pieces/classic/${orientation === 'white' ? 'b' : 'w'}K.svg`} alt=""/><span><strong>{orientation === 'white' ? (session.headers.Black ?? 'Nero') : (session.headers.White ?? 'Bianco')}</strong><small>{orientation === 'white' ? 'Pezzi neri' : 'Pezzi bianchi'}</small></span><span className="player-side">Lato opposto</span></div>
     <div className="board-layout"><EvaluationBar score={analysisService.assistanceVisible?analysis.score:null} orientation={orientation}/>
-      <Board session={session} snapshot={snapshot} orientation={orientation} disabled={busy || modal === 'promotion' || analysisService.inputDisabled} onMove={move} onShapes={shapes} autoShapes={analysisService.autoShapes}/></div>
+      <Board session={session} snapshot={snapshot} orientation={orientation} disabled={busy || modal === 'promotion' || analysisService.inputDisabled} onMove={move} onShapes={shapes} autoShapes={autoShapes}/></div>
     <div className="player-strip lower"><img src={`/pieces/classic/${orientation === 'white' ? 'w' : 'b'}K.svg`} alt=""/><span><strong>{orientation === 'white' ? (session.headers.White ?? 'Bianco') : (session.headers.Black ?? 'Nero')}</strong><small>{orientation === 'white' ? 'Pezzi bianchi' : 'Pezzi neri'}</small></span><span className={'turn-dot ' + (session.turn() === 'w' ? 'white-turn' : 'black-turn')}/><span className="turn-label">{session.turn() === 'w' ? 'Muove il Bianco' : 'Muove il Nero'}</span></div>
     <div className="board-toolbar"><div>{nav('Vai all’inizio', 'first', () => session.first(), node.id === 'root')}{nav('Mossa precedente', 'back', () => session.previous(), !node.parent)}{nav('Mossa successiva', 'next', () => session.next(), !node.children.length)}{nav('Vai alla partita corrente', 'last', () => session.last(), !history)}</div><div>{nav('Annulla ultima mossa della partita', 'undo', () => analysisService.undo(), snapshot.live === 'root')}{nav('Inverti scacchiera', 'flip', () => setOrientation(o => o === 'white' ? 'black' : 'white'))}</div></div>
     <div className="board-help"><span>Trascina, clicca o usa la tastiera.</span><button onClick={() => setShapesOpen(v => !v)} aria-expanded={shapesOpen}>Annotazioni manuali</button></div>
@@ -209,7 +224,12 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
     <div className="game-actions"><button onClick={() => { setText(''); setKind('pgn'); setError(''); setModal('import'); }}><Icon name="upload"/>Importa PGN / FEN</button><button onClick={() => save('study')}><Icon name="download"/>Esporta PGN</button></div>
     <div className="secondary-actions"><button onClick={() => { setBackup(session); setSession(new GameSession(snapshot.rootFen, snapshot.historyComplete, { ...session.headers })); setNotice('Studio ricominciato dalla sua posizione iniziale.'); }}>Ricomincia studio</button><button disabled={history || status.terminal} onClick={() => { setClaimOptions(session.claimOptions()); setModal('claim'); setError(''); }}>Verifica patta</button></div>
   </section>
-  <AnalysisPanel service={analysisService} view={analysis} preview={!!preview} onExplore={moves=>{try{const next=analysisService.explore(moves);if(next){setPreview(original=>original??{game:session,mode:analysis.mode});analysisService.setMode('analysis');setSession(next);setNotice('Esplorazione temporanea: la partita originale è preservata.');}}catch{setError('Variante non più disponibile.');}}} onReturn={()=>{if(preview){setSession(preview.game);analysisService.setMode(preview.mode);setPreview(null);}}}/>
+  <AnalysisPanel service={analysisService} view={analysis} preview={!!preview} onExplore={explore} onReturn={()=>{if(preview){setSession(preview.game);analysisService.setMode(preview.mode);setPreview(null);}}}/>
+  {coachVisible&&<CoachPanel view={analysis} service={analysisService} sessionId={session.sessionId} revision={snapshot.revision}
+    nodeId={snapshot.view} played={node.parent?node.uci:null} rememberEligible={analysis.mode==='training'&&!history&&!preview}
+    onExplore={explore} onHighlight={squares=>setCoachMark({session:session.sessionId,revision:snapshot.revision,mode:analysis.mode,
+        shapes:squares.map(orig=>({orig,brush:'engineReply'}))})}/>}
+
   <section className="card coach-card" aria-label="Istruttore AI non disponibile"><div className="coach-heading"><span className="coach-monogram">AI</span><div><h2>Il tuo prossimo maestro.</h2><span>ISTRUTTORE LOCALE · M3</span></div><Icon name="lock"/></div><p>Qui troverai spiegazioni fondate sull’analisi della posizione e adattate al tuo livello.</p><div className="unavailable-label">Non ancora disponibile</div></section>
   <section className="session-note"><span className="note-dot"/><p><strong>Uno studio, tante strade.</strong> Muovi da una posizione precedente per creare una variante. Il ramo originale resta disponibile.</p></section>
   </aside></main>

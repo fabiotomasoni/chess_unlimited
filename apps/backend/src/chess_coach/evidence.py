@@ -1,4 +1,4 @@
-"""M3 input boundary prepared in M2; no inference, database or API added."""
+"""Validate the M2 analysis packet independently before M3 consumes it."""
 from __future__ import annotations
 import hashlib
 import json
@@ -125,7 +125,11 @@ class EvidencePacket(Strict):
         try:
             board=chess.Board(p.root_fen)
             if not board.is_valid():raise ValueError('INVALID_ROOT_POSITION')
-            for move in p.moves_uci:board.push_uci(move)
+            for move in p.moves_uci:
+                parsed = chess.Move.from_uci(move)
+                if parsed not in board.legal_moves:
+                    raise ValueError('ILLEGAL_HISTORY_MOVE')
+                board.push(parsed)
             if board.fen(en_passant='fen')!=p.fen:raise ValueError('POSITION_MISMATCH')
             if len({v.root_move_uci for v in self.alternatives})!=len(self.alternatives):raise ValueError('DUPLICATE_VARIATION')
             if self.quality.multipv_complete and self.quality.stop_reason!='terminal':

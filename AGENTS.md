@@ -109,8 +109,8 @@ superato prima della sua esecuzione effettiva.
 ## Stato autorizzazioni e protocollo M2
 
 M0 è approvata; M1/M1.1 sono funzionalmente approvate ma restano PARTIAL nella
-validazione E2E. M2 è autorizzata esplicitamente; non avviare M3 senza nuova
-approvazione. Touch attendibile, emulazione mobile e runner Playwright CLI
+validazione E2E. M2 e M3 sono autorizzate esplicitamente. Non avviare M4 senza
+nuova approvazione. Touch attendibile, emulazione mobile e runner Playwright CLI
 mancanti restano debito obbligatorio e bloccante per la distribuzione definitiva.
 Un viewport stretto verificato non dimostra un dispositivo touch emulato.
 
@@ -127,3 +127,11 @@ Eseguire `python3 scripts/m2/run.py` per le regressioni. Il runner browser resta
 predisposto senza ripetere autorizzazioni negate. Verificare anche la copia con
 `python3 scripts/m1/verify-sanitized.py --milestone m2`; tutti i file pubblicabili
 modificati successivamente richiedono un nuovo controllo di corrispondenza.
+
+## Protocollo M3
+
+Seguire `docs/11-m3-coach.md`. Tenere il feedback deterministico indipendente
+da Gemma. Pubblicare solo blocchi riconducibili a evidenze verificate e
+annullare i flussi obsoleti. I database privati, journal e conversazioni
+sono esclusi dagli artefatti pubblicabili. Eseguire `python3 scripts/m3/run.py`
+e verificare la copia con `python3 scripts/m1/verify-sanitized.py --milestone m3`.

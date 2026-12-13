@@ -22,3 +22,10 @@ apps/web/public/engine/
 .agents/
 Thumbs.db
 __MACOSX/
+
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*

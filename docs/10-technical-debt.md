@@ -17,3 +17,10 @@ E2E-01 ed E2E-02 sono obbligatori e bloccanti per la distribuzione definitiva.
 M1/M1.1 non sono dichiarate retroattivamente PASS. L'implementazione M2 ha
 approvazione esplicita nonostante questo debito; la validazione integrale resta
 un giudizio separato. Nessuna CI predisposta vale come test eseguito.
+
+## Stato M3
+
+M3 conserva E2E-01/02/03, PERF-01/03 e AI-01/02/03. Il bind loopback di
+Ollama è bloccato nella sessione di verifica. Restano aperte verifica del tag
+installato, qualità reale delle spiegazioni, tokenizzazione, test caldo/freddo,
+rilascio GPU e contesa Stockfish/Gemma.

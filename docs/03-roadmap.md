@@ -192,4 +192,9 @@ debito esplicitamente aperto.
 L'implementazione e i budget sono descritti in `09-m2-engine.md`, gli esiti in
 `../benchmarks/reports/m2/report.md`. Il debito bloccante è in
 `10-technical-debt.md`. Il contratto M3 è definito e verificato senza inferenza;
-la milestone M3 non è autorizzata da questa consegna.
+quella consegna terminava al perimetro M2.
+
+## Stato M3
+
+M3 è autorizzata e ha stato PARTIAL. L’inferenza reale e la matrice browser
+restano bloccate nella sessione di verifica. M4 richiede autorizzazione distinta.

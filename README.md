@@ -3,11 +3,12 @@
 Studio scacchistico locale e gratuito. M2 integra Stockfish WASM in Web Worker:
 analisi progressiva, MultiPV, prediction limitata, cache, barra e gioco contro
 il computer. La scacchiera M1 conserva regole Chess.js, navigazione con varianti,
-annotazioni e PGN/FEN. L'istruttore Gemma resta una funzione futura M3.
+annotazioni e PGN/FEN. M3 aggiunge un coach locale con evidenze verificate,
+feedback deterministico, adattamento didattico e memoria SQLite opzionale.
 
 React, TypeScript, Chessground e gli SVG classici usano risorse locali. Python
-serve la build; nessun servizio cloud è richiesto. SQLite e Ollama `gemma4:12b`
-restano componenti approvati, senza nuove chiamate al modello in M2.
+serve la build; nessun servizio cloud è richiesto. L’adattamento facoltativo usa Ollama con il solo modello `gemma4:12b`.
+La validazione M3 con modello reale e browser resta PARTIAL.
 
 M2 ha implementazione funzionale PASS e validazione E2E PARTIAL; vedere il report.
 M1/M1.1 restano PARTIAL per touch, emulazione mobile e runner E2E CLI mancanti.
@@ -23,11 +24,13 @@ npm run build
 python3 -m uvicorn chess_coach.app:app --app-dir apps/backend/src --host 127.0.0.1 --port 8767 --no-access-log
 ```
 
-Aprire `http://127.0.0.1:8767`. Lo studio resta in memoria: esportare il PGN per
-conservarlo. Non è prevista assistenza durante partite competitive online.
+Aprire `http://127.0.0.1:8767`. Lo studio interattivo resta in memoria: esportare il PGN per
+conservarlo. La memoria opzionale del coach conserva osservazioni di allenamento. Non è prevista assistenza durante partite competitive online.
 
 | Documento | Contenuto |
 | --- | --- |
+| [Istruttore M3](docs/11-m3-coach.md) | API, rilevatori, modello, fallback e memoria |
+| [Report M3](benchmarks/reports/m3/report.md) | Esiti e misure separate per ambiente |
 | [Motore M2](docs/09-m2-engine.md) | Architettura effettiva, configurazione, priorità, cache e classificazione |
 | [Report M2](benchmarks/reports/m2/report.md) | Esiti, benchmark reali e criteri separati |
 | [Debito tecnico](docs/10-technical-debt.md) | Verifiche ancora bloccate e criteri di chiusura |
@@ -42,6 +45,7 @@ conservarlo. Non è prevista assistenza durante partite competitive online.
 | [Fonti](docs/04-sources.md) | Documentazione e licenze |
 
 ```sh
+python3 scripts/m3/run.py
 python3 scripts/m2/run.py
 python3 scripts/m1/run.py
 python3 scripts/m1/run.py --browser
@@ -53,7 +57,7 @@ Lo storico originale resta bloccato per la pubblicazione. Una copia sanitizzata
 è distinta dal repository originale e deve superare il gate strict. Nessuna
 pubblicazione o riscrittura distruttiva viene eseguita automaticamente.
 Il codice è GPL-3.0-or-later; le licenze e attribuzioni upstream sono conservate
-in `third_party`. Nessuna dipendenza aggiunta in M1 o M2.
+in `third_party`. Nessuna dipendenza aggiunta in M1, M2 o M3.
 
 Il consolidamento M1.1 e i fallback consentiti sono descritti in
 [Verifiche autonome](docs/08-validation.md). Gli esiti aggiornati sono nel

@@ -409,3 +409,9 @@ soltanto risultati della sessione/nodo/revisione correnti; forme automatiche e
 manuali restano separate. Python valida il contratto preparato per M3, senza
 nuove API o inferenza. Dettagli, lifecycle, profili e limiti in `09-m2-engine.md`.
 La cache M2 resta in memoria; SQLite non è anticipato per persistenza avanzata.
+
+## Stato M3
+
+Il backend M3 attivo unisce `api.py`, `understanding.py`, `coach.py` e `storage.py`.
+Il pannello React consuma NDJSON verificato dopo replay Python. Vedere
+[architettura operativa M3](11-m3-coach.md).

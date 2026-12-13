@@ -1,0 +1,17 @@
+.coach-card { padding-bottom: 1rem; }
+.coach-card > :not(header) { margin-inline: 1rem; }
+.coach-card h3 { font-size: .95rem; margin-block: .85rem .3rem; }
+.coach-card label { display: grid; gap: .3rem; }
+.coach-card label:has(input[type=checkbox]) { display: flex; align-items: center; gap: .4rem; }
+.coach-card select, .coach-card input:not([type=checkbox]), .coach-card button {
+  max-width: 100%; padding: .35rem .55rem; font: inherit; border-radius: .35rem;
+  color: inherit; background: transparent; border: 1px solid currentColor;
+}
+.coach-settings, .coach-links { display: flex; gap: .65rem; flex-wrap: wrap; }
+.coach-settings, .coach-card form, .coach-card details { margin-block: .75rem; }
+.coach-card form { display: grid; gap: .55rem; }
+.coach-blocks { padding-left: 1.2rem; overflow-wrap: anywhere; }
+.coach-blocks li { margin: .55rem 0; }
+.coach-blocks p { margin: .25rem 0; }
+.coach-links { margin-top: .45rem; }
+.coach-question { overflow-wrap: anywhere; }

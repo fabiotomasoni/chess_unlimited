@@ -1,0 +1,107 @@
+{
+  "method": "Four synthetic legal positions, fresh SQLite rows; no browser or concurrent Stockfish",
+  "gemma": "offline",
+  "first_call_cold_state": "unknown",
+  "groups": [
+    {
+      "case": "opening",
+      "extraction_ms": {
+        "n": 10,
+        "median": 0.4056,
+        "p95": 0.563,
+        "min": 0.3969,
+        "max": 0.563
+      },
+      "fallback_ms": {
+        "n": 10,
+        "median": 0.0239,
+        "p95": 0.0667,
+        "min": 0.022,
+        "max": 0.0667
+      },
+      "sqlite_ms": {
+        "n": 10,
+        "median": 0.5673,
+        "p95": 0.8583,
+        "min": 0.5219,
+        "max": 0.8583
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "middle",
+      "extraction_ms": {
+        "n": 10,
+        "median": 0.5612,
+        "p95": 0.6203,
+        "min": 0.5408,
+        "max": 0.6203
+      },
+      "fallback_ms": {
+        "n": 10,
+        "median": 0.0245,
+        "p95": 0.034,
+        "min": 0.0229,
+        "max": 0.034
+      },
+      "sqlite_ms": {
+        "n": 10,
+        "median": 0.5966,
+        "p95": 1.0918,
+        "min": 0.5449,
+        "max": 1.0918
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "ending",
+      "extraction_ms": {
+        "n": 10,
+        "median": 0.1735,
+        "p95": 0.1956,
+        "min": 0.1685,
+        "max": 0.1956
+      },
+      "fallback_ms": {
+        "n": 10,
+        "median": 0.0227,
+        "p95": 0.0273,
+        "min": 0.0218,
+        "max": 0.0273
+      },
+      "sqlite_ms": {
+        "n": 10,
+        "median": 0.7759,
+        "p95": 1.6909,
+        "min": 0.545,
+        "max": 1.6909
+      },
+      "gemma_runs": []
+    },
+    {
+      "case": "tactics",
+      "extraction_ms": {
+        "n": 10,
+        "median": 0.2921,
+        "p95": 0.3137,
+        "min": 0.2829,
+        "max": 0.3137
+      },
+      "fallback_ms": {
+        "n": 10,
+        "median": 0.0274,
+        "p95": 0.0297,
+        "min": 0.0236,
+        "max": 0.0297
+      },
+      "sqlite_ms": {
+        "n": 10,
+        "median": 0.7287,
+        "p95": 2.0387,
+        "min": 0.5958,
+        "max": 2.0387
+      },
+      "gemma_runs": []
+    }
+  ]
+}

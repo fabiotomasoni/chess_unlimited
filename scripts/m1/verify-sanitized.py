@@ -22,9 +22,9 @@ from audit import audit,export_source,public_files
 
 
 def verify(milestone="m1"):
-    commit_snapshot = milestone != 'm2'
+    commit_snapshot = milestone == 'm1'
     target,privacy=prepare(commit_snapshot=commit_snapshot)
-    private=ROOT/('.cache/m2' if milestone=='m2' else '.cache/m1-1');private.mkdir(parents=True,exist_ok=True)
+    private=ROOT/(f'.cache/{milestone}' if milestone!='m1' else '.cache/m1-1');private.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy();env['PATH']=str(ROOT/'.toolchain/node/bin')+os.pathsep+env.get('PATH','')
     env['PIP_DISABLE_PIP_VERSION_CHECK']='1';env['PIP_CACHE_DIR']=str(target/'.cache/pip');env['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.cache/playwright')
     steps=[]
@@ -74,7 +74,7 @@ def verify(milestone="m1"):
     clean=audit(target)
     comparison = ['HEAD'] if commit_snapshot else []
     tracked_clean=not subprocess.run(['git','-C',str(target),'diff','--name-only',*comparison],capture_output=True,check=True).stdout.strip()
-    if milestone == 'm2':
+    if not commit_snapshot:
         archive = export_source(target)
         archive_audit = audit(target, artifacts=[target/'dist', archive])
         if archive_audit['publication'] != 'PASS':
@@ -89,7 +89,7 @@ def verify(milestone="m1"):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2'],default='m1');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3'],default='m1');args=parser.parse_args()
     try:verify(args.milestone)
     except Exception:
         print('Sanitized validation incomplete; private diagnostics retained.')

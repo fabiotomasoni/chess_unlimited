@@ -7,9 +7,10 @@ import {GameSession,type Shape} from '../domain/game.ts';
 import {compareAssessments,type Assessment} from './assessment.ts';
 import type {ContextRef,Delivery,EngineStatus,Profile,Purpose,Score,SearchRequest,Snapshot} from './types.ts';
 import {contextRef} from './types.ts';
+import {evidencePacket} from './evidence.ts';
 export type Mode='analysis'|'training'|'computer';
 export type Prediction=Readonly<{move:string;position_key:string;analysis:Snapshot;source:Delivery['source']}>;
-export type AnalysisView=Readonly<{engine:EngineStatus;enabled:boolean;mode:Mode;human:'w'|'b';level:Level;multipv:1|3|5;assistance:boolean;arrows:boolean;predictionEnabled:boolean;phase:'waiting'|'quick'|'deep'|'idle'|'done'|'terminal'|'error';delivery:Delivery|null;score:Score|null;predictions:readonly Prediction[];assessment:Assessment|null;computerThinking:boolean;historyPaused:boolean;error:string|null;revision:number;metrics:Readonly<{first_eval_ms:number|null;first_pv_ms:number|null;first_best_ms:number|null;cache_hits:number;cache_misses:number;prediction_hits:number;prediction_stored:number;queue:number}>}>;
+export type AnalysisView=Readonly<{engine:EngineStatus;enabled:boolean;mode:Mode;human:'w'|'b';level:Level;multipv:1|3|5;assistance:boolean;arrows:boolean;predictionEnabled:boolean;phase:'waiting'|'quick'|'deep'|'idle'|'done'|'terminal'|'error';delivery:Delivery|null;score:Score|null;predictions:readonly Prediction[];assessment:Assessment|null;assessmentProof:Readonly<{parent:Delivery;played:Delivery|null}>|null;computerThinking:boolean;historyPaused:boolean;error:string|null;revision:number;metrics:Readonly<{first_eval_ms:number|null;first_pv_ms:number|null;first_best_ms:number|null;cache_hits:number;cache_misses:number;prediction_hits:number;prediction_stored:number;queue:number}>}>;
 const EMPTY:readonly Shape[]=Object.freeze([]);
 export class AnalysisService{
  readonly client:EngineClient;readonly scheduler:SearchScheduler;
@@ -17,7 +18,7 @@ export class AnalysisService{
  private value:AnalysisView;private shapes:readonly Shape[]=EMPTY;private shapeKey='';
  constructor(threads:1|2=2,hash:32|64=64,enabled=true){
   this.client=new EngineClient(threads,hash);this.scheduler=new SearchScheduler(this.client);
-  this.value={engine:this.client.getStatus(),enabled,mode:'analysis',human:'w',level:'club',multipv:3,assistance:false,arrows:true,predictionEnabled:true,phase:'waiting',delivery:null,score:null,predictions:[],assessment:null,computerThinking:false,historyPaused:false,error:null,revision:0,metrics:{first_eval_ms:null,first_pv_ms:null,first_best_ms:null,cache_hits:0,cache_misses:0,prediction_hits:0,prediction_stored:0,queue:0}};
+  this.value={engine:this.client.getStatus(),enabled,mode:'analysis',human:'w',level:'club',multipv:3,assistance:false,arrows:true,predictionEnabled:true,phase:'waiting',delivery:null,score:null,predictions:[],assessment:null,assessmentProof:null,computerThinking:false,historyPaused:false,error:null,revision:0,metrics:{first_eval_ms:null,first_pv_ms:null,first_best_ms:null,cache_hits:0,cache_misses:0,prediction_hits:0,prediction_stored:0,queue:0}};
   this.client.subscribe(()=>{const engine=this.client.getStatus();this.patch({engine,...(engine.state==='error'?{error:engine.error,phase:'error' as const}:{})});});
  }
  getSnapshot=()=>this.value;subscribe=(fn:()=>void)=>{this.listeners.add(fn);return()=>{this.listeners.delete(fn);};};
@@ -28,7 +29,7 @@ export class AnalysisService{
  }
  attach(game:GameSession){this.unsubscribe?.();this.game=game;this.unsubscribe=game.subscribe(()=>this.changed());this.changed();return()=>{if(this.game===game){this.unsubscribe?.();this.unsubscribe=null;this.game=null;this.cancel();}};}
  private cancel(){this.generation++;for(const ticket of this.tickets)ticket.cancel();this.tickets.clear();if(this.idle!==null)clearTimeout(this.idle);this.idle=null;this.shapes=EMPTY;this.shapeKey='';}
- private changed(){this.cancel();this.started=performance.now();this.patch({delivery:null,score:null,predictions:[],assessment:null,error:null,phase:'waiting',computerThinking:false,metrics:{...this.value.metrics,first_eval_ms:null,first_pv_ms:null,first_best_ms:null}},true);
+ private changed(){this.cancel();this.started=performance.now();this.patch({delivery:null,score:null,predictions:[],assessment:null,assessmentProof:null,error:null,phase:'waiting',computerThinking:false,metrics:{...this.value.metrics,first_eval_ms:null,first_pv_ms:null,first_best_ms:null}},true);
   if(!this.updateQueued){this.updateQueued=true;queueMicrotask(()=>{this.updateQueued=false;void this.analyze(this.generation);});}
  }
  setEnabled(enabled:boolean){this.patch({enabled},true);this.changed();}
@@ -80,10 +81,28 @@ export class AnalysisService{
   const parentPosition={...ref.position,moves_uci:ref.position.moves_uci.slice(0,-1),fen:game.node(node.parent).fen};const parentRef={...ref,node_id:node.parent};const bestDepths=new Map<number,Snapshot>(),playedDepths=new Map<number,Snapshot>();
   const collect=(map:Map<number,Snapshot>)=>(delivery:Delivery)=>{if(!this.current(gen,ref)||!delivery.analysis.multipv_complete)return;map.set(delivery.analysis.depth,delivery.analysis);const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');if(result)this.patch({assessment:result});};
   try{
-   const unrestricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config);if(!this.current(gen,ref))return;const best=await this.run(unrestricted,collect(bestDepths));bestDepths.set(best.analysis.depth,best.analysis);
-   const restricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config,[node.uci]);if(!this.current(gen,ref))return;const played=await this.run(restricted,collect(playedDepths));playedDepths.set(played.analysis.depth,played.analysis);
-   if(!this.current(gen,ref))return;const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');this.patch({assessment:result??{state:'provisional',label:'Valutazione provvisoria',loss_cp:null,before:best.analysis.lines[0]?.score??null,played:played.analysis.lines[0]?.score??null,after:this.value.score,depth:null,reason:'Nessuna profondità completata comune disponibile; punteggi non sottratti.',evidence_ids:[best.analysis.request_id,played.analysis.request_id]}});
+   const unrestricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config);if(!this.current(gen,ref))return;const best=await this.run(unrestricted,collect(bestDepths));if(best.analysis.multipv_complete)bestDepths.set(best.analysis.depth,best.analysis);
+   const restricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config,[node.uci]);if(!this.current(gen,ref))return;const played=await this.run(restricted,collect(playedDepths));if(played.analysis.multipv_complete)playedDepths.set(played.analysis.depth,played.analysis);
+   if(!this.current(gen,ref))return;const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');const parentAnalysis=result?.depth==null?null:bestDepths.get(result.depth);const playedAnalysis=result?.depth==null?null:playedDepths.get(result.depth);
+   this.patch({assessmentProof:{parent:parentAnalysis?{...best,analysis:parentAnalysis}:best,played:playedAnalysis?{...played,analysis:playedAnalysis}:null},assessment:result??{state:'provisional',label:'Valutazione provvisoria',loss_cp:null,before:best.analysis.lines[0]?.score??null,played:played.analysis.lines[0]?.score??null,after:this.value.score,depth:null,reason:'Nessuna profondità completata comune disponibile; punteggi non sottratti.',evidence_ids:[best.analysis.request_id,played.analysis.request_id]}});
   }catch{if(this.current(gen,ref))this.patch({assessment:{state:'unavailable',label:'Confronto non disponibile',loss_cp:null,before:null,played:null,after:null,depth:null,reason:'Ricerca cancellata o non affidabile.',evidence_ids:[]}});}
+ }
+
+ async coachAlternative(notation:string){
+  const game=this.game,gen=this.generation;
+  if(!game||!this.value.enabled)return null;
+  const move=game.legalMoves().find(candidate=>candidate.san===notation||candidate.from+candidate.to+(candidate.promotion??'')===notation);
+  if(!move)return null;
+  const uci=move.from+move.to+(move.promotion??'');
+  const identity=await game.identity();
+  if(!this.current(gen,identity)||this.value.computerThinking)return null;
+  const status=await this.client.initialize();
+  if(!this.current(gen,identity)||this.value.computerThinking)return null;
+  const request=await this.spec(identity.position,identity,'selected',BUDGETS.assessment,1,
+   profile(status.threads===2?2:1,status.hash_mib===32?32:64),[uci]);
+  if(!this.current(gen,identity))return null;
+  const result=await this.run(request);
+  return this.current(gen,identity)?evidencePacket(result):null;
  }
  get inputDisabled(){const game=this.game;if(!game)return false;return this.value.mode==='computer'&&(game.getSnapshot().view!==game.getSnapshot().live||game.turn()!==this.value.human);}
  get assistanceVisible(){return this.value.mode!=='computer'||this.value.assistance;}

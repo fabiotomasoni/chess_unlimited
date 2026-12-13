@@ -87,3 +87,10 @@ separate, regressioni e corrispondenza byte per byte della build senza creare
 commit.
 L'originale resta preservato e bloccato alla pubblicazione; non viene effettuato
 alcun push o cambiamento ai remoti.
+
+## Stato M3
+
+L’audit M3 respinge database SQLite, journal e WAL nei file pubblicabili,
+nello stage, nello storico o negli archivi. La memoria privata usa eliminazione
+sicura SQLite, journal DELETE e VACUUM alla cancellazione. Le conversazioni
+restano in RAM. Vedere [M3](11-m3-coach.md).

@@ -402,3 +402,9 @@ verifica SHA256 del contesto, replay, SAN, legalità, completezza MultiPV dichia
 e modello unico `gemma4:12b`. I campi extra sono vietati. Evidenza e confronto
 restano distinti da una prova esaustiva delle valutazioni computazionali.
 Nessuna inferenza linguistica è implementata in questa milestone.
+
+## Stato M3
+
+Il percorso M3 implementato usa `POST /api/v1/coach/jobs` con pacchetto M2,
+prove collegate e stream NDJSON. Le route WSS descritte sopra rimangono di
+progetto. Schema e semantica effettiva in [M3](11-m3-coach.md).

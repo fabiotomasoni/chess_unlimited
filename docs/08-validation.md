@@ -133,3 +133,9 @@ coincide con il massimo. Non aggregare i p95 di gruppi diversi come p95 globale.
 Conservare soltanto misure anonimizzate e auditabili. Memoria heap/GPU e touch
 attendibile mancanti restano non misurati. I test sintetici usano API di input
 del DOM e requestAnimationFrame: non sono la latenza del touchscreen fisico.
+
+## Stato M3
+
+Il runner M3 esegue regressioni M0–M3, build e privacy. Le prove HTTP di
+integrazione ASGI separano trasporti simulati e Ollama reale. Preflight Chromium
+e bind loopback hanno confermato i blocchi della matrice completa.

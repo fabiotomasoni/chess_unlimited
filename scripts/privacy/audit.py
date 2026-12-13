@@ -27,6 +27,10 @@ PRIVATE_NAMES = {'.DS_Store', 'Thumbs.db', '.env', '.env.local', '.npmrc', '.pyp
 FORBIDDEN_KEYS = {'timestamp', 'generated_at', 'raw_run', 'user_agent', 'hostname', 'hardware', 'platform', 'machine', 'cpu_model', 'logical_cpus', 'ram_bytes', 'server', 'wall_start_ms', 'wall_end_ms', 'node_path', 'python_path', 'environment'}
 
 
+def database_path(path: Path) -> bool:
+    return bool(re.search(r'\.(?:sqlite3?|db)(?:-(?:wal|shm|journal))?$', path.name, re.IGNORECASE))
+
+
 def git(repo: Path, *args: str, data: bytes | None = None):
     return subprocess.run(['git', '-C', str(repo), *args], input=data, capture_output=True)
 
@@ -101,6 +105,7 @@ class Scanner:
 
 def file_metadata(path: Path) -> list[str]:
     if path.is_symlink(): return ['SYMLINK']
+    if database_path(path): return ['PRIVATE_DATABASE_FILE']
     if path.name in PRIVATE_NAMES or path.name.startswith('.env') and path.name!='.env.example' or '__MACOSX' in path.parts: return ['SYSTEM_METADATA_FILE']
     if hasattr(os, 'listxattr'):
         try:
@@ -111,6 +116,7 @@ def file_metadata(path: Path) -> list[str]:
 
 
 def inspect_bytes(path: Path, data: bytes, scanner: Scanner) -> list[str]:
+    if database_path(path) or data.startswith(b'SQLite format 3\0'): return ['PRIVATE_DATABASE_FILE']
     categories = scanner.text(data)
     if path.suffix == '.wasm' and categories == ['UNREVIEWED_BINARY']:
         receipt = scanner.repo / 'third_party/stockfish.json'
@@ -167,14 +173,14 @@ def audit(repo: Path = ROOT, artifacts: list[Path] | None = None, commit: bool =
             sha, kind = line.split()
             data = git(repo, 'cat-file', kind, sha).stdout
             if kind == 'blob':
-                categories = scanner.text(data)
+                categories = ['PRIVATE_DATABASE_FILE'] if data.startswith(b'SQLite format 3\0') else scanner.text(data)
                 if categories: blob_categories[sha] = categories
             elif kind == 'tree':
                 for entry in git(repo,'ls-tree','-r','-z',sha).stdout.split(b'\0'):
                     if not entry or b'\t' not in entry: continue
                     meta,name=entry.split(b'\t',1)
                     categories=scanner.text(name)
-                    if Path(os.fsdecode(name)).name in PRIVATE_NAMES: categories.append('PRIVATE_HISTORICAL_FILE')
+                    if Path(os.fsdecode(name)).name in PRIVATE_NAMES or database_path(Path(os.fsdecode(name))): categories.append('PRIVATE_HISTORICAL_FILE')
                     for category in categories: history_findings.append({'scope':'history','object':'tree','category':category})
             elif kind in {'commit', 'tag'}:
                 label = f'C{len(commit_ids)+1:04d}'
@@ -195,7 +201,7 @@ def audit(repo: Path = ROOT, artifacts: list[Path] | None = None, commit: bool =
                 blob = meta.split()[-1].decode()
                 historical_name = Path(os.fsdecode(name))
                 name_categories = scanner.text(name)
-                if historical_name.name in PRIVATE_NAMES or any(p in PRIVATE_PARTS for p in historical_name.parts): name_categories.append('PRIVATE_HISTORICAL_FILE')
+                if historical_name.name in PRIVATE_NAMES or database_path(historical_name) or any(p in PRIVATE_PARTS for p in historical_name.parts): name_categories.append('PRIVATE_HISTORICAL_FILE')
                 if meta.split()[0] == b'120000': name_categories.append('HISTORICAL_SYMLINK')
                 for category in name_categories: history_findings.append({'scope':'history','commit':label,'file':scanner.safe_name(os.fsdecode(name)),'category':category})
                 for category in blob_categories.get(blob, []):
@@ -240,7 +246,7 @@ def audit(repo: Path = ROOT, artifacts: list[Path] | None = None, commit: bool =
         meta, name = entry.split(b'\t', 1)
         sha = meta.split()[1].decode()
         relative = Path(os.fsdecode(name))
-        categories = scanner.text(git(repo, 'cat-file', 'blob', sha).stdout) + scanner.text(name)
+        categories = inspect_bytes(relative, git(repo, 'cat-file', 'blob', sha).stdout, scanner) + scanner.text(name)
         if relative.name in PRIVATE_NAMES or relative.name.startswith('.env') and relative.name!='.env.example' or any(part in PRIVATE_PARTS for part in relative.parts): categories.append('PRIVATE_INDEX_FILE')
         if meta.split()[0] == b'120000': categories.append('INDEX_SYMLINK')
         for category in categories:
