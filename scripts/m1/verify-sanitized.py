@@ -89,7 +89,7 @@ def verify(milestone="m1"):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4'],default='m1');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5'],default='m1');args=parser.parse_args()
     try:verify(args.milestone)
     except Exception:
         print('Sanitized validation incomplete; private diagnostics retained.')

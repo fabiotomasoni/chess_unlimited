@@ -6,6 +6,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .api import configure_api
 from .storage import Storage
 from .review import review_api
+from .learning import learning_api
 
 ROOT = Path(__file__).resolve().parents[4]
 app = FastAPI(title='Scacchi', docs_url=None, redoc_url=None)
@@ -31,6 +32,7 @@ def health():
 storage = Storage(ROOT / '.cache' / 'coach' / 'memory.sqlite3')
 app.include_router(configure_api(storage))
 app.include_router(review_api(storage))
+app.include_router(learning_api(storage))
 
 
 if (ROOT / 'dist').is_dir():

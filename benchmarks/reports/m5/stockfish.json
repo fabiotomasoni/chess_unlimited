@@ -1,0 +1,2419 @@
+{
+  "method": "Node, real Stockfish WASM via UCI, 1 thread, Hash 64 MiB, depth cap 8, MultiPV 3",
+  "rows": [
+    {
+      "exercise": "knight-d046cea66120",
+      "depth": 8,
+      "fen": "rnbqkbnr/1ppppppp/8/p7/7P/5N2/PPPPPPP1/RNBQKB1R b KQkq - 1 2",
+      "lines": [
+        {
+          "uci": [
+            "d7d5",
+            "d2d4",
+            "g8f6",
+            "c2c4",
+            "e7e6",
+            "a2a3"
+          ],
+          "san": [
+            "d5",
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "a3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 22,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g8f6",
+            "d2d4",
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "f8b4",
+            "c1g5",
+            "h7h6",
+            "g5f6",
+            "d8f6"
+          ],
+          "san": [
+            "Nf6",
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Bg5",
+            "h6",
+            "Bxf6",
+            "Qxf6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 25,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e7e6",
+            "e2e4",
+            "d7d5",
+            "b1c3",
+            "d5d4",
+            "c3b5",
+            "g8f6",
+            "e4e5"
+          ],
+          "san": [
+            "e6",
+            "e4",
+            "d5",
+            "Nc3",
+            "d4",
+            "Nb5",
+            "Nf6",
+            "e5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 56,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "bishop-08a9e9cc93d2",
+      "depth": 8,
+      "fen": "rnbqkb1r/1pp1ppp1/5n2/p2pN2p/2N4P/2P5/PP1PPPP1/R1BQKB1R b KQkq - 1 6",
+      "lines": [
+        {
+          "uci": [
+            "d5c4",
+            "e2e4",
+            "b7b5",
+            "d2d4",
+            "c8b7",
+            "e5d7",
+            "b7e4"
+          ],
+          "san": [
+            "dxc4",
+            "e4",
+            "b5",
+            "d4",
+            "Bb7",
+            "Nd7",
+            "Bxe4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -568,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c7c6",
+            "c4e3",
+            "b8d7",
+            "d2d4",
+            "d7e5",
+            "d4e5"
+          ],
+          "san": [
+            "c6",
+            "Ne3",
+            "Nbd7",
+            "d4",
+            "Nxe5",
+            "dxe5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -107,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e7e6",
+            "c4e3",
+            "b8d7",
+            "e5f3",
+            "a5a4",
+            "g2g3",
+            "c7c5"
+          ],
+          "san": [
+            "e6",
+            "Ne3",
+            "Nbd7",
+            "Nf3",
+            "a4",
+            "g3",
+            "c5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -91,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "rook-dc0a31434990",
+      "depth": 8,
+      "fen": "rnbqkb1r/1pppppp1/5n2/p6p/7P/N1P2N2/PP1PPPP1/R1BQKB1R w KQkq - 0 5",
+      "lines": [
+        {
+          "uci": [
+            "d1a4",
+            "g7g6",
+            "e2e4",
+            "f8g7",
+            "e4e5",
+            "f6g4",
+            "d2d4"
+          ],
+          "san": [
+            "Qa4",
+            "g6",
+            "e4",
+            "Bg7",
+            "e5",
+            "Ng4",
+            "d4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 19,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "f3g5",
+            "d7d5",
+            "d2d4",
+            "c7c6"
+          ],
+          "san": [
+            "Ng5",
+            "d5",
+            "d4",
+            "c6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 19,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g2g3",
+            "g7g6",
+            "d2d4",
+            "d7d5",
+            "f1g2",
+            "f8g7",
+            "e1g1"
+          ],
+          "san": [
+            "g3",
+            "g6",
+            "d4",
+            "d5",
+            "Bg2",
+            "Bg7",
+            "O-O"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 11,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "queen-89f7d88084a9",
+      "depth": 8,
+      "fen": "rnbqkb1r/1p2ppp1/7n/p1ppN2p/2N2P1P/2P4R/PP1PP1P1/R1BQKB2 w Qkq - 1 9",
+      "lines": [
+        {
+          "uci": [
+            "d1a4",
+            "b8d7",
+            "c4a3",
+            "g7g6",
+            "e2e4",
+            "f8g7",
+            "f1b5",
+            "d5e4",
+            "a3c4"
+          ],
+          "san": [
+            "Qa4+",
+            "Nd7",
+            "Na3",
+            "g6",
+            "e4",
+            "Bg7",
+            "Bb5",
+            "dxe4",
+            "Nac4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -70,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h3d3",
+            "e7e6",
+            "e2e4",
+            "b8d7",
+            "e4d5",
+            "e6d5",
+            "d3d5",
+            "d8h4",
+            "e1e2",
+            "h6g4"
+          ],
+          "san": [
+            "Rd3",
+            "e6",
+            "e4",
+            "Nd7",
+            "exd5",
+            "exd5",
+            "Rxd5",
+            "Qxh4+",
+            "Ke2",
+            "Ng4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -160,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c4a3",
+            "c8h3",
+            "g2h3",
+            "e7e6",
+            "d1a4",
+            "b8d7",
+            "e5d7"
+          ],
+          "san": [
+            "Na3",
+            "Bxh3",
+            "gxh3",
+            "e6",
+            "Qa4+",
+            "Nd7",
+            "Nxd7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -326,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "capture-eafe5134fff9",
+      "depth": 8,
+      "fen": "rn1qkb1r/1p2p1p1/7n/p1pp1p2/2N2PpP/2P1P2R/PP1P2P1/R1B1KB2 w Qkq - 0 12",
+      "lines": [
+        {
+          "uci": [
+            "c4e5",
+            "d8d6",
+            "f1b5",
+            "b8c6",
+            "h3g3",
+            "d6b8",
+            "b5c6",
+            "e8d8"
+          ],
+          "san": [
+            "Ne5",
+            "Qd6",
+            "Bb5+",
+            "Nc6",
+            "Rg3",
+            "Qb8",
+            "Bxc6+",
+            "Kd8"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -689,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c4b6",
+            "d8b6",
+            "h3g3",
+            "b6d6",
+            "f1b5",
+            "e8d8",
+            "b5f1"
+          ],
+          "san": [
+            "Nb6",
+            "Qxb6",
+            "Rg3",
+            "Qd6",
+            "Bb5+",
+            "Kd8",
+            "Bf1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -965,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h3h2",
+            "d5c4",
+            "h2h1",
+            "d8d7"
+          ],
+          "san": [
+            "Rh2",
+            "dxc4",
+            "Rh1",
+            "Qd7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1019,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "check-d4cc352e1e95",
+      "depth": 8,
+      "fen": "rn2kb1r/1p4p1/1q2p2n/p1p2p2/2Np1PpP/2P1P1R1/PP1PB1P1/1RB1K3 w kq - 0 15",
+      "lines": [
+        {
+          "uci": [
+            "c4b6",
+            "a8a7",
+            "e3d4",
+            "f8e7"
+          ],
+          "san": [
+            "Nxb6",
+            "Ra7",
+            "exd4",
+            "Be7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 59,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b1a1"
+          ],
+          "san": [
+            "Ra1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -882,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c4a3",
+            "b6c7",
+            "c3c4",
+            "d4d3",
+            "e2d1"
+          ],
+          "san": [
+            "Na3",
+            "Qc7",
+            "c4",
+            "d3",
+            "Bd1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -900,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "escape-1b3ec2e2969b",
+      "depth": 8,
+      "fen": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/2p1q1P1/1PN5/1RB1K3 w - - 0 27",
+      "lines": [
+        {
+          "uci": [
+            "c1e3",
+            "h6g8",
+            "e8f7",
+            "c3b2",
+            "b1d1",
+            "d8c7"
+          ],
+          "san": [
+            "Bxe3",
+            "Nxg8",
+            "Bf7",
+            "cxb2",
+            "Rd1+",
+            "Kc7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -698,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c2e3",
+            "h6g8",
+            "e8f7",
+            "c3c2",
+            "e3c2",
+            "a6c7",
+            "f7g6",
+            "c7d5"
+          ],
+          "san": [
+            "Nxe3",
+            "Nxg8",
+            "Bf7",
+            "c2",
+            "Nxc2",
+            "Nc7",
+            "Bg6",
+            "Nd5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -798,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e1f1",
+            "e3f3",
+            "f1g1",
+            "f3d1",
+            "c2e1",
+            "d1e1",
+            "g1h2",
+            "e1e2",
+            "h2h3"
+          ],
+          "san": [
+            "Kf1",
+            "Qf3+",
+            "Kg1",
+            "Qd1+",
+            "Ne1",
+            "Qxe1+",
+            "Kh2",
+            "Qe2+",
+            "Kh3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1390,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "castle-6cee46d16de8",
+      "depth": 8,
+      "fen": "r1b1kb1r/ppppqp2/2n5/4Pnpp/NP2P1P1/7P/P1P1NPB1/R1BQK2R w KQkq - 4 12",
+      "lines": [
+        {
+          "uci": [
+            "g4f5",
+            "c6e5",
+            "a1b1",
+            "f8g7",
+            "a4c3"
+          ],
+          "san": [
+            "gxf5",
+            "Nxe5",
+            "Rb1",
+            "Bg7",
+            "Nac3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 824,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e4f5",
+            "h5g4",
+            "h3g4",
+            "h8h1",
+            "g2h1",
+            "e7b4",
+            "a4c3",
+            "b4g4"
+          ],
+          "san": [
+            "exf5",
+            "hxg4",
+            "hxg4",
+            "Rxh1+",
+            "Bxh1",
+            "Qxb4+",
+            "Nac3",
+            "Qxg4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 627,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c1g5",
+            "e7g5",
+            "e4f5",
+            "f8b4",
+            "c2c3",
+            "b4a5",
+            "d1b3"
+          ],
+          "san": [
+            "Bxg5",
+            "Qxg5",
+            "exf5",
+            "Bxb4+",
+            "c3",
+            "Ba5",
+            "Qb3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 120,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "enpassant-147cadfeff3d",
+      "depth": 8,
+      "fen": "r1bqkbnr/pppn1pp1/8/3ppP1p/4P3/7N/PPPP2PP/RNBQKB1R w KQkq e6 0 5",
+      "lines": [
+        {
+          "uci": [
+            "f5e6",
+            "f7e6",
+            "f1e2"
+          ],
+          "san": [
+            "fxe6",
+            "fxe6",
+            "Be2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 29,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d2d3",
+            "d7c5",
+            "h3f2"
+          ],
+          "san": [
+            "d3",
+            "Nc5",
+            "Nf2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -55,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b1c3",
+            "d5e4",
+            "d2d3",
+            "e4d3",
+            "d1d3",
+            "f8e7",
+            "h3f2",
+            "d7f6"
+          ],
+          "san": [
+            "Nc3",
+            "dxe4",
+            "d3",
+            "exd3",
+            "Qxd3",
+            "Be7",
+            "Nf2",
+            "Ndf6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -103,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "promote-f6f427cd350e",
+      "depth": 8,
+      "fen": "r7/k7/8/8/3R4/2K5/6p1/8 b - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "a8c8",
+            "c3d2",
+            "g2g1r",
+            "d4d7",
+            "a7a8",
+            "d7a7",
+            "a8a7",
+            "d2d3"
+          ],
+          "san": [
+            "Rc8+",
+            "Kd2",
+            "g1=R",
+            "Rd7+",
+            "Ka8",
+            "Ra7+",
+            "Kxa7",
+            "Kd3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -538,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g2g1q",
+            "d4a4",
+            "a7b7",
+            "a4a8",
+            "b7a8",
+            "c3b2",
+            "a8b7",
+            "b2c3"
+          ],
+          "san": [
+            "g1=Q",
+            "Ra4+",
+            "Kb7",
+            "Rxa8",
+            "Kxa8",
+            "Kb2",
+            "Kb7",
+            "Kc3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -509,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g2g1r",
+            "d4a4",
+            "a7b7",
+            "a4a8",
+            "b7a8"
+          ],
+          "san": [
+            "g1=R",
+            "Ra4+",
+            "Kb7",
+            "Rxa8",
+            "Kxa8"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -500,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "draw-d98ebc2bd425",
+      "depth": 8,
+      "fen": "8/7K/8/8/8/8/3Q4/k7 w - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "h7g7",
+            "a1b1",
+            "g7g6",
+            "b1a1",
+            "d2h2",
+            "a1b1",
+            "g6g5",
+            "b1a1",
+            "h2h8",
+            "a1a2"
+          ],
+          "san": [
+            "Kg7",
+            "Kb1",
+            "Kg6",
+            "Ka1",
+            "Qh2",
+            "Kb1",
+            "Kg5",
+            "Ka1",
+            "Qh8+",
+            "Ka2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 803,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d2b4",
+            "a1a2",
+            "h7g8",
+            "a2a1",
+            "b4a5",
+            "a1b1"
+          ],
+          "san": [
+            "Qb4",
+            "Ka2",
+            "Kg8",
+            "Ka1",
+            "Qa5+",
+            "Kb1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 752,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h7g8",
+            "a1b1",
+            "g8g7",
+            "b1a1",
+            "g7g6",
+            "a1b1",
+            "d2d7"
+          ],
+          "san": [
+            "Kg8",
+            "Kb1",
+            "Kg7",
+            "Ka1",
+            "Kg6",
+            "Kb1",
+            "Qd7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 687,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "material-7136d5a11391",
+      "depth": 8,
+      "fen": "rn2kb1r/1p4p1/1q2p2n/p1p2p2/2Np1PRP/2P1P3/PP1PB1P1/1RB1K3 b kq - 0 15",
+      "lines": [
+        {
+          "uci": [
+            "b6a7",
+            "g4g5",
+            "e8d8",
+            "c3d4"
+          ],
+          "san": [
+            "Qa7",
+            "Rg5",
+            "Kd8",
+            "cxd4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1166,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b6d8",
+            "g4g3",
+            "h6f7"
+          ],
+          "san": [
+            "Qd8",
+            "Rg3",
+            "Nf7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1134,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b6c7",
+            "g4g5",
+            "h6f7",
+            "e1f1"
+          ],
+          "san": [
+            "Qc7",
+            "Rg5",
+            "Nf7",
+            "Kf1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1096,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "notation-d81d4701d21e",
+      "depth": 8,
+      "fen": "rn1k3r/1p2b1p1/2q1p2n/p1p2pR1/2Np1P1P/2P1P1P1/PP1PB3/1RB1K3 w - - 1 18",
+      "lines": [
+        {
+          "uci": [
+            "c4e5",
+            "c6c8"
+          ],
+          "san": [
+            "Ne5",
+            "Qc8"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -957,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g5g7",
+            "d4e3",
+            "d2e3",
+            "c6h1",
+            "e1f2"
+          ],
+          "san": [
+            "Rxg7",
+            "dxe3",
+            "dxe3",
+            "Qh1+",
+            "Kf2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -964,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e2f3",
+            "c6c7",
+            "f3e2",
+            "e7g5",
+            "c3d4",
+            "g5f6",
+            "d4c5",
+            "h6f7"
+          ],
+          "san": [
+            "Bf3",
+            "Qc7",
+            "Be2",
+            "Bxg5",
+            "cxd4",
+            "Bf6",
+            "dxc5",
+            "Nf7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1026,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "center-f9a5e50ab9c2",
+      "depth": 8,
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/1P6/3P4/P1P1PPPP/RNBQKBNR b KQkq - 0 2",
+      "lines": [
+        {
+          "uci": [
+            "f8b4",
+            "c2c3",
+            "b4a5",
+            "g1f3",
+            "b8c6",
+            "g2g3"
+          ],
+          "san": [
+            "Bxb4+",
+            "c3",
+            "Ba5",
+            "Nf3",
+            "Nc6",
+            "g3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -151,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d7d5",
+            "a2a3",
+            "g8f6",
+            "g1f3",
+            "a7a5",
+            "b4b5",
+            "f8d6",
+            "g2g3"
+          ],
+          "san": [
+            "d5",
+            "a3",
+            "Nf6",
+            "Nf3",
+            "a5",
+            "b5",
+            "Bd6",
+            "g3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -62,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g8f6",
+            "c2c3",
+            "d7d5",
+            "g1f3",
+            "a7a5",
+            "b4b5",
+            "f8d6",
+            "g2g3"
+          ],
+          "san": [
+            "Nf6",
+            "c3",
+            "d5",
+            "Nf3",
+            "a5",
+            "b5",
+            "Bd6",
+            "g3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -60,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "develop-cead0f146be0",
+      "depth": 8,
+      "fen": "rnbqkbnr/pppp1p2/6p1/4p2p/1P1P4/2N5/P1P1PPPP/R1BQKBNR w KQkq - 0 5",
+      "lines": [
+        {
+          "uci": [
+            "a1b1",
+            "f8g7",
+            "d4e5",
+            "b8c6",
+            "f2f4",
+            "d7d6"
+          ],
+          "san": [
+            "Rb1",
+            "Bg7",
+            "dxe5",
+            "Nc6",
+            "f4",
+            "d6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 58,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "a2a3",
+            "f8g7",
+            "d4e5",
+            "b8c6",
+            "f2f4",
+            "d7d6",
+            "c1b2",
+            "d6e5",
+            "d1d8",
+            "e8d8"
+          ],
+          "san": [
+            "a3",
+            "Bg7",
+            "dxe5",
+            "Nc6",
+            "f4",
+            "d6",
+            "Bb2",
+            "dxe5",
+            "Qxd8+",
+            "Kxd8"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 47,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c1b2",
+            "d7d5",
+            "b4b5",
+            "c7c5",
+            "d4e5",
+            "d5d4",
+            "c3e4"
+          ],
+          "san": [
+            "Bb2",
+            "d5",
+            "b5",
+            "c5",
+            "dxe5",
+            "d4",
+            "Ne4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 22,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "king-safe-09828f34fb18",
+      "depth": 8,
+      "fen": "rnbqk1nr/pppp4/4pp2/6pp/1b1P1P2/6P1/P1PNP2P/R1BQKBNR w KQkq h6 0 6",
+      "lines": [
+        {
+          "uci": [
+            "a1b1",
+            "b8c6",
+            "f4g5",
+            "f6g5"
+          ],
+          "san": [
+            "Rb1",
+            "Nc6",
+            "fxg5",
+            "fxg5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 13,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "f4g5",
+            "f6g5",
+            "a1b1",
+            "b8c6",
+            "g1f3",
+            "g5g4",
+            "b1b4",
+            "c6b4",
+            "f3h4",
+            "d7d5"
+          ],
+          "san": [
+            "fxg5",
+            "fxg5",
+            "Rb1",
+            "Nc6",
+            "Nf3",
+            "g4",
+            "Rxb4",
+            "Nxb4",
+            "Nh4",
+            "d5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 12,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c1b2",
+            "g5f4",
+            "c2c3",
+            "b4d6",
+            "g3f4",
+            "d6f4",
+            "g1h3",
+            "f4e3"
+          ],
+          "san": [
+            "Bb2",
+            "gxf4",
+            "c3",
+            "Bd6",
+            "gxf4",
+            "Bxf4",
+            "Nh3",
+            "Be3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -32,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "coordinate-4e7d097dd1f5",
+      "depth": 8,
+      "fen": "rnb1kb1r/ppppqp2/6pn/4P2p/1P2P3/2N4P/P1P2PP1/R1BQKBNR b KQkq e3 0 7",
+      "lines": [
+        {
+          "uci": [
+            "e7e5",
+            "c1b2",
+            "f8b4",
+            "d1d2",
+            "d7d6",
+            "e1c1",
+            "e5a5"
+          ],
+          "san": [
+            "Qxe5",
+            "Bb2",
+            "Bxb4",
+            "Qd2",
+            "d6",
+            "O-O-O",
+            "Qa5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 168,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c7c6",
+            "g1f3",
+            "e7b4",
+            "d1d2",
+            "b7b6",
+            "a1b1",
+            "b4a5"
+          ],
+          "san": [
+            "c6",
+            "Nf3",
+            "Qxb4",
+            "Qd2",
+            "b6",
+            "Rb1",
+            "Qa5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 212,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "f8g7",
+            "g1f3",
+            "e7b4",
+            "d1d2",
+            "b7b6"
+          ],
+          "san": [
+            "Bg7",
+            "Nf3",
+            "Qxb4",
+            "Qd2",
+            "b6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 243,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "loose-2246480e37a7",
+      "depth": 8,
+      "fen": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/q4PRP/N1p1P1P1/1P1P4/1RB1K3 b - - 1 22",
+      "lines": [
+        {
+          "uci": [
+            "h8e8",
+            "g4g6",
+            "c3d2",
+            "e1d2",
+            "e8d8",
+            "d2e2",
+            "a4d1",
+            "e2f2"
+          ],
+          "san": [
+            "Rxe8",
+            "Rg6",
+            "cxd2+",
+            "Kxd2",
+            "Rd8+",
+            "Ke2",
+            "Qd1+",
+            "Kf2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1186,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "c3d2",
+            "c1d2",
+            "h8e8",
+            "g4g7",
+            "a6b4",
+            "b1c1"
+          ],
+          "san": [
+            "cxd2+",
+            "Bxd2",
+            "Rxe8",
+            "Rxg7",
+            "Nb4",
+            "Rc1"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1119,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "a4e8",
+            "g4g7",
+            "a6b4",
+            "b2c3",
+            "b4d3",
+            "e1f1",
+            "d3c1",
+            "c3c4",
+            "c1e2",
+            "a3b5"
+          ],
+          "san": [
+            "Qxe8",
+            "Rxg7",
+            "Nb4",
+            "bxc3",
+            "Nd3+",
+            "Kf1",
+            "Nxc1",
+            "c4",
+            "Ne2",
+            "Nb5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1053,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "fork-3d423af8622a",
+      "depth": 8,
+      "fen": "r1b1kb1r/ppppqp2/2n4n/4P1pp/NP2P1P1/7P/P1P1NP2/R1BQKB1R w KQkq - 2 11",
+      "lines": [
+        {
+          "uci": [
+            "e2c3",
+            "e7e5",
+            "b4b5",
+            "f8b4",
+            "c1b2",
+            "e5e4",
+            "d1e2",
+            "e4e2",
+            "f1e2"
+          ],
+          "san": [
+            "Nec3",
+            "Qxe5",
+            "b5",
+            "Bb4",
+            "Bb2",
+            "Qxe4+",
+            "Qe2",
+            "Qxe2+",
+            "Bxe2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 123,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "f1g2",
+            "h5g4",
+            "a4c3",
+            "c6e5",
+            "c3d5",
+            "e7d8",
+            "h3g4",
+            "c7c6",
+            "f2f4",
+            "g5f4",
+            "c1f4"
+          ],
+          "san": [
+            "Bg2",
+            "hxg4",
+            "Nac3",
+            "Nxe5",
+            "Nd5",
+            "Qd8",
+            "hxg4",
+            "c6",
+            "f4",
+            "gxf4",
+            "Bxf4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 53,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "a4c3",
+            "c6e5",
+            "f1g2",
+            "c7c6",
+            "g4h5"
+          ],
+          "san": [
+            "Nac3",
+            "Nxe5",
+            "Bg2",
+            "c6",
+            "gxh5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 50,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "pin-dc7b6edd072e",
+      "depth": 8,
+      "fen": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/2pqP1P1/1PN5/1RB1K3 b - - 4 26",
+      "lines": [
+        {
+          "uci": [
+            "h6g8",
+            "c2a3",
+            "d8e8"
+          ],
+          "san": [
+            "Nxg8",
+            "Na3",
+            "Kxe8"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1334,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h8g8",
+            "e8b5",
+            "d3b5",
+            "b2b3",
+            "g8g4"
+          ],
+          "san": [
+            "Rxg8",
+            "Bb5",
+            "Qxb5",
+            "b3",
+            "Rg4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1228,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e7h4",
+            "e8b5",
+            "h8g8",
+            "b5d3",
+            "h4g3",
+            "e1e2"
+          ],
+          "san": [
+            "Bxh4",
+            "Bb5+",
+            "Rxg8",
+            "Bxd3",
+            "Bxg3+",
+            "Ke2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -948,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "discovered-a79d28b5d046",
+      "depth": 8,
+      "fen": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/N1pqP1P1/1P6/1RB1K3 w - - 3 26",
+      "lines": [
+        {
+          "uci": [
+            "g8h8",
+            "c5c4",
+            "e8a4",
+            "d8c7",
+            "a3b5",
+            "c7b6",
+            "h8h6",
+            "d3b1",
+            "h6e6",
+            "b6c5"
+          ],
+          "san": [
+            "Rxh8",
+            "c4",
+            "Ba4+",
+            "Kc7",
+            "Nb5+",
+            "Kb6",
+            "Rxh6",
+            "Qxb1",
+            "Rxe6+",
+            "Kc5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -394,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e8b5",
+            "h8g8",
+            "b5d3",
+            "g8g3",
+            "d3f1",
+            "e7f6",
+            "a3b5"
+          ],
+          "san": [
+            "Bb5+",
+            "Rxg8",
+            "Bxd3",
+            "Rxg3",
+            "Bf1",
+            "Bf6",
+            "Nb5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -788,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b2c3",
+            "h8g8",
+            "e8a4",
+            "g8g3"
+          ],
+          "san": [
+            "bxc3",
+            "Rxg8",
+            "Ba4",
+            "Rxg3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -950,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "mate-b16b3b322f6b",
+      "depth": 8,
+      "fen": "8/8/5p2/3r4/8/5k1K/3Q4/8 b - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "d5h5"
+          ],
+          "san": [
+            "Rh5#"
+          ],
+          "score": {
+            "kind": "mate",
+            "winner": "black",
+            "distance_moves": 1,
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d5d2",
+            "h3h4",
+            "d2h2"
+          ],
+          "san": [
+            "Rxd2",
+            "Kh4",
+            "Rh2#"
+          ],
+          "score": {
+            "kind": "mate",
+            "winner": "black",
+            "distance_moves": 2,
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d5g5",
+            "d2d3",
+            "f3f4",
+            "d3d4",
+            "f4f5",
+            "d4d5",
+            "f5g6"
+          ],
+          "san": [
+            "Rg5",
+            "Qd3+",
+            "Kf4",
+            "Qd4+",
+            "Kf5",
+            "Qd5+",
+            "Kg6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 353,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "exchange-5791c45da3df",
+      "depth": 8,
+      "fen": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/3q1PRP/N1p1P1P1/1P1P4/1RB1K3 w - - 2 23",
+      "lines": [
+        {
+          "uci": [
+            "e3d4",
+            "f5g4",
+            "b2c3",
+            "h8e8",
+            "a3c4",
+            "g7g6",
+            "c4b6",
+            "c8c7"
+          ],
+          "san": [
+            "exd4",
+            "fxg4",
+            "bxc3",
+            "Rxe8",
+            "Nc4",
+            "g6",
+            "Nb6+",
+            "Kc7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -718,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d2c3",
+            "d4d5",
+            "g4g7",
+            "d5h1",
+            "e1f2"
+          ],
+          "san": [
+            "dxc3",
+            "Qd5",
+            "Rxg7",
+            "Qh1+",
+            "Kf2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -851,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b2c3",
+            "d4d5",
+            "g4g7",
+            "d5h1",
+            "e1f2",
+            "h6g4",
+            "g7g4"
+          ],
+          "san": [
+            "bxc3",
+            "Qd5",
+            "Rxg7",
+            "Qh1+",
+            "Kf2",
+            "Ng4+",
+            "Rxg4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -890,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "activity-35f873c10493",
+      "depth": 8,
+      "fen": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/5PRP/N1pqP1P1/1P6/1RB1K3 w - - 0 24",
+      "lines": [
+        {
+          "uci": [
+            "b2c3",
+            "h6g4",
+            "e8b5",
+            "d3c3",
+            "c1d2",
+            "c3a3"
+          ],
+          "san": [
+            "bxc3",
+            "Nxg4",
+            "Bb5",
+            "Qxc3+",
+            "Bd2",
+            "Qxa3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -991,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g4g6",
+            "h8e8",
+            "b2c3",
+            "d3c3",
+            "e1e2"
+          ],
+          "san": [
+            "Rg6",
+            "Rxe8",
+            "bxc3",
+            "Qxc3+",
+            "Ke2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1001,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "e8b5",
+            "d3d5",
+            "g4g7"
+          ],
+          "san": [
+            "Bb5",
+            "Qd5",
+            "Rxg7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -1082,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "open-file-3566565c0890",
+      "depth": 8,
+      "fen": "rnbqk1n1/2pp3r/4p3/p5pp/1RPPN3/P5PN/4P2P/2BQKB1R b Kq c3 0 13",
+      "lines": [
+        {
+          "uci": [
+            "a5b4",
+            "h3g5",
+            "b4a3",
+            "f1g2"
+          ],
+          "san": [
+            "axb4",
+            "Nhxg5",
+            "bxa3",
+            "Bg2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 285,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d7d5",
+            "b4b2",
+            "d5e4",
+            "h3g5"
+          ],
+          "san": [
+            "d5",
+            "Rb2",
+            "dxe4",
+            "Nxg5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 737,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g5g4",
+            "b4b1",
+            "g4h3",
+            "f1h3",
+            "h7g7",
+            "e1g1",
+            "d7d5",
+            "e4c5",
+            "d5c4"
+          ],
+          "san": [
+            "g4",
+            "Rb1",
+            "gxh3",
+            "Bxh3",
+            "Rg7",
+            "O-O",
+            "d5",
+            "Nc5",
+            "dxc4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 778,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "passed-cba4b74527a3",
+      "depth": 8,
+      "fen": "8/2K5/8/6kp/2PQ4/8/8/7r b - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "h5h4",
+            "d4d8",
+            "g5g4",
+            "c4c5",
+            "g4g3"
+          ],
+          "san": [
+            "h4",
+            "Qd8+",
+            "Kg4",
+            "c5",
+            "Kg3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 600,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h1f1",
+            "d4d2",
+            "g5g6",
+            "d2d3",
+            "f1f5"
+          ],
+          "san": [
+            "Rf1",
+            "Qd2+",
+            "Kg6",
+            "Qd3+",
+            "Rf5"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 691,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "h1h3",
+            "d4d2",
+            "g5g4",
+            "d2g2",
+            "h3g3",
+            "g2e2",
+            "g4h4"
+          ],
+          "san": [
+            "Rh3",
+            "Qd2+",
+            "Kg4",
+            "Qg2+",
+            "Rg3",
+            "Qe2+",
+            "Kh4"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 730,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "king-end-3320205599c4",
+      "depth": 8,
+      "fen": "5K2/8/8/1R1kr3/3P4/8/8/8 b - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "d5d4",
+            "b5e5",
+            "d4e5",
+            "f8e7",
+            "e5e4",
+            "e7e6"
+          ],
+          "san": [
+            "Kxd4",
+            "Rxe5",
+            "Kxe5",
+            "Ke7",
+            "Ke4",
+            "Ke6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 7,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d5c4",
+            "d4e5",
+            "c4b5",
+            "e5e6"
+          ],
+          "san": [
+            "Kc4",
+            "dxe5",
+            "Kxb5",
+            "e6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 522,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "d5c6",
+            "b5e5",
+            "c6d7",
+            "f8f7",
+            "d7d6",
+            "e5h5",
+            "d6d7",
+            "f7f6"
+          ],
+          "san": [
+            "Kc6",
+            "Rxe5",
+            "Kd7",
+            "Kf7",
+            "Kd6",
+            "Rh5",
+            "Kd7",
+            "Kf6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 616,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "survive-6fab1175bfed",
+      "depth": 8,
+      "fen": "5k2/8/8/8/1K6/6r1/5p2/6R1 w - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "g1f1",
+            "g3f3",
+            "b4c4",
+            "f3f4",
+            "c4b3"
+          ],
+          "san": [
+            "Rf1",
+            "Rf3",
+            "Kc4",
+            "Rf4+",
+            "Kb3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -54,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g1g3",
+            "f2f1q",
+            "g3b3"
+          ],
+          "san": [
+            "Rxg3",
+            "f1=Q",
+            "Rb3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -248,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g1a1",
+            "g3g1",
+            "a1g1",
+            "f2g1r",
+            "b4c5",
+            "f8f7"
+          ],
+          "san": [
+            "Ra1",
+            "Rg1",
+            "Rxg1",
+            "fxg1=R",
+            "Kc5",
+            "Kf7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -487,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "mate-two-c5d11cfa7b98",
+      "depth": 8,
+      "fen": "8/8/7R/8/1r6/7K/5p2/6k1 b - - 0 1",
+      "lines": [
+        {
+          "uci": [
+            "f2f1q",
+            "h3g3",
+            "f1d3"
+          ],
+          "san": [
+            "f1=Q+",
+            "Kg3",
+            "Qd3#"
+          ],
+          "score": {
+            "kind": "mate",
+            "winner": "black",
+            "distance_moves": 2,
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b4b3",
+            "h3g4",
+            "f2f1q",
+            "h6g6",
+            "f1f3",
+            "g4g5",
+            "f3g3",
+            "g5h6"
+          ],
+          "san": [
+            "Rb3+",
+            "Kg4",
+            "f1=Q",
+            "Rg6",
+            "Qf3+",
+            "Kg5",
+            "Qg3+",
+            "Kh6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -801,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "b4f4",
+            "h3g3",
+            "f4b4",
+            "h6h1",
+            "g1h1",
+            "g3f2"
+          ],
+          "san": [
+            "Rf4",
+            "Kg3",
+            "Rb4",
+            "Rh1+",
+            "Kxh1",
+            "Kxf2"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": -549,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    },
+    {
+      "exercise": "protect-25f8e1404181",
+      "depth": 8,
+      "fen": "rnbqk1nr/pppp4/4pp2/6Pp/3P4/b5PN/P1PNP2P/R1BQKB1R w KQkq - 1 8",
+      "lines": [
+        {
+          "uci": [
+            "c1a3",
+            "b8c6",
+            "c2c4",
+            "g8e7"
+          ],
+          "san": [
+            "Bxa3",
+            "Nc6",
+            "c4",
+            "Nge7"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 813,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "f1g2",
+            "a3c1",
+            "d1c1",
+            "f6g5",
+            "e1g1",
+            "b8c6",
+            "d2f3"
+          ],
+          "san": [
+            "Bg2",
+            "Bxc1",
+            "Qxc1",
+            "fxg5",
+            "O-O",
+            "Nc6",
+            "Nf3"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 275,
+            "pov": "white",
+            "bound": "exact"
+          }
+        },
+        {
+          "uci": [
+            "g5f6",
+            "a3c1",
+            "f6f7",
+            "e8f7",
+            "a1c1",
+            "b8c6",
+            "d2f3",
+            "g8f6"
+          ],
+          "san": [
+            "gxf6",
+            "Bxc1",
+            "f7+",
+            "Kxf7",
+            "Rxc1",
+            "Nc6",
+            "Nf3",
+            "Nf6"
+          ],
+          "score": {
+            "kind": "cp",
+            "value": 269,
+            "pov": "white",
+            "bound": "exact"
+          }
+        }
+      ]
+    }
+  ]
+}

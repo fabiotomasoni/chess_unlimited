@@ -146,3 +146,9 @@ e bind loopback hanno confermato i blocchi della matrice completa.
 esegue Stockfish WASM UCI senza browser. `scripts/m4/sqlite_bench.py`
 misura transazioni locali con input sintetico. Il runner browser M4
 rimane distinto e il preflight bloccato non vale come prova E2E.
+
+## Verifiche M5
+
+Il runner M5 include i corpus precedenti e tutte le prove didattiche.
+Il test del catalogo ricontrolla soluzioni e varianti. CLI, ASGI e browser
+restano livelli distinti. Il preflight bloccato lascia aperto il runner reale.

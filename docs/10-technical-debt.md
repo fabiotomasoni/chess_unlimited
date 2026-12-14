@@ -41,3 +41,10 @@ coach e Game Review nel browser, touch attendibile, emulazione mobile,
 compatibilità tra browser, memoria e long task. Restano inoltre aperti Gemma
 reale, qualità, contesa, ritenzione del contesto e rilascio delle risorse.
 La copertura delle tattiche avanzate e dei sacrifici è parziale.
+
+## Debito M5
+
+Mancano Gemma reale, qualità e contesa, bind locale, Playwright reale,
+touch, emulazione mobile, compatibilità e profilazione browser. Restano
+aperti stima finale delle risorse M4, Brillante e argomenti avanzati del
+curriculum. La distribuzione definitiva resta bloccata.

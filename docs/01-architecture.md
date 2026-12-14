@@ -422,3 +422,10 @@ Il client cattura la linea viva senza intestazioni PGN. Il servizio Review
 consuma lo scheduler M2, pubblica risultati progressivi e riusa il coach M3
 sulla semimossa selezionata. SQLite integra checkpoint locali opt-in.
 Vedere [architettura operativa M4](12-m4-review.md).
+
+## Didattica M5
+
+React usa catalogo statico, validatore di mosse Chess.js e macchina a stati.
+Python controlla obiettivi ed eventi e condivide lo storage SQLite privato.
+Il coach è facoltativo e resta limitato ai pacchetti verificati.
+[Architettura M5](13-m5-learning.md).

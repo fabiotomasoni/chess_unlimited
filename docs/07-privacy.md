@@ -111,3 +111,10 @@ di checkpoint sono separate dalla profilazione M3. L'audit intercetta
 intestazioni PGN di giocatore, sito o annotatore da rivedere e riporta
 la categoria senza riscrivere i valori. I database e sidecar restano
 nella cache privata. Le fixture pubblicabili sono sintetiche.
+
+## Privacy M5
+
+Eventi, preferenze e posizioni generate con consenso restano nel database
+privato. La revoca interrompe la raccolta. La cancellazione didattica non
+cancella partite, memoria del coach o revisioni. Il catalogo e le fixture
+pubblicabili sono sintetici e senza intestazioni personali.

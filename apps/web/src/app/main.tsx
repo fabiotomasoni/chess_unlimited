@@ -9,6 +9,8 @@ import './style.css';
 import {metrics,installMetrics,publishMetrics} from './metrics.ts';
 import {AnalysisService,type Mode} from '../engine/service.ts';
 import {CoachPanel} from '../features/coach/CoachPanel.tsx';
+import {LearningPanel} from '../features/learning/LearningPanel.tsx';
+import type {Exercise} from '../features/learning/model.ts';
 import {ReviewPanel} from '../features/review/ReviewPanel.tsx';
 import {captureGame,type ReviewGame} from '../features/review/model.ts';
 import {AnalysisPanel,EvaluationBar} from '../features/analysis/AnalysisPanel.tsx';
@@ -22,13 +24,14 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
     const [analysisService]=useState(()=>new AnalysisService(2,64,engineEnabled));
     const analysis=useSyncExternalStore(analysisService.subscribe,analysisService.getSnapshot);
     const [coachMark,setCoachMark]=useState<{session:string;revision:number;mode:Mode;shapes:Shape[]}|null>(null);
+    const [learning,setLearning]=useState<{proposal:Exercise|null}|null>(null);
     const [review,setReview]=useState<ReviewGame|null>(null);
     const [preview,setPreview]=useState<{game:GameSession;mode:Mode}|null>(null);
     useLayoutEffect(installMetrics, []);
     useLayoutEffect(() => { const frame=requestAnimationFrame(() => { metrics.load_frame_ms = performance.now(); publishMetrics(); }); return()=>cancelAnimationFrame(frame); }, []);
     const [session, setSession] = useState(() => new GameSession());
     const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
-    useEffect(()=>review?undefined:analysisService.attach(session),[analysisService,session,review]);
+    useEffect(()=>review||learning?undefined:analysisService.attach(session),[analysisService,session,review,learning]);
     useEffect(()=>()=>analysisService.dispose(),[analysisService]);
     const [orientation, setOrientation] = useState<'white' | 'black'>('white'), [modal, setModal] = useState<'import' | 'export' | 'promotion' | 'claim' | null>(null);
     const [kind, setKind] = useState<'pgn' | 'fen'>('pgn'), [text, setText] = useState(''), [error, setError] = useState(''), [notice, setNotice] = useState('');
@@ -207,11 +210,13 @@ export function App({engineEnabled=true}:{engineEnabled?:boolean}={}) {
             }
         } catch {setError('Variante non più disponibile.');}
     }
-    if(review)return <ReviewPanel game={review} service={analysisService} onClose={()=>setReview(null)}
+    if(learning||review)return <>{review&&<div hidden={!!learning}><ReviewPanel game={review} service={analysisService} onClose={()=>setReview(null)}
         memory={{game:session.sessionId,plies:session.path(snapshot.live).flatMap((node,index)=>
-            reviewMemory.current.get(session)?.has(node.id)?[index]:[])}}/>;
+            reviewMemory.current.get(session)?.has(node.id)?[index]:[])}}
+        suspended={!!learning} onExercise={proposal=>setLearning({proposal})}/></div>}
+        {learning&&<LearningPanel source={session} service={analysisService} proposal={learning.proposal} onClose={()=>setLearning(null)}/>}</>;
     const nav = (label: string, icon: string, fn: () => void, disabled = false) => <button className="nav-button" aria-label={label} title={label} onClick={() => act(fn)} disabled={disabled}><Icon name={icon}/></button>;
-    return <><header className="topbar"><a className="brand" href="#" aria-label="Scacchi, studio locale"><span className="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h10v10H5zm12 12h10v10H17z" fill="currentColor"/><path d="M17 5h10v10H17zM5 17h10v10H5z" fill="none" stroke="currentColor" strokeWidth="2"/></svg></span><span>scacchi<span className="brand-sub">AI CHESS COACH</span></span></a><nav aria-label="Sezioni"><span className="tab active">Studio</span><button className="tab" onClick={()=>analysisService.setMode('analysis')}>Analisi <small>M2</small></button><button className="tab" disabled>Lezioni <small>M5</small></button></nav>{engineEnabled&&!preview&&<button className="quiet-button" onClick={()=>setReview(captureGame(session))}>Game Review</button>}<span className="local-badge"><i /> Sessione locale</span></header>
+    return <><header className="topbar"><a className="brand" href="#" aria-label="Scacchi, studio locale"><span className="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h10v10H5zm12 12h10v10H17z" fill="currentColor"/><path d="M17 5h10v10H17zM5 17h10v10H5z" fill="none" stroke="currentColor" strokeWidth="2"/></svg></span><span>scacchi<span className="brand-sub">AI CHESS COACH</span></span></a><nav aria-label="Sezioni"><span className="tab active">Studio</span><button className="tab" onClick={()=>analysisService.setMode('analysis')}>Analisi <small>M2</small></button><button className="tab" onClick={()=>setLearning({proposal:null})}>Lezioni</button></nav>{engineEnabled&&!preview&&<button className="quiet-button" onClick={()=>setReview(captureGame(session))}>Game Review</button>}<span className="local-badge"><i /> Sessione locale</span></header>
   <main className="workspace"><section className="board-column" aria-label="Area di gioco"><div className="section-heading"><div><span className="eyebrow">IL TUO SPAZIO DI STUDIO</span><h1>Ogni mossa, una possibilità.</h1></div><button className="quiet-button" onClick={() => { setBackup(session); setSession(new GameSession()); setNotice('Nuova partita. Puoi ripristinare lo studio precedente.'); }}><Icon name="new"/> Nuova partita</button></div>
     <div className="player-strip"><img src={`/pieces/classic/${orientation === 'white' ? 'b' : 'w'}K.svg`} alt=""/><span><strong>{orientation === 'white' ? (session.headers.Black ?? 'Nero') : (session.headers.White ?? 'Bianco')}</strong><small>{orientation === 'white' ? 'Pezzi neri' : 'Pezzi bianchi'}</small></span><span className="player-side">Lato opposto</span></div>
     <div className="board-layout"><EvaluationBar score={analysisService.assistanceVisible?analysis.score:null} orientation={orientation}/>

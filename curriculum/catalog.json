@@ -1,0 +1,2987 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "knight",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [],
+      "title": "Il salto del cavallo",
+      "explanation": "Il cavallo combina due passi su un asse e uno sull’altro.",
+      "prompt": "Muovi legalmente un cavallo.",
+      "exercises": [
+        "knight-d046cea66120",
+        "knight-da8d5b36a8aa",
+        "knight-4fcad73451ec",
+        "knight-730be8171a30",
+        "knight-d3f09a0285a7"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "bishop",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "knight"
+      ],
+      "title": "Diagonali dell’alfiere",
+      "explanation": "L’alfiere resta sulle case del proprio colore e si ferma davanti ai pezzi.",
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "exercises": [
+        "bishop-08a9e9cc93d2",
+        "bishop-168c56023f0e",
+        "bishop-806521543880",
+        "bishop-c135d82f905c",
+        "bishop-f3db547d917d"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "rook",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "bishop"
+      ],
+      "title": "Linee della torre",
+      "explanation": "La torre viaggia su colonne e traverse libere.",
+      "prompt": "Muovi legalmente una torre.",
+      "exercises": [
+        "rook-dc0a31434990",
+        "rook-7248f86f23d8",
+        "rook-e9553b7100a8",
+        "rook-832d58e245ad",
+        "rook-346d2fcb6a5e"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "queen",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "rook"
+      ],
+      "title": "Geometria della donna",
+      "explanation": "La donna combina gli spostamenti di alfiere e torre.",
+      "prompt": "Muovi legalmente una donna.",
+      "exercises": [
+        "queen-89f7d88084a9",
+        "queen-2c68e7d53a46",
+        "queen-4694c77cb9a9",
+        "queen-c0e25307d61a",
+        "queen-9a4a0340ee30"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "capture",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "interactive",
+      "requires": [
+        "knight"
+      ],
+      "title": "Catture legali",
+      "explanation": "Un pezzo avversario sulla destinazione può essere catturato solo se il proprio re resta al sicuro.",
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "exercises": [
+        "capture-eafe5134fff9",
+        "capture-c56468ccef2a",
+        "capture-17baf8e740be",
+        "capture-635b24b835f3",
+        "capture-cfc429695b1c"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "check",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "comparative",
+      "requires": [
+        "capture"
+      ],
+      "title": "Dare scacco",
+      "explanation": "Dopo la mossa, il re avversario deve trovarsi sotto attacco.",
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "exercises": [
+        "check-d4cc352e1e95",
+        "check-1955d49e8240",
+        "check-f49492d99227",
+        "check-ef9c5faced0b",
+        "check-97d2394feb8b"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "escape",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "interactive",
+      "requires": [
+        "check"
+      ],
+      "title": "Rispondere allo scacco",
+      "explanation": "Cerca una casa sicura per il re. In altre posizioni si può anche parare o catturare.",
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "exercises": [
+        "escape-1b3ec2e2969b",
+        "escape-1d222c9540f8",
+        "escape-e8640af923d4",
+        "escape-af99694eb624",
+        "escape-064a0d84c74a"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "castle",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "rook"
+      ],
+      "title": "Arrocco",
+      "explanation": "Il re e la torre si muovono insieme se i diritti e le case attraversate lo consentono.",
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "exercises": [
+        "castle-6cee46d16de8",
+        "castle-a6465cdaa4f4",
+        "castle-c8b0c098fac5",
+        "castle-77f55a8ed03d",
+        "castle-ae541090eeed"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "enpassant",
+      "area": "fondamentali",
+      "difficulty": 2,
+      "mode": "guided",
+      "requires": [
+        "capture"
+      ],
+      "title": "Presa en passant",
+      "explanation": "Il diritto alla presa al passaggio dura soltanto per la risposta immediata.",
+      "prompt": "Cattura en passant.",
+      "exercises": [
+        "enpassant-147cadfeff3d",
+        "enpassant-a378965c5d5c",
+        "enpassant-bf9e6452ffe4",
+        "enpassant-1cb6e691b0ab",
+        "enpassant-718eb07db7e7"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "promote",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "capture"
+      ],
+      "title": "Promuovere un pedone",
+      "explanation": "Un pedone sull’ultima traversa diventa donna, torre, alfiere o cavallo.",
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "exercises": [
+        "promote-f6f427cd350e",
+        "promote-640fae248ea4",
+        "promote-ccaa6be39475",
+        "promote-9f2b83871c6b",
+        "promote-8e60dff187b3"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "draw",
+      "area": "fondamentali",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "check"
+      ],
+      "title": "Cercare lo stallo",
+      "explanation": "Senza mosse legali e senza scacco la partita è patta per stallo.",
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "exercises": [
+        "draw-d98ebc2bd425",
+        "draw-ee32a56458ca",
+        "draw-218467973e4c",
+        "draw-6674ecffc862",
+        "draw-4f38cafc46a5"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "material",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "comparative",
+      "requires": [
+        "capture"
+      ],
+      "title": "Valore indicativo dei pezzi",
+      "explanation": "Per questa selezione usa i punti convenzionali. La cattura più ricca può comunque avere una risposta tattica.",
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "exercises": [
+        "material-7136d5a11391",
+        "material-b87fcdef9d27",
+        "material-dc11babdc9fc",
+        "material-eb81c93dfa78",
+        "material-eee10c661edc"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "notation",
+      "area": "fondamentali",
+      "difficulty": 1,
+      "mode": "interactive",
+      "requires": [
+        "knight"
+      ],
+      "title": "Leggere la notazione",
+      "explanation": "Identifica dalla notazione SAN il pezzo, la destinazione e le informazioni aggiuntive.",
+      "prompt": "Riproduci la mossa indicata in SAN.",
+      "exercises": [
+        "notation-d81d4701d21e",
+        "notation-4bb721bf44c7",
+        "notation-d672ec7bbd10",
+        "notation-ddddbadc747c",
+        "notation-4c97a2f109b0"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "center",
+      "area": "apertura",
+      "difficulty": 1,
+      "mode": "comparative",
+      "requires": [
+        "knight"
+      ],
+      "title": "Occupare il centro",
+      "explanation": "Le quattro case centrali offrono spazio. L’esercizio verifica l’occupazione, senza assegnare una valutazione strategica.",
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "exercises": [
+        "center-f9a5e50ab9c2",
+        "center-68215ed3affd",
+        "center-14dd72ba3441",
+        "center-9b8d3bdee156",
+        "center-bcf9c0b1ca11"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "develop",
+      "area": "apertura",
+      "difficulty": 1,
+      "mode": "interactive",
+      "requires": [
+        "knight"
+      ],
+      "title": "Sviluppare i pezzi minori",
+      "explanation": "Cavalli e alfieri acquistano opzioni quando lasciano la traversa iniziale.",
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "exercises": [
+        "develop-cead0f146be0",
+        "develop-45afe2a667ce",
+        "develop-21768d379d81",
+        "develop-12192a2467ef",
+        "develop-b3e1ee96396c"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "king-safe",
+      "area": "apertura",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "castle"
+      ],
+      "title": "Mettere il re al riparo",
+      "explanation": "Controllare quante case attorno al re sono attaccate aiuta a confrontare due rifugi. Il conteggio è un criterio locale.",
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "exercises": [
+        "king-safe-09828f34fb18",
+        "king-safe-b4f5511fa36a",
+        "king-safe-1b1c1747beb4",
+        "king-safe-768cb392be7f",
+        "king-safe-8dcc80e7fbb9"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "coordinate",
+      "area": "apertura",
+      "difficulty": 2,
+      "mode": "interactive",
+      "requires": [
+        "develop"
+      ],
+      "title": "Sviluppo con sostegno",
+      "explanation": "Un pezzo sviluppato e geometricamente protetto può avere una casa più stabile.",
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "exercises": [
+        "coordinate-4e7d097dd1f5",
+        "coordinate-0d213bef383d",
+        "coordinate-c4b9892cb01d",
+        "coordinate-65d11e815adc",
+        "coordinate-7b3801221254"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "loose",
+      "area": "tattica",
+      "difficulty": 1,
+      "mode": "comparative",
+      "requires": [
+        "capture"
+      ],
+      "title": "Riconoscere un pezzo indifeso",
+      "explanation": "Cerca bersagli senza difesa geometrica. Valuta comunque il seguito prima di concludere che la cattura sia vantaggiosa.",
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "exercises": [
+        "loose-2246480e37a7",
+        "loose-c11cc99f8794",
+        "loose-1705cb94d807",
+        "loose-447ad272b3e9",
+        "loose-c73e0b7b4fb9"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "fork",
+      "area": "tattica",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "knight"
+      ],
+      "title": "Forchetta di cavallo",
+      "explanation": "Un cavallo può attaccare due bersagli nello stesso tempo. Il risultato verificato qui è geometrico.",
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "exercises": [
+        "fork-3d423af8622a",
+        "fork-a5073438ce35",
+        "fork-807227b35b75",
+        "fork-174f04ad7f74",
+        "fork-b455ac104cec"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "pin",
+      "area": "tattica",
+      "difficulty": 2,
+      "mode": "interactive",
+      "requires": [
+        "check"
+      ],
+      "title": "Creare un’inchiodatura assoluta",
+      "explanation": "Una torre, un alfiere o una donna possono impedire a un pezzo di lasciare la linea verso il re.",
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "exercises": [
+        "pin-dc7b6edd072e",
+        "pin-d23e6e59418d",
+        "pin-8bfc774af73f",
+        "pin-a352cc24b6ee",
+        "pin-fba0ee70001c"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "discovered",
+      "area": "tattica",
+      "difficulty": 3,
+      "mode": "comparative",
+      "requires": [
+        "check"
+      ],
+      "title": "Scacco scoperto",
+      "explanation": "Sposta il pezzo che ostruisce la linea affinché sia un altro pezzo a dare scacco.",
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "exercises": [
+        "discovered-a79d28b5d046",
+        "discovered-6efb31b1eef4",
+        "discovered-b0f3a2bddbca",
+        "discovered-4ba70b749888",
+        "discovered-d3b116317de8"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "mate",
+      "area": "tattica",
+      "difficulty": 1,
+      "mode": "interactive",
+      "requires": [
+        "check"
+      ],
+      "title": "Matto in una mossa",
+      "explanation": "Il re sotto scacco non ha mosse legali, comprese catture e parate.",
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "exercises": [
+        "mate-b16b3b322f6b",
+        "mate-9dba97722c65",
+        "mate-7934e1cde56f",
+        "mate-ce1554b14a34",
+        "mate-421cad3da64d"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "exchange",
+      "area": "tattica",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "material"
+      ],
+      "title": "Recuperare materiale",
+      "explanation": "Verifica anche la ricattura legale immediata più costosa. L’orizzonte dell’esercizio si ferma alla risposta.",
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "exercises": [
+        "exchange-5791c45da3df",
+        "exchange-777b0d19a62d",
+        "exchange-921b9450965b",
+        "exchange-3d9280a42c36",
+        "exchange-e72bb106be95"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "activity",
+      "area": "strategia",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "rook"
+      ],
+      "title": "Attività della torre",
+      "explanation": "La mobilità legale misura le destinazioni disponibili in una posizione. Da sola non decide il valore della mossa.",
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "exercises": [
+        "activity-35f873c10493",
+        "activity-2f98c0a8c8b8",
+        "activity-15c01ed9099c",
+        "activity-f5908deecf81",
+        "activity-22f9b41c3b2f"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "open-file",
+      "area": "strategia",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "rook"
+      ],
+      "title": "Torre su colonna aperta",
+      "explanation": "Su una colonna senza pedoni la torre può agire a distanza, se le altre case lo consentono.",
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "exercises": [
+        "open-file-3566565c0890",
+        "open-file-ec8363b1bcc6",
+        "open-file-67805fede596",
+        "open-file-874a29498772",
+        "open-file-c64f9ec675b8"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "passed",
+      "area": "strategia",
+      "difficulty": 2,
+      "mode": "interactive",
+      "requires": [
+        "promote"
+      ],
+      "title": "Far avanzare un pedone passato",
+      "explanation": "Un pedone è passato se non ha pedoni avversari davanti a sé sulle tre colonne pertinenti.",
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "exercises": [
+        "passed-cba4b74527a3",
+        "passed-aecbbb05569b",
+        "passed-5d9a71fd42a4",
+        "passed-04032589d283",
+        "passed-0fad3d9fe126"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "king-end",
+      "area": "finali",
+      "difficulty": 1,
+      "mode": "guided",
+      "requires": [
+        "check"
+      ],
+      "title": "Il re nel finale di pedoni",
+      "explanation": "Nel finale il re può avvicinarsi ai pedoni avversari se le case di arrivo sono legali.",
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "exercises": [
+        "king-end-3320205599c4",
+        "king-end-a4cb216de4ca",
+        "king-end-767969509451",
+        "king-end-6afc2cd5894a",
+        "king-end-8e2e7db5f546"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "survive",
+      "area": "finali",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "promote"
+      ],
+      "title": "Prevenire la promozione",
+      "explanation": "Controlla tutte le risposte legali con promozione, incluse le sottopromozioni.",
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "exercises": [
+        "survive-6fab1175bfed",
+        "survive-7ff3e7180a7b",
+        "survive-f37c5f3ee70e",
+        "survive-fba3d8a40b98",
+        "survive-164d234f227e"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "mate-two",
+      "area": "calcolo",
+      "difficulty": 3,
+      "mode": "comparative",
+      "requires": [
+        "mate"
+      ],
+      "title": "Matto forzato in due",
+      "explanation": "Prima di scegliere la mossa iniziale, considera ogni risposta legale dell’avversario.",
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "exercises": [
+        "mate-two-c5d11cfa7b98",
+        "mate-two-c12e618a2ecb",
+        "mate-two-56fd48e3456d",
+        "mate-two-88c6d2e99126",
+        "mate-two-0d3bae2ae132"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "protect",
+      "area": "prevenzione",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "capture"
+      ],
+      "title": "Difendere un pezzo in presa",
+      "explanation": "Sposta o difendi il bersaglio. In questa prova conta se alla risposta è ancora catturabile legalmente.",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo.",
+      "exercises": [
+        "protect-25f8e1404181",
+        "protect-f4a7dda58f81",
+        "protect-dab1e8ef19bc",
+        "protect-ec70cdc4e14e",
+        "protect-2e7c8b436927"
+      ],
+      "status": "available"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "knight-d046cea66120",
+      "concept": "knight",
+      "root": "rnbqkbnr/1ppppppp/8/p7/7P/5N2/PPPPPPP1/RNBQKB1R b KQkq - 1 2",
+      "history": [],
+      "goal": "knight",
+      "target": null,
+      "prompt": "Muovi legalmente un cavallo.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {},
+        "g8f6": {},
+        "g8h6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "knight-da8d5b36a8aa",
+      "concept": "knight",
+      "root": "rnbqkb1r/1ppppppp/5n2/p7/7P/5N2/PPPPPPP1/RNBQKB1R w KQkq - 2 3",
+      "history": [],
+      "goal": "knight",
+      "target": null,
+      "prompt": "Muovi legalmente un cavallo.",
+      "proof": {
+        "b1a3": {},
+        "b1c3": {},
+        "f3d4": {},
+        "f3e5": {},
+        "f3g1": {},
+        "f3g5": {},
+        "f3h2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "knight-4fcad73451ec",
+      "concept": "knight",
+      "root": "rnbqkb1r/1ppppppp/5n2/p7/7P/2P2N2/PP1PPPP1/RNBQKB1R b KQkq - 0 3",
+      "history": [],
+      "goal": "knight",
+      "target": null,
+      "prompt": "Muovi legalmente un cavallo.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {},
+        "f6d5": {},
+        "f6e4": {},
+        "f6g4": {},
+        "f6g8": {},
+        "f6h5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "knight-730be8171a30",
+      "concept": "knight",
+      "root": "rnbqkb1r/1pppppp1/5n1p/p7/7P/2P2N2/PP1PPPP1/RNBQKB1R w KQkq - 0 4",
+      "history": [],
+      "goal": "knight",
+      "target": null,
+      "prompt": "Muovi legalmente un cavallo.",
+      "proof": {
+        "b1a3": {},
+        "f3d4": {},
+        "f3e5": {},
+        "f3g1": {},
+        "f3g5": {},
+        "f3h2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "knight-d3f09a0285a7",
+      "concept": "knight",
+      "root": "rnbqkb1r/1pppppp1/5n1p/p7/7P/N1P2N2/PP1PPPP1/R1BQKB1R b KQkq - 1 4",
+      "history": [],
+      "goal": "knight",
+      "target": null,
+      "prompt": "Muovi legalmente un cavallo.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {},
+        "f6d5": {},
+        "f6e4": {},
+        "f6g4": {},
+        "f6g8": {},
+        "f6h5": {},
+        "f6h7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "bishop-08a9e9cc93d2",
+      "concept": "bishop",
+      "root": "rnbqkb1r/1pp1ppp1/5n2/p2pN2p/2N4P/2P5/PP1PPPP1/R1BQKB1R b KQkq - 1 6",
+      "history": [],
+      "goal": "bishop",
+      "target": null,
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "proof": {
+        "c8d7": {},
+        "c8e6": {},
+        "c8f5": {},
+        "c8g4": {},
+        "c8h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "bishop-168c56023f0e",
+      "concept": "bishop",
+      "root": "rnbqkb1r/1p2ppp1/5n2/p1ppN2p/2N4P/2P4R/PP1PPPP1/R1BQKB2 b Qkq - 1 7",
+      "history": [],
+      "goal": "bishop",
+      "target": null,
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "proof": {
+        "c8d7": {},
+        "c8e6": {},
+        "c8f5": {},
+        "c8g4": {},
+        "c8h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "bishop-806521543880",
+      "concept": "bishop",
+      "root": "rnbqkb1r/1p2ppp1/8/p1ppN2p/2N2PnP/2P4R/PP1PP1P1/R1BQKB2 b Qkq f3 0 8",
+      "history": [],
+      "goal": "bishop",
+      "target": null,
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "proof": {
+        "c8d7": {},
+        "c8e6": {},
+        "c8f5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "bishop-c135d82f905c",
+      "concept": "bishop",
+      "root": "rnbqkb1r/1p2ppp1/7n/p1pp3p/2N2PNP/2P4R/PP1PP1P1/R1BQKB2 b Qkq - 2 9",
+      "history": [],
+      "goal": "bishop",
+      "target": null,
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "proof": {
+        "c8d7": {},
+        "c8e6": {},
+        "c8f5": {},
+        "c8g4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "bishop-f3db547d917d",
+      "concept": "bishop",
+      "root": "rn1qkb1r/1p2ppp1/7n/p1pp3p/2N2PbP/2P1P2R/PP1P2P1/R1BQKB2 b Qkq - 0 10",
+      "history": [],
+      "goal": "bishop",
+      "target": null,
+      "prompt": "Muovi legalmente un alfiere lungo una diagonale.",
+      "proof": {
+        "g4c8": {},
+        "g4d1": {},
+        "g4d7": {},
+        "g4e2": {},
+        "g4e6": {},
+        "g4f3": {},
+        "g4f5": {},
+        "g4h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "rook-dc0a31434990",
+      "concept": "rook",
+      "root": "rnbqkb1r/1pppppp1/5n2/p6p/7P/N1P2N2/PP1PPPP1/R1BQKB1R w KQkq - 0 5",
+      "history": [],
+      "goal": "rook",
+      "target": null,
+      "prompt": "Muovi legalmente una torre.",
+      "proof": {
+        "a1b1": {},
+        "h1g1": {},
+        "h1h2": {},
+        "h1h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "rook-7248f86f23d8",
+      "concept": "rook",
+      "root": "rnbqkb1r/1pppppp1/5n2/p6p/2N4P/2P2N2/PP1PPPP1/R1BQKB1R b KQkq - 1 5",
+      "history": [],
+      "goal": "rook",
+      "target": null,
+      "prompt": "Muovi legalmente una torre.",
+      "proof": {
+        "a8a6": {},
+        "a8a7": {},
+        "h8g8": {},
+        "h8h6": {},
+        "h8h7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "rook-e9553b7100a8",
+      "concept": "rook",
+      "root": "rnbqkb1r/1pp1ppp1/5n2/p2p3p/2N4P/2P2N2/PP1PPPP1/R1BQKB1R w KQkq d6 0 6",
+      "history": [],
+      "goal": "rook",
+      "target": null,
+      "prompt": "Muovi legalmente una torre.",
+      "proof": {
+        "a1b1": {},
+        "h1g1": {},
+        "h1h2": {},
+        "h1h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "rook-832d58e245ad",
+      "concept": "rook",
+      "root": "rnbqkb1r/1p2ppp1/5n2/p1ppN2p/2N4P/2P5/PP1PPPP1/R1BQKB1R w KQkq c6 0 7",
+      "history": [],
+      "goal": "rook",
+      "target": null,
+      "prompt": "Muovi legalmente una torre.",
+      "proof": {
+        "a1b1": {},
+        "h1g1": {},
+        "h1h2": {},
+        "h1h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "rook-346d2fcb6a5e",
+      "concept": "rook",
+      "root": "rnbqkb1r/1p2ppp1/8/p1ppN2p/2N3nP/2P4R/PP1PPPP1/R1BQKB2 w Qkq - 2 8",
+      "history": [],
+      "goal": "rook",
+      "target": null,
+      "prompt": "Muovi legalmente una torre.",
+      "proof": {
+        "a1b1": {},
+        "h3d3": {},
+        "h3e3": {},
+        "h3f3": {},
+        "h3g3": {},
+        "h3h1": {},
+        "h3h2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "queen-89f7d88084a9",
+      "concept": "queen",
+      "root": "rnbqkb1r/1p2ppp1/7n/p1ppN2p/2N2P1P/2P4R/PP1PP1P1/R1BQKB2 w Qkq - 1 9",
+      "history": [],
+      "goal": "queen",
+      "target": null,
+      "prompt": "Muovi legalmente una donna.",
+      "proof": {
+        "d1a4": {},
+        "d1b3": {},
+        "d1c2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "queen-2c68e7d53a46",
+      "concept": "queen",
+      "root": "rn1qkb1r/1p2ppp1/7n/p1pp3p/2N2PbP/2P4R/PP1PP1P1/R1BQKB2 w Qkq - 0 10",
+      "history": [],
+      "goal": "queen",
+      "target": null,
+      "prompt": "Muovi legalmente una donna.",
+      "proof": {
+        "d1a4": {},
+        "d1b3": {},
+        "d1c2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "queen-4694c77cb9a9",
+      "concept": "queen",
+      "root": "rn1qkb1r/1p2p1p1/7n/p1pp1p1p/2N2PbP/2P1P2R/PP1P2P1/R1BQKB2 w Qkq f6 0 11",
+      "history": [],
+      "goal": "queen",
+      "target": null,
+      "prompt": "Muovi legalmente una donna.",
+      "proof": {
+        "d1a4": {},
+        "d1b3": {},
+        "d1c2": {},
+        "d1e2": {},
+        "d1f3": {},
+        "d1g4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "queen-c0e25307d61a",
+      "concept": "queen",
+      "root": "rn1qkb1r/1p2p1p1/7n/p1pp1p1p/2N2PQP/2P1P2R/PP1P2P1/R1B1KB2 b Qkq - 0 11",
+      "history": [],
+      "goal": "queen",
+      "target": null,
+      "prompt": "Muovi legalmente una donna.",
+      "proof": {
+        "d8b6": {},
+        "d8c7": {},
+        "d8c8": {},
+        "d8d6": {},
+        "d8d7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "queen-9a4a0340ee30",
+      "concept": "queen",
+      "root": "rn1qkb1r/1p2p1p1/7n/p1pp1p2/2N2PpP/2P1P1R1/PP1P2P1/R1B1KB2 b Qkq - 1 12",
+      "history": [],
+      "goal": "queen",
+      "target": null,
+      "prompt": "Muovi legalmente una donna.",
+      "proof": {
+        "d8b6": {},
+        "d8c7": {},
+        "d8c8": {},
+        "d8d6": {},
+        "d8d7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "capture-eafe5134fff9",
+      "concept": "capture",
+      "root": "rn1qkb1r/1p2p1p1/7n/p1pp1p2/2N2PpP/2P1P2R/PP1P2P1/R1B1KB2 w Qkq - 0 12",
+      "history": [],
+      "goal": "capture",
+      "target": null,
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "proof": {
+        "c4a5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "capture-c56468ccef2a",
+      "concept": "capture",
+      "root": "rn1qkb1r/1p4p1/4p2n/p1pp1p2/2N2PpP/2P1P1R1/PP1P2P1/R1B1KB2 w Qkq - 0 13",
+      "history": [],
+      "goal": "capture",
+      "target": null,
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "proof": {
+        "c4a5": {},
+        "g3g4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "capture-17baf8e740be",
+      "concept": "capture",
+      "root": "rn1qkb1r/1p4p1/4p2n/p1pp1p2/2N2PpP/2P1P1R1/PP1PB1P1/R1B1K3 b Qkq - 1 13",
+      "history": [],
+      "goal": "capture",
+      "target": null,
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "proof": {
+        "d5c4": {},
+        "d8h4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "capture-635b24b835f3",
+      "concept": "capture",
+      "root": "rn2kb1r/1p4p1/1q2p2n/p1pp1p2/2N2PpP/2P1P1R1/PP1PB1P1/R1B1K3 w Qkq - 2 14",
+      "history": [],
+      "goal": "capture",
+      "target": null,
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "proof": {
+        "c4a5": {},
+        "c4b6": {},
+        "e2g4": {},
+        "g3g4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "capture-cfc429695b1c",
+      "concept": "capture",
+      "root": "rn2kb1r/1p4p1/1q2p2n/p1pp1p2/2N2PpP/2P1P1R1/PP1PB1P1/1RB1K3 b kq - 3 14",
+      "history": [],
+      "goal": "capture",
+      "target": null,
+      "prompt": "Cattura legalmente un pezzo avversario.",
+      "proof": {
+        "b6b2": {},
+        "d5c4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "check-d4cc352e1e95",
+      "concept": "check",
+      "root": "rn2kb1r/1p4p1/1q2p2n/p1p2p2/2Np1PpP/2P1P1R1/PP1PB1P1/1RB1K3 w kq - 0 15",
+      "history": [],
+      "goal": "check",
+      "target": null,
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "proof": {
+        "c4d6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "check-1955d49e8240",
+      "concept": "check",
+      "root": "rn1k3r/1p2b1p1/2q1p2n/p1p2pRB/2Np1P1P/2P1P1P1/PP1P4/1RB1K3 b - - 2 18",
+      "history": [],
+      "goal": "check",
+      "target": null,
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "proof": {
+        "c6h1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "check-f49492d99227",
+      "concept": "check",
+      "root": "r2k3r/1p2b1p1/n1q1p2n/p1p2p1B/2Np1PRP/2P1P1P1/PP1P4/1RB1K3 b - - 4 19",
+      "history": [],
+      "goal": "check",
+      "target": null,
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "proof": {
+        "c6h1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "check-ef9c5faced0b",
+      "concept": "check",
+      "root": "r2kB2r/1p2b1p1/n1q1p2n/p1p2p2/2N2PRP/2p1P1P1/PP1P4/1RB1K3 b - - 1 20",
+      "history": [],
+      "goal": "check",
+      "target": null,
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "proof": {
+        "c3d2": {},
+        "c6h1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "check-97d2394feb8b",
+      "concept": "check",
+      "root": "r1k1B2r/1p2b1p1/n1q1p2n/p1p2p2/2N2PRP/2p1P1P1/PP1P4/1RB1K3 w - - 2 21",
+      "history": [],
+      "goal": "check",
+      "target": null,
+      "prompt": "Gioca una mossa legale che dia scacco.",
+      "proof": {
+        "c4b6": {},
+        "c4d6": {},
+        "e8d7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "escape-1b3ec2e2969b",
+      "concept": "escape",
+      "root": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/2p1q1P1/1PN5/1RB1K3 w - - 0 27",
+      "history": [],
+      "goal": "escape",
+      "target": null,
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "proof": {
+        "e1d1": {},
+        "e1f1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "escape-1d222c9540f8",
+      "concept": "escape",
+      "root": "rnbqk1nr/pppp3p/4pp2/6p1/1b1P1P2/6P1/P1P1P2P/RNBQKBNR w KQkq - 0 5",
+      "history": [],
+      "goal": "escape",
+      "target": null,
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "proof": {
+        "e1f2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "escape-e8640af923d4",
+      "concept": "escape",
+      "root": "rnbqk1nr/1Rpp4/4p3/p5pp/1b1PN3/P5PN/2P1P2P/2BQKB1R w Kkq - 1 12",
+      "history": [],
+      "goal": "escape",
+      "target": null,
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "proof": {
+        "e1f2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "escape-af99694eb624",
+      "concept": "escape",
+      "root": "1Rb2qn1/rQ2k3/2p1p2B/p1N5/P1pPP2p/7N/7P/4KB1R b K - 1 23",
+      "history": [],
+      "goal": "escape",
+      "target": null,
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "proof": {
+        "e7d6": {},
+        "e7d8": {},
+        "e7e8": {},
+        "e7f6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "escape-064a0d84c74a",
+      "concept": "escape",
+      "root": "2b2qn1/1R2k3/2p1p2B/p1N5/P1pPP2p/7N/7P/4KB1R b K - 0 24",
+      "history": [],
+      "goal": "escape",
+      "target": null,
+      "prompt": "Sposta il re per uscire dallo scacco.",
+      "proof": {
+        "e7d6": {},
+        "e7d8": {},
+        "e7e8": {},
+        "e7f6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "castle-6cee46d16de8",
+      "concept": "castle",
+      "root": "r1b1kb1r/ppppqp2/2n5/4Pnpp/NP2P1P1/7P/P1P1NPB1/R1BQK2R w KQkq - 4 12",
+      "history": [],
+      "goal": "castle",
+      "target": null,
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "proof": {
+        "e1g1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "castle-a6465cdaa4f4",
+      "concept": "castle",
+      "root": "r1b1kb1r/ppppqp2/8/4nnpp/NP2PBP1/7P/P1P1NPB1/R2QK2R w KQkq - 0 13",
+      "history": [],
+      "goal": "castle",
+      "target": null,
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "proof": {
+        "e1g1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "castle-c8b0c098fac5",
+      "concept": "castle",
+      "root": "r1b1kb1r/ppppq3/5p2/4nnBp/NP2P1P1/7P/P1P1NPB1/R2QK2R w KQkq - 0 14",
+      "history": [],
+      "goal": "castle",
+      "target": null,
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "proof": {
+        "e1g1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "castle-77f55a8ed03d",
+      "concept": "castle",
+      "root": "2b2q2/1R2n3/2p1pk1B/p1N5/P1pPP2p/3B3N/7P/4K2R w K - 3 26",
+      "history": [],
+      "goal": "castle",
+      "target": null,
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "proof": {
+        "e1g1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "castle-ae541090eeed",
+      "concept": "castle",
+      "root": "2b2q2/8/2p1pk1B/p1Nn4/P1pPP2p/3B3N/7P/1R2K2R w K - 5 27",
+      "history": [],
+      "goal": "castle",
+      "target": null,
+      "prompt": "Esegui un arrocco legale, su uno dei due lati se entrambi disponibili.",
+      "proof": {
+        "e1g1": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "enpassant-147cadfeff3d",
+      "concept": "enpassant",
+      "root": "r1bqkbnr/pppn1pp1/8/3ppP1p/4P3/7N/PPPP2PP/RNBQKB1R w KQkq e6 0 5",
+      "history": [],
+      "goal": "enpassant",
+      "target": null,
+      "prompt": "Cattura en passant.",
+      "proof": {
+        "f5e6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "enpassant-a378965c5d5c",
+      "concept": "enpassant",
+      "root": "r1bqkb2/2pppp1Q/8/pP4p1/nn6/5P1P/3PPK2/1NB2BNR w q a6 0 21",
+      "history": [],
+      "goal": "enpassant",
+      "target": null,
+      "prompt": "Cattura en passant.",
+      "proof": {
+        "b5a6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "enpassant-bf9e6452ffe4",
+      "concept": "enpassant",
+      "root": "r1bqkbQ1/3ppp2/8/pPp3p1/nn6/5P1P/3PPK2/1NB2BNR w q c6 0 22",
+      "history": [],
+      "goal": "enpassant",
+      "target": null,
+      "prompt": "Cattura en passant.",
+      "proof": {
+        "b5c6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "enpassant-1cb6e691b0ab",
+      "concept": "enpassant",
+      "root": "r2q1b2/3ppk2/P7/p5p1/n1pP4/N3PPKP/8/2n2BNR b - d3 0 27",
+      "history": [],
+      "goal": "enpassant",
+      "target": null,
+      "prompt": "Cattura en passant.",
+      "proof": {
+        "c4d3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "enpassant-718eb07db7e7",
+      "concept": "enpassant",
+      "root": "rnbqkbnr/ppppppp1/8/8/P5Pp/8/1PPPPP1P/RNBQKBNR b KQkq g3 0 4",
+      "history": [],
+      "goal": "enpassant",
+      "target": null,
+      "prompt": "Cattura en passant.",
+      "proof": {
+        "h4g3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "promote-f6f427cd350e",
+      "concept": "promote",
+      "root": "r7/k7/8/8/3R4/2K5/6p1/8 b - - 0 1",
+      "history": [],
+      "goal": "promote",
+      "target": null,
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "proof": {
+        "g2g1b": {},
+        "g2g1n": {},
+        "g2g1q": {},
+        "g2g1r": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "promote-640fae248ea4",
+      "concept": "promote",
+      "root": "2Q5/7P/3K4/8/5k1r/6p1/8/8 w - - 0 1",
+      "history": [],
+      "goal": "promote",
+      "target": null,
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "proof": {
+        "h7h8b": {},
+        "h7h8n": {},
+        "h7h8q": {},
+        "h7h8r": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "promote-ccaa6be39475",
+      "concept": "promote",
+      "root": "3R4/r5P1/8/8/8/pk6/3K4/8 w - - 0 1",
+      "history": [],
+      "goal": "promote",
+      "target": null,
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "proof": {
+        "g7g8b": {},
+        "g7g8n": {},
+        "g7g8q": {},
+        "g7g8r": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "promote-9f2b83871c6b",
+      "concept": "promote",
+      "root": "4r3/P1k2K2/6R1/8/8/8/4p3/8 b - - 0 1",
+      "history": [],
+      "goal": "promote",
+      "target": null,
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "proof": {
+        "e2e1b": {},
+        "e2e1n": {},
+        "e2e1q": {},
+        "e2e1r": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "promote-8e60dff187b3",
+      "concept": "promote",
+      "root": "3k4/5P2/Q7/K7/8/4p3/8/4r3 w - - 0 1",
+      "history": [],
+      "goal": "promote",
+      "target": null,
+      "prompt": "Promuovi legalmente un pedone a un pezzo a scelta.",
+      "proof": {
+        "f7f8b": {},
+        "f7f8n": {},
+        "f7f8q": {},
+        "f7f8r": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "draw-d98ebc2bd425",
+      "concept": "draw",
+      "root": "8/7K/8/8/8/8/3Q4/k7 w - - 0 1",
+      "history": [],
+      "goal": "draw",
+      "target": null,
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "proof": {
+        "d2c2": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "draw-ee32a56458ca",
+      "concept": "draw",
+      "root": "7k/1K6/8/8/8/8/Q7/8 w - - 0 1",
+      "history": [],
+      "goal": "draw",
+      "target": null,
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "proof": {
+        "a2f7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "draw-218467973e4c",
+      "concept": "draw",
+      "root": "8/8/8/K7/8/8/3Q4/k7 w - - 0 1",
+      "history": [],
+      "goal": "draw",
+      "target": null,
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "proof": {
+        "d2c2": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "draw-6674ecffc862",
+      "concept": "draw",
+      "root": "8/5K1k/8/2Q5/8/8/8/8 w - - 0 1",
+      "history": [],
+      "goal": "draw",
+      "target": null,
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "proof": {
+        "c5f8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "draw-4f38cafc46a5",
+      "concept": "draw",
+      "root": "k7/8/8/4Q3/5K2/8/8/8 w - - 0 1",
+      "history": [],
+      "goal": "draw",
+      "target": null,
+      "prompt": "Gioca una mossa che produca immediatamente stallo.",
+      "proof": {
+        "e5c7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "material-7136d5a11391",
+      "concept": "material",
+      "root": "rn2kb1r/1p4p1/1q2p2n/p1p2p2/2Np1PRP/2P1P3/PP1PB1P1/1RB1K3 b kq - 0 15",
+      "history": [],
+      "goal": "material",
+      "target": null,
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "proof": {
+        "f5g4": {},
+        "h6g4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "material-b87fcdef9d27",
+      "concept": "material",
+      "root": "rn1k1b1r/1p4p1/1q2p2n/p1p2p2/2Np1PRP/2P1P3/PP1PB1P1/1RB1K3 w - - 1 16",
+      "history": [],
+      "goal": "material",
+      "target": null,
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "proof": {
+        "c4b6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "material-dc11babdc9fc",
+      "concept": "material",
+      "root": "rn1k1b1r/1p4p1/1q2p2n/p1p2pR1/2Np1P1P/2P1P3/PP1PB1P1/1RB1K3 b - - 2 16",
+      "history": [],
+      "goal": "material",
+      "target": null,
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "proof": {
+        "b6b2": {},
+        "d4c3": {},
+        "d4e3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "material-eb81c93dfa78",
+      "concept": "material",
+      "root": "rn1k3r/1p2b1p1/1q2p2n/p1p2pR1/2Np1P1P/2P1P3/PP1PB1P1/1RB1K3 w - - 3 17",
+      "history": [],
+      "goal": "material",
+      "target": null,
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "proof": {
+        "c4b6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "material-eee10c661edc",
+      "concept": "material",
+      "root": "rn1k3r/1p2b1p1/1q2p2n/p1p2pR1/2Np1P1P/2P1P1P1/PP1PB3/1RB1K3 b - - 0 17",
+      "history": [],
+      "goal": "material",
+      "target": null,
+      "prompt": "Scegli una cattura legale del pezzo di maggior valore immediato.",
+      "proof": {
+        "e7g5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "notation-d81d4701d21e",
+      "concept": "notation",
+      "root": "rn1k3r/1p2b1p1/2q1p2n/p1p2pR1/2Np1P1P/2P1P1P1/PP1PB3/1RB1K3 w - - 1 18",
+      "history": [],
+      "goal": "notation",
+      "target": "h4h5",
+      "prompt": "Riproduci la mossa indicata in SAN. SAN richiesta: h5.",
+      "proof": {
+        "h4h5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "notation-4bb721bf44c7",
+      "concept": "notation",
+      "root": "r2k3r/1p2b1p1/n1q1p2n/p1p2pRB/2Np1P1P/2P1P1P1/PP1P4/1RB1K3 w - - 3 19",
+      "history": [],
+      "goal": "notation",
+      "target": "h5g6",
+      "prompt": "Riproduci la mossa indicata in SAN. SAN richiesta: Bg6.",
+      "proof": {
+        "h5g6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "notation-d672ec7bbd10",
+      "concept": "notation",
+      "root": "r2k3r/1p2b1p1/n1q1p2n/p1p2p1B/2N2PRP/2p1P1P1/PP1P4/1RB1K3 w - - 0 20",
+      "history": [],
+      "goal": "notation",
+      "target": "h5g6",
+      "prompt": "Riproduci la mossa indicata in SAN. SAN richiesta: Bg6.",
+      "proof": {
+        "h5g6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "notation-ddddbadc747c",
+      "concept": "notation",
+      "root": "r1k1B2r/1p2b1p1/n1q1p2n/p1p2p2/P1N2PRP/2p1P1P1/1P1P4/1RB1K3 b - a3 0 21",
+      "history": [],
+      "goal": "notation",
+      "target": "h8h7",
+      "prompt": "Riproduci la mossa indicata in SAN. SAN richiesta: Rh7.",
+      "proof": {
+        "h8h7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "notation-4c97a2f109b0",
+      "concept": "notation",
+      "root": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/q1N2PRP/2p1P1P1/1P1P4/1RB1K3 w - - 0 22",
+      "history": [],
+      "goal": "notation",
+      "target": "h4h5",
+      "prompt": "Riproduci la mossa indicata in SAN. SAN richiesta: h5.",
+      "proof": {
+        "h4h5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "center-f9a5e50ab9c2",
+      "concept": "center",
+      "root": "rnbqkbnr/pppp1ppp/8/4p3/1P6/3P4/P1P1PPPP/RNBQKBNR b KQkq - 0 2",
+      "history": [],
+      "goal": "center",
+      "target": null,
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "proof": {
+        "d7d5": {},
+        "e5e4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "center-68215ed3affd",
+      "concept": "center",
+      "root": "rnbqkbnr/pppp1p1p/6p1/4p3/1P6/3P4/P1P1PPPP/RNBQKBNR w KQkq - 0 3",
+      "history": [],
+      "goal": "center",
+      "target": null,
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "proof": {
+        "d3d4": {},
+        "e2e4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "center-14dd72ba3441",
+      "concept": "center",
+      "root": "rnbqkbnr/pppp1p1p/6p1/4p3/1P1P4/8/P1P1PPPP/RNBQKBNR b KQkq - 0 3",
+      "history": [],
+      "goal": "center",
+      "target": null,
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "proof": {
+        "d7d5": {},
+        "e5d4": {},
+        "e5e4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "center-9b8d3bdee156",
+      "concept": "center",
+      "root": "rnbqkbnr/pppp1p2/6pp/4p3/1P1P4/8/P1P1PPPP/RNBQKBNR w KQkq - 0 4",
+      "history": [],
+      "goal": "center",
+      "target": null,
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "proof": {
+        "d4d5": {},
+        "d4e5": {},
+        "e2e4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "center-bcf9c0b1ca11",
+      "concept": "center",
+      "root": "rnbqkbnr/pppp1p2/6pp/4p3/1P1P4/2N5/P1P1PPPP/R1BQKBNR b KQkq - 1 4",
+      "history": [],
+      "goal": "center",
+      "target": null,
+      "prompt": "Porta un pedone su d4, e4, d5 o e5.",
+      "proof": {
+        "d7d5": {},
+        "e5d4": {},
+        "e5e4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "develop-cead0f146be0",
+      "concept": "develop",
+      "root": "rnbqkbnr/pppp1p2/6p1/4p2p/1P1P4/2N5/P1P1PPPP/R1BQKBNR w KQkq - 0 5",
+      "history": [],
+      "goal": "develop",
+      "target": null,
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "proof": {
+        "c1a3": {},
+        "c1b2": {},
+        "c1d2": {},
+        "c1e3": {},
+        "c1f4": {},
+        "c1g5": {},
+        "c1h6": {},
+        "g1f3": {},
+        "g1h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "develop-45afe2a667ce",
+      "concept": "develop",
+      "root": "rnbqkbnr/pppp1p2/6p1/4P2p/1P6/2N5/P1P1PPPP/R1BQKBNR b KQkq - 0 5",
+      "history": [],
+      "goal": "develop",
+      "target": null,
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {},
+        "f8b4": {},
+        "f8c5": {},
+        "f8d6": {},
+        "f8e7": {},
+        "f8g7": {},
+        "f8h6": {},
+        "g8e7": {},
+        "g8f6": {},
+        "g8h6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "develop-21768d379d81",
+      "concept": "develop",
+      "root": "rnbqkb1r/pppp1p2/6pn/4P2p/1P6/2N5/P1P1PPPP/R1BQKBNR w KQkq - 1 6",
+      "history": [],
+      "goal": "develop",
+      "target": null,
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "proof": {
+        "c1a3": {},
+        "c1b2": {},
+        "c1d2": {},
+        "c1e3": {},
+        "c1f4": {},
+        "c1g5": {},
+        "c1h6": {},
+        "g1f3": {},
+        "g1h3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "develop-12192a2467ef",
+      "concept": "develop",
+      "root": "rnbqkb1r/pppp1p2/6pn/4P2p/1P6/2N4P/P1P1PPP1/R1BQKBNR b KQkq - 0 6",
+      "history": [],
+      "goal": "develop",
+      "target": null,
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {},
+        "f8b4": {},
+        "f8c5": {},
+        "f8d6": {},
+        "f8e7": {},
+        "f8g7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "develop-b3e1ee96396c",
+      "concept": "develop",
+      "root": "rnb1kb1r/ppppqp2/6pn/4P2p/1P6/2N4P/P1P1PPP1/R1BQKBNR w KQkq - 1 7",
+      "history": [],
+      "goal": "develop",
+      "target": null,
+      "prompt": "Sviluppa legalmente un cavallo o un alfiere dalla traversa iniziale.",
+      "proof": {
+        "c1a3": {},
+        "c1b2": {},
+        "c1d2": {},
+        "c1e3": {},
+        "c1f4": {},
+        "c1g5": {},
+        "c1h6": {},
+        "g1f3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "king-safe-09828f34fb18",
+      "concept": "king-safe",
+      "root": "rnbqk1nr/pppp4/4pp2/6pp/1b1P1P2/6P1/P1PNP2P/R1BQKBNR w KQkq h6 0 6",
+      "history": [],
+      "goal": "king-safe",
+      "target": null,
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "proof": {
+        "e1f2": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "king-safe-b4f5511fa36a",
+      "concept": "king-safe",
+      "root": "r2qkb1r/p3pp1p/bpn2np1/3pP3/1p3PP1/2P2N2/P1QP2BP/RNB1K2R w KQkq - 0 12",
+      "history": [],
+      "goal": "king-safe",
+      "target": null,
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "proof": {
+        "e1d1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "king-safe-1b1c1747beb4",
+      "concept": "king-safe",
+      "root": "r2qkb1r/p3pp1p/bp3np1/n2pP3/1p3PP1/2P2N2/PQ1P2BP/RNB1K2R w KQkq - 2 13",
+      "history": [],
+      "goal": "king-safe",
+      "target": null,
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "proof": {
+        "e1d1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "king-safe-768cb392be7f",
+      "concept": "king-safe",
+      "root": "r2qkb1r/p3pp1p/bp3Pp1/3p4/1pn2PP1/2P2N2/PQ1P2BP/RNB1K2R w KQkq - 1 14",
+      "history": [],
+      "goal": "king-safe",
+      "target": null,
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "proof": {
+        "e1f1": {},
+        "e1g1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "king-safe-8dcc80e7fbb9",
+      "concept": "king-safe",
+      "root": "r2qkbnr/pbp2pp1/8/1pnppP1p/P2PP3/7N/1PPK2PP/RNBQ1B1R w kq - 1 8",
+      "history": [],
+      "goal": "king-safe",
+      "target": null,
+      "prompt": "Sposta legalmente il re riducendo il numero di case adiacenti attaccate.",
+      "proof": {
+        "d2e1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "coordinate-4e7d097dd1f5",
+      "concept": "coordinate",
+      "root": "rnb1kb1r/ppppqp2/6pn/4P2p/1P2P3/2N4P/P1P2PP1/R1BQKBNR b KQkq e3 0 7",
+      "history": [],
+      "goal": "coordinate",
+      "target": null,
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "proof": {
+        "b8a6": {},
+        "b8c6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "coordinate-0d213bef383d",
+      "concept": "coordinate",
+      "root": "r1b1kb1r/ppppqp2/2n3pn/4P2p/1P2P3/2N4P/P1P2PP1/R1BQKBNR w KQkq - 1 8",
+      "history": [],
+      "goal": "coordinate",
+      "target": null,
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "proof": {
+        "c1d2": {},
+        "c1e3": {},
+        "f1b5": {},
+        "f1d3": {},
+        "f1e2": {},
+        "g1e2": {},
+        "g1f3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "coordinate-c4b9892cb01d",
+      "concept": "coordinate",
+      "root": "r1b1kbnr/ppppqp2/2n3p1/4P2p/1P2P1P1/2N4P/P1P2P2/R1BQKBNR w KQkq - 1 9",
+      "history": [],
+      "goal": "coordinate",
+      "target": null,
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "proof": {
+        "c1d2": {},
+        "c1e3": {},
+        "f1b5": {},
+        "f1d3": {},
+        "f1e2": {},
+        "g1e2": {},
+        "g1f3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "coordinate-65d11e815adc",
+      "concept": "coordinate",
+      "root": "r1b1kbnr/ppppqp2/2n3p1/4P2p/1P2P1P1/2N4P/P1P1NP2/R1BQKB1R b KQkq - 2 9",
+      "history": [],
+      "goal": "coordinate",
+      "target": null,
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "proof": {
+        "f8h6": {},
+        "g8f6": {},
+        "g8h6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "coordinate-7b3801221254",
+      "concept": "coordinate",
+      "root": "r1b1kbnr/ppppqp2/2n5/4P1pp/1P2P1P1/2N4P/P1P1NP2/R1BQKB1R w KQkq - 0 10",
+      "history": [],
+      "goal": "coordinate",
+      "target": null,
+      "prompt": "Sviluppa un cavallo o un alfiere su una casa difesa da un pezzo amico.",
+      "proof": {
+        "c1d2": {},
+        "c1e3": {},
+        "c1f4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "loose-2246480e37a7",
+      "concept": "loose",
+      "root": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/q4PRP/N1p1P1P1/1P1P4/1RB1K3 b - - 1 22",
+      "history": [],
+      "goal": "loose",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "proof": {
+        "a4e8": {},
+        "f5g4": {},
+        "h6g4": {},
+        "h8e8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "loose-c11cc99f8794",
+      "concept": "loose",
+      "root": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/3q1PRP/N1pPP1P1/1P6/1RB1K3 b - - 0 23",
+      "history": [],
+      "goal": "loose",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "proof": {
+        "f5g4": {},
+        "h6g4": {},
+        "h8e8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "loose-1705cb94d807",
+      "concept": "loose",
+      "root": "r1k1B2r/1p2b1R1/n3p2n/p1p2p2/5P1P/N1pqP1P1/1P6/1RB1K3 b - - 0 24",
+      "history": [],
+      "goal": "loose",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "proof": {
+        "h8e8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "loose-447ad272b3e9",
+      "concept": "loose",
+      "root": "2k1B2r/rp2b1R1/n3p2n/p1p2p2/5P1P/N1pqP1P1/1P6/1RB1K3 w - - 1 25",
+      "history": [],
+      "goal": "loose",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "proof": {
+        "g7e7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "loose-c73e0b7b4fb9",
+      "concept": "loose",
+      "root": "2k1B1Rr/rp2b3/n3p2n/p1p2p2/5P1P/N1pqP1P1/1P6/1RB1K3 b - - 2 25",
+      "history": [],
+      "goal": "loose",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti che non sia difeso geometricamente.",
+      "proof": {
+        "h6g8": {},
+        "h8g8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "fork-3d423af8622a",
+      "concept": "fork",
+      "root": "r1b1kb1r/ppppqp2/2n4n/4P1pp/NP2P1P1/7P/P1P1NP2/R1BQKB1R w KQkq - 2 11",
+      "history": [],
+      "goal": "fork",
+      "target": null,
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "proof": {
+        "a4b6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "fork-a5073438ce35",
+      "concept": "fork",
+      "root": "r1b1kb1r/ppppqp2/2n5/4Pnpp/NP2PBP1/7P/P1P1NPB1/R2QK2R b KQkq - 5 12",
+      "history": [],
+      "goal": "fork",
+      "target": null,
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "proof": {
+        "f5e3": {},
+        "f5g3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "fork-807227b35b75",
+      "concept": "fork",
+      "root": "r1b1kb1r/ppppqp2/8/4nnBp/NP2P1P1/7P/P1P1NPB1/R2QK2R b KQkq - 0 13",
+      "history": [],
+      "goal": "fork",
+      "target": null,
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "proof": {
+        "e5f3": {},
+        "f5e3": {},
+        "f5g3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "fork-174f04ad7f74",
+      "concept": "fork",
+      "root": "r1b1kb1r/ppppq3/5p2/4nnBp/NP2P1P1/7P/P1P1NPB1/R2Q1RK1 b kq - 1 14",
+      "history": [],
+      "goal": "fork",
+      "target": null,
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "proof": {
+        "e5f3": {},
+        "f5e3": {},
+        "f5g3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "fork-b455ac104cec",
+      "concept": "fork",
+      "root": "r1b1kb1r/ppppq3/5p2/5nBp/NP2P1n1/7P/P1P1NPB1/R2Q1RK1 w kq - 0 15",
+      "history": [],
+      "goal": "fork",
+      "target": null,
+      "prompt": "Crea con un cavallo due attacchi contemporanei a pezzi avversari di almeno tre punti o al re.",
+      "proof": {
+        "a4b6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "pin-dc7b6edd072e",
+      "concept": "pin",
+      "root": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/2pqP1P1/1PN5/1RB1K3 b - - 4 26",
+      "history": [],
+      "goal": "pin",
+      "target": null,
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "proof": {
+        "d3e4": {},
+        "e7h4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "pin-d23e6e59418d",
+      "concept": "pin",
+      "root": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/2p1N1P1/1P6/1RB1K3 b - - 0 27",
+      "history": [],
+      "goal": "pin",
+      "target": null,
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "proof": {
+        "e7h4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "pin-8bfc774af73f",
+      "concept": "pin",
+      "root": "r1b1kb1r/ppppqp2/2n3pn/4P2p/1P2P1P1/2N4P/P1P2P2/R1BQKBNR b KQkq g3 0 8",
+      "history": [],
+      "goal": "pin",
+      "target": null,
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "proof": {
+        "e7b4": {},
+        "e7e5": {},
+        "e7h4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "pin-a352cc24b6ee",
+      "concept": "pin",
+      "root": "r1b1kb1r/ppppq3/2N2p2/6Bp/NP2P1nn/7P/P1P2PB1/R2Q1RK1 b kq - 3 16",
+      "history": [],
+      "goal": "pin",
+      "target": null,
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "proof": {
+        "e7c5": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "pin-fba0ee70001c",
+      "concept": "pin",
+      "root": "r1b1kb1r/pppp4/2Nq1p2/6Bp/NP2P1nn/P6P/2P2PB1/R2Q1RK1 b kq - 0 17",
+      "history": [],
+      "goal": "pin",
+      "target": null,
+      "prompt": "Crea almeno una nuova inchiodatura assoluta su un pezzo avversario.",
+      "proof": {
+        "d6c5": {},
+        "d6d1": {},
+        "d6d4": {},
+        "d6g3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "discovered-a79d28b5d046",
+      "concept": "discovered",
+      "root": "3kB1Rr/rp2b3/n3p2n/p1p2p2/5P1P/N1pqP1P1/1P6/1RB1K3 w - - 3 26",
+      "history": [],
+      "goal": "discovered",
+      "target": null,
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "proof": {
+        "e8a4": {},
+        "e8b5": {},
+        "e8c6": {},
+        "e8d7": {},
+        "e8f7": {},
+        "e8g6": {},
+        "e8h5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "discovered-6efb31b1eef4",
+      "concept": "discovered",
+      "root": "2bbn1nr/1pqp4/r1p1pk1p/6p1/1PPPp1P1/4Q2N/PB3P1P/RNR3K1 w - - 4 19",
+      "history": [],
+      "goal": "discovered",
+      "target": null,
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "proof": {
+        "d4d5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "discovered-b0f3a2bddbca",
+      "concept": "discovered",
+      "root": "2bbn1nr/1p1p4/rqp1pk1p/6p1/1PPPp1P1/N3Q2N/PB3P1P/R1R3K1 w - - 6 20",
+      "history": [],
+      "goal": "discovered",
+      "target": null,
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "proof": {
+        "d4d5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "discovered-4ba70b749888",
+      "concept": "discovered",
+      "root": "r1bbn1nr/1p1p4/1qp1pk1p/6p1/1PPPp1P1/N6N/PB2QP1P/R1R3K1 w - - 8 21",
+      "history": [],
+      "goal": "discovered",
+      "target": null,
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "proof": {
+        "d4d5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "discovered-d3b116317de8",
+      "concept": "discovered",
+      "root": "r1bbn1nr/1p1p4/q1p1pk1p/6p1/1PPPp1P1/N6N/PB3P1P/R1RQ2K1 w - - 10 22",
+      "history": [],
+      "goal": "discovered",
+      "target": null,
+      "prompt": "Dai scacco con un pezzo diverso da quello mosso.",
+      "proof": {
+        "d4d5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "mate-b16b3b322f6b",
+      "concept": "mate",
+      "root": "8/8/5p2/3r4/8/5k1K/3Q4/8 b - - 0 1",
+      "history": [],
+      "goal": "mate",
+      "target": null,
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "proof": {
+        "d5h5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "mate-9dba97722c65",
+      "concept": "mate",
+      "root": "2k5/8/1K6/8/8/8/7Q/8 w - - 0 1",
+      "history": [],
+      "goal": "mate",
+      "target": null,
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "proof": {
+        "h2c7": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "mate-7934e1cde56f",
+      "concept": "mate",
+      "root": "5K1k/8/6Q1/8/8/8/8/8 w - - 0 1",
+      "history": [],
+      "goal": "mate",
+      "target": null,
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "proof": {
+        "g6g7": {},
+        "g6g8": {},
+        "g6h5": {},
+        "g6h6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "mate-ce1554b14a34",
+      "concept": "mate",
+      "root": "8/8/5Q2/8/8/5K1k/8/8 w - - 0 1",
+      "history": [],
+      "goal": "mate",
+      "target": null,
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "proof": {
+        "f6h6": {},
+        "f6h8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "mate-421cad3da64d",
+      "concept": "mate",
+      "root": "4k3/8/3K4/8/6Q1/8/8/8 w - - 0 1",
+      "history": [],
+      "goal": "mate",
+      "target": null,
+      "prompt": "Dai matto in una mossa. Sono valide tutte le mosse che danno matto.",
+      "proof": {
+        "g4g8": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "exchange-5791c45da3df",
+      "concept": "exchange",
+      "root": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/3q1PRP/N1p1P1P1/1P1P4/1RB1K3 w - - 2 23",
+      "history": [],
+      "goal": "exchange",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "proof": {
+        "e3d4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "exchange-777b0d19a62d",
+      "concept": "exchange",
+      "root": "r1b1kb1r/ppppq3/5p2/5nBp/NP1NP1n1/7P/P1P2PB1/R2Q1RK1 b kq - 1 15",
+      "history": [],
+      "goal": "exchange",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "proof": {
+        "f6g5": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "exchange-921b9450965b",
+      "concept": "exchange",
+      "root": "r1b1kb1r/ppppq3/5p2/6Bp/NP1NP1nn/7P/P1P2PB1/R2Q1RK1 w kq - 2 16",
+      "history": [],
+      "goal": "exchange",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "proof": {
+        "g5h4": {},
+        "h3g4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "exchange-3d9280a42c36",
+      "concept": "exchange",
+      "root": "r1b1kb1r/pppp4/2Nq1p2/6Bp/NP2P1nn/7P/P1P2PB1/R2Q1RK1 w kq - 4 17",
+      "history": [],
+      "goal": "exchange",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "proof": {
+        "g5h4": {},
+        "h3g4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "exchange-e72bb106be95",
+      "concept": "exchange",
+      "root": "r1b1kb2/pppp4/2Nq1p1r/6Bp/NP2P1nn/P6P/2P2PB1/R2Q1RK1 w q - 1 18",
+      "history": [],
+      "goal": "exchange",
+      "target": null,
+      "prompt": "Cattura un pezzo di almeno tre punti ricavando un guadagno materiale anche dopo la peggiore ricattura immediata.",
+      "proof": {
+        "g5h4": {},
+        "g5h6": {},
+        "h3g4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "activity-35f873c10493",
+      "concept": "activity",
+      "root": "r1k1B2r/1p2b1p1/n3p2n/p1p2p2/5PRP/N1pqP1P1/1P6/1RB1K3 w - - 0 24",
+      "history": [],
+      "goal": "activity",
+      "target": null,
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "proof": {
+        "b1a1": {},
+        "g4g5": {},
+        "g4g6": {},
+        "g4g7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "activity-2f98c0a8c8b8",
+      "concept": "activity",
+      "root": "r1b1kbnr/ppppqp2/2n5/4P1pp/NP2P1P1/7P/P1P1NP2/R1BQKB1R b KQkq - 1 10",
+      "history": [],
+      "goal": "activity",
+      "target": null,
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "proof": {
+        "h8h6": {},
+        "h8h7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "activity-15c01ed9099c",
+      "concept": "activity",
+      "root": "r1b1kb1r/ppppqp2/2n4n/4P1pp/NP2P1P1/7P/P1P1NPB1/R1BQK2R b KQkq - 3 11",
+      "history": [],
+      "goal": "activity",
+      "target": null,
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "proof": {
+        "h8g8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "activity-f5908deecf81",
+      "concept": "activity",
+      "root": "r1b1kb2/pppp4/2Nq1p1r/6Bp/NP2P1nn/P6P/2P1QPB1/R4RK1 b q - 2 18",
+      "history": [],
+      "goal": "activity",
+      "target": null,
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "proof": {
+        "h6g6": {},
+        "h6h7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "activity-22f9b41c3b2f",
+      "concept": "activity",
+      "root": "rnbqk1nr/pppp4/4pp2/6pp/1b1P1P2/6PN/P1PNP2P/R1BQKB1R b KQkq - 1 6",
+      "history": [],
+      "goal": "activity",
+      "target": null,
+      "prompt": "Muovi una torre in modo da aumentare il suo numero di mosse legali nella posizione risultante, con il tuo turno ipotetico.",
+      "proof": {
+        "h8h6": {},
+        "h8h7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "open-file-3566565c0890",
+      "concept": "open-file",
+      "root": "rnbqk1n1/2pp3r/4p3/p5pp/1RPPN3/P5PN/4P2P/2BQKB1R b Kq c3 0 13",
+      "history": [],
+      "goal": "open-file",
+      "target": null,
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "proof": {
+        "h7f7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "open-file-ec8363b1bcc6",
+      "concept": "open-file",
+      "root": "rnbqk1n1/2pp3r/4p3/p5p1/1RPPN2P/P6N/4P2P/2BQKB1R b Kq - 0 14",
+      "history": [],
+      "goal": "open-file",
+      "target": null,
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "proof": {
+        "h7f7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "open-file-67805fede596",
+      "concept": "open-file",
+      "root": "rRbqk1n1/2pp4/4p2r/p5p1/2PPN2P/P6N/4P2P/2BQKB1R b Kq - 0 15",
+      "history": [],
+      "goal": "open-file",
+      "target": null,
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "proof": {
+        "a8b8": {},
+        "h6f6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "open-file-874a29498772",
+      "concept": "open-file",
+      "root": "r1bq2n1/1Rpp1k2/4p2r/p5p1/2PPN2P/P6N/4P2P/2BQKB1R b K - 2 16",
+      "history": [],
+      "goal": "open-file",
+      "target": null,
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "proof": {
+        "a8b8": {},
+        "h6f6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "open-file-c64f9ec675b8",
+      "concept": "open-file",
+      "root": "r1bq2n1/1Rppk3/4p2r/p1N3p1/2PP3P/P6N/4P2P/2BQKB1R b K - 4 17",
+      "history": [],
+      "goal": "open-file",
+      "target": null,
+      "prompt": "Sposta una torre su una colonna diversa che non contenga pedoni.",
+      "proof": {
+        "a8b8": {},
+        "h6f6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "passed-cba4b74527a3",
+      "concept": "passed",
+      "root": "8/2K5/8/6kp/2PQ4/8/8/7r b - - 0 1",
+      "history": [],
+      "goal": "passed",
+      "target": null,
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "proof": {
+        "h5h4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "passed-aecbbb05569b",
+      "concept": "passed",
+      "root": "4Q3/8/7r/5P2/7k/4K3/8/8 w - - 0 1",
+      "history": [],
+      "goal": "passed",
+      "target": null,
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "proof": {
+        "f5f6": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "passed-5d9a71fd42a4",
+      "concept": "passed",
+      "root": "1R6/2r5/8/8/1p2Pk2/8/8/4K3 b - - 0 1",
+      "history": [],
+      "goal": "passed",
+      "target": null,
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "proof": {
+        "b4b3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "passed-04032589d283",
+      "concept": "passed",
+      "root": "8/8/8/1K6/4r3/2k5/3R1pP1/8 w - - 0 1",
+      "history": [],
+      "goal": "passed",
+      "target": null,
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "proof": {
+        "g2g3": {},
+        "g2g4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "passed-0fad3d9fe126",
+      "concept": "passed",
+      "root": "5r2/8/1KpP4/8/8/8/3k4/7Q b - - 0 1",
+      "history": [],
+      "goal": "passed",
+      "target": null,
+      "prompt": "Avanza senza catturare un tuo pedone che sia già passato.",
+      "proof": {
+        "c6c5": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "king-end-3320205599c4",
+      "concept": "king-end",
+      "root": "5K2/8/8/1R1kr3/3P4/8/8/8 b - - 0 1",
+      "history": [],
+      "goal": "king-end",
+      "target": null,
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "proof": {
+        "d5d4": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "king-end-a4cb216de4ca",
+      "concept": "king-end",
+      "root": "8/2Q2r2/8/8/8/8/1P6/k3K3 b - - 0 1",
+      "history": [],
+      "goal": "king-end",
+      "target": null,
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "proof": {
+        "a1b2": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "king-end-767969509451",
+      "concept": "king-end",
+      "root": "8/4P3/8/5K2/8/1r5p/R1k5/8 b - - 0 1",
+      "history": [],
+      "goal": "king-end",
+      "target": null,
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "proof": {
+        "c2c3": {},
+        "c2d3": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "king-end-6afc2cd5894a",
+      "concept": "king-end",
+      "root": "r7/1QK5/8/8/2k5/8/2p5/8 w - - 0 1",
+      "history": [],
+      "goal": "king-end",
+      "target": null,
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "proof": {
+        "c7b6": {},
+        "c7c6": {},
+        "c7d6": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "king-end-8e2e7db5f546",
+      "concept": "king-end",
+      "root": "8/2rk4/R7/7p/K7/8/8/8 w - - 0 1",
+      "history": [],
+      "goal": "king-end",
+      "target": null,
+      "prompt": "Riduci la distanza del tuo re dal pedone avversario più vicino.",
+      "proof": {
+        "a4b3": {},
+        "a4b4": {},
+        "a4b5": {}
+      },
+      "difficulty": 1,
+      "verifier": 1
+    },
+    {
+      "id": "survive-6fab1175bfed",
+      "concept": "survive",
+      "root": "5k2/8/8/8/1K6/6r1/5p2/6R1 w - - 0 1",
+      "history": [],
+      "goal": "survive",
+      "target": null,
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "proof": {
+        "g1f1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "survive-7ff3e7180a7b",
+      "concept": "survive",
+      "root": "R7/4P1r1/6k1/8/3p4/8/K7/8 b - - 0 1",
+      "history": [],
+      "goal": "survive",
+      "target": null,
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "proof": {
+        "g7e7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "survive-f37c5f3ee70e",
+      "concept": "survive",
+      "root": "8/3P4/8/8/8/2K2Q2/k6p/6r1 b - - 0 1",
+      "history": [],
+      "goal": "survive",
+      "target": null,
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "proof": {
+        "g1c1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "survive-fba3d8a40b98",
+      "concept": "survive",
+      "root": "6k1/8/8/4Q3/2r5/8/P3p3/7K w - - 0 1",
+      "history": [],
+      "goal": "survive",
+      "target": null,
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "proof": {
+        "e5b8": {},
+        "e5d5": {},
+        "e5e2": {},
+        "e5e6": {},
+        "e5e8": {},
+        "e5g3": {},
+        "e5g5": {},
+        "e5g7": {},
+        "e5h8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "survive-164d234f227e",
+      "concept": "survive",
+      "root": "8/1p1P4/8/8/6R1/7r/2k5/4K3 b - - 0 1",
+      "history": [],
+      "goal": "survive",
+      "target": null,
+      "prompt": "In una posizione con una promozione avversaria imminente, impediscila per la prossima semimossa.",
+      "proof": {
+        "h3e3": {},
+        "h3h1": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "mate-two-c5d11cfa7b98",
+      "concept": "mate-two",
+      "root": "8/8/7R/8/1r6/7K/5p2/6k1 b - - 0 1",
+      "history": [],
+      "goal": "mate-two",
+      "target": null,
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "proof": {
+        "f2f1q": {
+          "h3g3": [
+            "f1d3",
+            "f1g2"
+          ]
+        }
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "mate-two-c12e618a2ecb",
+      "concept": "mate-two",
+      "root": "7k/8/6PK/8/8/8/5rQ1/8 w - - 0 1",
+      "history": [],
+      "goal": "mate-two",
+      "target": null,
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "proof": {
+        "g2a8": {
+          "f2f8": [
+            "a8f8"
+          ]
+        }
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "mate-two-56fd48e3456d",
+      "concept": "mate-two",
+      "root": "8/1p6/5Q2/2k5/K7/5r2/8/8 b - - 0 1",
+      "history": [],
+      "goal": "mate-two",
+      "target": null,
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "proof": {
+        "b7b5": {
+          "a4a5": [
+            "f3a3"
+          ]
+        }
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "mate-two-88c6d2e99126",
+      "concept": "mate-two",
+      "root": "8/5Q2/8/8/5K2/7k/8/8 w - - 0 1",
+      "history": [],
+      "goal": "mate-two",
+      "target": null,
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "proof": {
+        "f7a2": {
+          "h3h4": [
+            "a2h2"
+          ]
+        }
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "mate-two-0d3bae2ae132",
+      "concept": "mate-two",
+      "root": "2k5/8/3K4/8/8/1Q6/8/8 w - - 0 1",
+      "history": [],
+      "goal": "mate-two",
+      "target": null,
+      "prompt": "Forza matto entro due tue mosse contro tutte le risposte legali.",
+      "proof": {
+        "b3b1": {
+          "c8d8": [
+            "b1b8"
+          ]
+        },
+        "b3b2": {
+          "c8d8": [
+            "b2b8",
+            "b2h8"
+          ]
+        },
+        "b3b4": {
+          "c8d8": [
+            "b4b8"
+          ]
+        },
+        "b3b5": {
+          "c8d8": [
+            "b5b8",
+            "b5d7"
+          ]
+        }
+      },
+      "difficulty": 3,
+      "verifier": 1
+    },
+    {
+      "id": "protect-25f8e1404181",
+      "concept": "protect",
+      "root": "rnbqk1nr/pppp4/4pp2/6Pp/3P4/b5PN/P1PNP2P/R1BQKB1R w KQkq - 1 8",
+      "history": [],
+      "goal": "protect",
+      "target": "c1",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo. Pezzo indicato: c1.",
+      "proof": {
+        "c1a3": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "protect-f4a7dda58f81",
+      "concept": "protect",
+      "root": "rnbqk1nr/pppp4/4pp2/6Pp/3P4/b5PN/P1PNP2P/1RBQKB1R b Kkq - 2 8",
+      "history": [],
+      "goal": "protect",
+      "target": "a3",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo. Pezzo indicato: a3.",
+      "proof": {
+        "a3d6": {},
+        "a3e7": {},
+        "a3f8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "protect-dab1e8ef19bc",
+      "concept": "protect",
+      "root": "rnbqk1nr/pppp4/3bp3/6pp/3PN3/P5PN/2P1P2P/1RBQKB1R b Kkq - 1 10",
+      "history": [],
+      "goal": "protect",
+      "target": "d6",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo. Pezzo indicato: d6.",
+      "proof": {
+        "d6e7": {},
+        "d6f8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "protect-ec70cdc4e14e",
+      "concept": "protect",
+      "root": "rnbqk1nr/1Rpp4/3bp3/p5pp/3PN3/P5PN/2P1P2P/2BQKB1R b Kkq - 0 11",
+      "history": [],
+      "goal": "protect",
+      "target": "d6",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo. Pezzo indicato: d6.",
+      "proof": {
+        "d6e7": {},
+        "d6f8": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "protect-2e7c8b436927",
+      "concept": "protect",
+      "root": "rnbqk1nr/2pp4/4p3/p5pp/1R1PN3/P5PN/2P1P2P/2BQKB1R b Kkq - 0 12",
+      "history": [],
+      "goal": "protect",
+      "target": "b8",
+      "prompt": "Impedisci la cattura immediata del tuo pezzo indicato, anche spostandolo. Pezzo indicato: b8.",
+      "proof": {
+        "a5b4": {},
+        "b8a6": {},
+        "b8c6": {},
+        "c8b7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    }
+  ]
+}

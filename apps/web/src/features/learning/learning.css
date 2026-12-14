@@ -1,0 +1,16 @@
+.learning-page { max-width: 78rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.learning-page header, .learning-page nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.learning-page header { justify-content: space-between; }
+.learning-page nav { padding-bottom: 1rem; border-bottom: 1px solid #779556; }
+.learning-page nav [aria-current] { outline: 2px solid #779556; }
+.learning-page h1 { margin-block: .5em; }
+.learning-page button, .learning-page input, .learning-page select { margin: .25rem; min-height: 2.5rem; }
+.learning-page input, .learning-page select { max-width: 90%; }
+.learning-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .75rem; margin-block: 1rem; }
+.learning-grid section, .learning-card { border: 1px solid #779556; border-radius: .65rem; padding: 1rem; overflow-wrap: anywhere; }
+.learning-grid ul { padding-inline-start: 1rem; }
+.learning-grid small, .learning-page small { margin-inline-start: .35rem; }
+.learning-activity { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1rem; align-items: start; }
+.learning-activity .board-layout { width: 100%; }
+.learning-activity .learning-card { min-width: 0; }
+@media (max-width: 48rem) { .learning-activity { grid-template-columns: minmax(0,1fr); } }

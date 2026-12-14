@@ -1,0 +1,74 @@
+{
+  "method": "Node, real Stockfish WASM via UCI, 1 thread, Hash 64 MiB, depth cap 8, MultiPV 3",
+  "curriculumIterations": 300,
+  "local": {
+    "open": {
+      "n": 300,
+      "min": 0.1364,
+      "median": 1.0155,
+      "p95": 1.8656,
+      "max": 2.7315
+    },
+    "verify": {
+      "n": 300,
+      "min": 0.1,
+      "median": 0.9192,
+      "p95": 1.7076,
+      "max": 2.0811
+    },
+    "generate": {
+      "n": 300,
+      "min": 1.0095,
+      "median": 1.104,
+      "p95": 1.283,
+      "max": 2.9087
+    },
+    "profile": {
+      "n": 300,
+      "min": 0.0215,
+      "median": 0.0975,
+      "p95": 0.1714,
+      "max": 0.8072
+    },
+    "next": {
+      "n": 300,
+      "min": 0.0032,
+      "median": 0.0064,
+      "p95": 0.0116,
+      "max": 0.0656
+    },
+    "plan": {
+      "n": 300,
+      "min": 0.01,
+      "median": 0.022,
+      "p95": 0.0396,
+      "max": 0.1045
+    }
+  },
+  "engineMs": 700.405708,
+  "cache": {
+    "hits": 40,
+    "misses": 30,
+    "cold": {
+      "n": 30,
+      "min": 7.7966,
+      "median": 12.3898,
+      "p95": 30.9597,
+      "max": 309.8982
+    },
+    "warm": {
+      "n": 30,
+      "min": 0.0013,
+      "median": 0.0016,
+      "p95": 0.0062,
+      "max": 0.075
+    }
+  },
+  "cancel": {
+    "n": 10,
+    "min": 0.0023,
+    "median": 0.0029,
+    "p95": 0.056,
+    "max": 0.056
+  }
+}

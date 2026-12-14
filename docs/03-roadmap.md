@@ -211,3 +211,8 @@ non autorizzata. I 30 criteri aggiornati sono nel
 M4 è autorizzata con riserva. Game Review è implementata e verificata
 in CLI e ASGI. La milestone resta PARTIAL per validazione browser, Gemma
 applicativa e copertura tattica limitata. M5 e M6 non sono autorizzate.
+
+## Stato M5
+
+M5 è autorizzata con riserva e resta PARTIAL per le verifiche applicative
+reali e le lacune del catalogo avanzato. M6 non è autorizzata.

@@ -147,10 +147,18 @@ un'evidenza riproducibile.
 
 ## Protocollo M4
 
-M4 è autorizzata con riserva. Non avviare M5 o M6 senza nuova approvazione.
+M4 è autorizzata con riserva. M5 è autorizzata con riserva. Non avviare M6.
 Seguire `docs/12-m4-review.md`, mantenere un solo scheduler per gioco e
 revisione e preservare la priorità della partita attiva. Rieseguire
 `python3 scripts/m4/run.py` e verificare offline
 `python3 scripts/m1/verify-sanitized.py --milestone m4`.
 I risultati CLI non sanano il debito browser e la validazione applicativa
 con Gemma reale rimane obbligatoria per la distribuzione.
+
+## Protocollo M5
+
+M5 è autorizzata con riserva. M6 rimane non autorizzata. Seguire
+`docs/13-m5-learning.md`. Verificare legalità e obiettivo delle soluzioni
+indipendentemente da Gemma. La modalità didattica non altera la partita.
+Per regressioni e copia offline usare `scripts/m5/run.py` e il verificatore
+con `--milestone m5`. Non promuovere le verifiche Gemma o E2E senza prova reale.

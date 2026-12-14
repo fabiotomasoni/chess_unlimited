@@ -81,3 +81,10 @@ La revisione inizia dalla linea viva, conserva la partita originale e mostra
 la scansione prima degli approfondimenti. Sono disponibili tre profili,
 ripresa da checkpoint locale e riepilogo deterministico.
 [Guida M4](docs/12-m4-review.md) e [report M4](benchmarks/reports/m4/report.md).
+
+## Lezioni M5
+
+Il curriculum locale offre 30 schede, 150 posizioni, diagnosi facoltativa,
+ripassi e piano di allenamento. Apri **Lezioni** o genera un esercizio
+verificabile da Game Review. [Guida M5](docs/13-m5-learning.md) e
+[report M5](benchmarks/reports/m5/report.md).

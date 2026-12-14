@@ -9,6 +9,7 @@ import type {EvidencePacket} from '../../engine/evidence.ts';
 import {stream, type Block} from '../coach/CoachPanel.tsx';
 import {ReviewEngine, coachReviewPayload, type Checkpoint, type ReviewState} from './engine.ts';
 import {PRESETS, RULE_VERSION, positionScore, reviewId, statistics, type Preset, type ReviewGame, type ReviewHeader, type ReviewRow} from './model.ts';
+import {fromReview,type Exercise} from '../learning/model.ts';
 import './review.css';
 
 type Saved = {id:string; preset:Preset; plies:number; reviewed:number; finished:boolean};
@@ -29,8 +30,8 @@ function json(method:string,body:unknown):RequestInit{
     return {method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
 }
 
-export function ReviewPanel({game,service,onClose,memory}:{game:ReviewGame;service:AnalysisService;onClose:()=>void;
-    memory:{game:string;plies:number[]}}){
+export function ReviewPanel({game,service,onClose,memory,onExercise,suspended=false}:{game:ReviewGame;service:AnalysisService;onClose:()=>void;
+    memory:{game:string;plies:number[]};onExercise?:(exercise:Exercise)=>void;suspended?:boolean}){
     const [preset,setPreset]=useState<Preset>('standard');
     const [keep,setKeep]=useState(false);
     const [memoryEnabled,setMemoryEnabled]=useState(false);
@@ -112,11 +113,13 @@ export function ReviewPanel({game,service,onClose,memory}:{game:ReviewGame;servi
             {remove===entry.id?<button onClick={()=>{void local(API+'/'+entry.id,{method:'DELETE'}).then(()=>{setRemove(null);return catalog();}).catch(e=>setError(e.message));}}>Conferma cancellazione</button>:
                 <button onClick={()=>setRemove(entry.id)}>Cancella revisione</button>}
         </li>)}</ul></section>}
-        {job&&<ReviewRun key={job.id} job={job} memory={memoryEnabled?memory:null} onRestart={()=>{current.current=null;setJob(null);void start(undefined,true,job.header);}}/>}
+        {job&&<ReviewRun key={job.id} job={job} onExercise={onExercise} suspended={suspended} memory={memoryEnabled?memory:null} onRestart={()=>{current.current=null;setJob(null);void start(undefined,true,job.header);}}/>}
     </main>;
 }
 
-function ReviewRun({job,onRestart,memory}:{job:ReviewEngine;onRestart:()=>void;memory:{game:string;plies:number[]}|null}){
+function ReviewRun({job,onRestart,memory,onExercise,suspended}:{job:ReviewEngine;onRestart:()=>void;memory:{game:string;plies:number[]}|null;onExercise?:(exercise:Exercise)=>void;suspended?:boolean}){
+    const [studySide,setStudySide]=useState<'w'|'b'|''>('');
+    const [exerciseStatus,setExerciseStatus]=useState('');
     const state=useSyncExternalStore(job.subscribe,job.snapshot);
     const [selected,setSelected]=useState(0);
     const [variant,setVariant]=useState<string[]|null>(null);
@@ -220,12 +223,19 @@ function ReviewRun({job,onRestart,memory}:{job:ReviewEngine;onRestart:()=>void;m
                     ].map(({line,label})=><li key={label+line.root_move_uci}><button onClick={()=>{setVariant([...line.moves_uci]);setHighlight([]);}}>
                         {label} · {line.san.slice(0,10).join(' ')} · {scoreText(line.score)}</button></li>)}</ul>}
                     {row.motifs.length>0&&<ul>{row.motifs.map((motif,index)=><li key={index}>{motif.name} · {motif.san} · {motif.level}</li>)}</ul>}
-                    <ReviewCoach job={job} row={row} after={state.rows[selected]?.best??(selected===total?state.final:null)}
+                    {onExercise&&<div><label>Colore da studiare <select value={studySide} onChange={e=>{setStudySide(e.target.value as 'w'|'b'|'');setExerciseStatus('');}}>
+                        <option value="">Scegli</option><option value="w">Bianco</option><option value="b">Nero</option>
+                    </select></label><button disabled={!studySide} onClick={()=>{
+                        const exercise=studySide&&fromReview(job.header.game,row,studySide);
+                        if(exercise){job.pause();onExercise(exercise);}
+                        else setExerciseStatus('Nessun esercizio verificato per questa semimossa e il colore selezionato.');
+                    }}>Ricava esercizio</button>{exerciseStatus&&<p role="status">{exerciseStatus}</p>}</div>}
+                    {!suspended&&<ReviewCoach job={job} row={row} after={state.rows[selected]?.best??(selected===total?state.final:null)}
                         observationGame={memory?.plies.includes(row.index)?memory.game:null}
                         onHighlight={setHighlight} onExplore={moves=>{
                             setHighlight([]);
                             setVariant([ply.move.lan,...moves]);
-                        }}/>
+                        }}/>}
                 </article>}
             </section>
         </div>

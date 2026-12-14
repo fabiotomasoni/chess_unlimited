@@ -426,3 +426,9 @@ cancellazione. La scrittura richiede revisione attesa, serie contigua e
 pacchetti M2 legati alla radice della semimossa. Un checkpoint identico può
 essere ritentato senza duplicare la scrittura. Il server ricontrolla le
 classificazioni numeriche prima del salvataggio. Vedere [M4](12-m4-review.md).
+
+## Tentativi M5
+
+`/api/v1/learning` versiona gli eventi e verifica consenso, azioni e
+revisione attesa. Gli esercizi dalle partite richiedono un colore esplicito
+e un obiettivo verificato. [Contratti e persistenza M5](13-m5-learning.md).

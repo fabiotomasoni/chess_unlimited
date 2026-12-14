@@ -39,3 +39,9 @@ di Chessground. Nessuna dipendenza viene aggiunta per le sole funzionalità futu
 Nessuna nuova dipendenza o risorsa d'apertura. PGN, FEN e serie di mosse
 delle prove M4 sono sintetici. Le variazioni UCI misurate usano gli stessi
 binari Stockfish e le attribuzioni già inventariate in M0 e M2.
+
+## Fonti M5
+
+Il materiale didattico è originale, sintetico e sotto la licenza del
+repository. Nessuna nuova dipendenza. I riferimenti Stockfish adottano
+gli asset e le attribuzioni già inventariati.
