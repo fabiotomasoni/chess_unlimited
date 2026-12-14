@@ -171,3 +171,11 @@ commit. Il launcher serve la build con API sullo stesso loopback. Usare dati
 sintetici e una directory dati separata per test e benchmark. Verificare gli
 archivi con il gate prima di qualsiasi autorizzazione alla pubblicazione.
 Riferimenti correnti in `docs/14-m6-release.md` e `benchmarks/reports/m6/report.md`.
+
+## M6.1 — Gate finale
+
+Il perimetro autorizzato è il consolidamento del rilascio. Usare
+`benchmarks/reports/m6-1/report.md` per i 55 criteri aggiornati. Mantieni la
+validazione delle proposizioni prima dello streaming e separa sempre i risultati
+del browser gestito dalla matrice Playwright. I benchmark Gemma usano
+esclusivamente `gemma4:12b` e dati sintetici. Evita commit, tag e pubblicazioni.

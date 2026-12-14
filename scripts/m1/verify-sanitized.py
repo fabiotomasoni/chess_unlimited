@@ -21,10 +21,10 @@ from sanitize import prepare
 from audit import audit,export_source,public_files
 
 
-def verify(milestone="m1"):
+def verify(milestone="m1", candidate=None):
     commit_snapshot = milestone == 'm1'
     target,privacy=prepare(commit_snapshot=commit_snapshot)
-    private=ROOT/(f'.cache/{milestone}' if milestone!='m1' else '.cache/m1-1');private.mkdir(parents=True,exist_ok=True)
+    private=ROOT/(f'.cache/{candidate or milestone}' if milestone!='m1' else '.cache/m1-1');private.mkdir(parents=True,exist_ok=True)
     env=os.environ.copy();env['PATH']=str(ROOT/'.toolchain/node/bin')+os.pathsep+env.get('PATH','')
     env['PIP_DISABLE_PIP_VERSION_CHECK']='1';env['PIP_CACHE_DIR']=str(target/'.cache/pip');env['PLAYWRIGHT_BROWSERS_PATH']=str(ROOT/'.cache/playwright')
     steps=[]
@@ -89,8 +89,9 @@ def verify(milestone="m1"):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5','m6'],default='m1');args=parser.parse_args()
-    try:verify(args.milestone)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5','m6'],default='m1');parser.add_argument('--candidate', choices=['m6-1']);args=parser.parse_args()
+    if args.candidate and args.milestone != 'm6':parser.error('Candidate verification uses the M6 runner')
+    try:verify(args.milestone, args.candidate)
     except Exception:
         print('Sanitized validation incomplete; private diagnostics retained.')
         raise SystemExit(1)

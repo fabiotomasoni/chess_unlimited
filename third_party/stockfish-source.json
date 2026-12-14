@@ -1,0 +1,53 @@
+{
+  "version": "19.0.1",
+  "commit": "0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6",
+  "source_sha256": "e5289a920554bf0069a6601c228e81d957c00522bb31c4343588dc5d7d251879",
+  "emscripten": "6.0.9",
+  "networks": {
+    "Default": {
+      "name": "nn-1a298aa575a0.nnue",
+      "sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2",
+      "bytes": 98511183,
+      "single_memory_offset": 35488,
+      "independent_upstream_payload": true
+    },
+    "Lite": {
+      "name": "nn-61e7af4bb97d.nnue",
+      "sha256": "61e7af4bb97d51eeeb25d322916f86513b5cd3a827ce189c98c6e31946f99e5b",
+      "bytes": 1166381,
+      "single_memory_offset": 39600,
+      "independent_upstream_payload": false
+    }
+  },
+  "wasm": [
+    {
+      "name": "stockfish-19-lite-single.wasm",
+      "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+      "nnue": "nn-61e7af4bb97d.nnue",
+      "initialized_memory_offset": 39600,
+      "proof": "complete_network_in_initialized_memory"
+    },
+    {
+      "name": "stockfish-19-lite.wasm",
+      "sha256": "ddf06cdaf0b8e35c11b40530e44db96c2a99c9029c8d621dd9fca97e4872770c",
+      "nnue": "nn-61e7af4bb97d.nnue",
+      "initialized_memory_offset": 39632,
+      "proof": "complete_network_in_initialized_memory"
+    },
+    {
+      "name": "stockfish-19-single.wasm",
+      "sha256": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740",
+      "nnue": "nn-1a298aa575a0.nnue",
+      "initialized_memory_offset": 35488,
+      "proof": "complete_network_in_initialized_memory"
+    },
+    {
+      "name": "stockfish-19.wasm",
+      "sha256": "a599d78d72e0722d8895be84aca8b492d12e8bba3cdfcbcbc4a64017888c6667",
+      "nnue": "nn-1a298aa575a0.nnue",
+      "initialized_memory_offset": 35536,
+      "proof": "complete_network_in_initialized_memory"
+    }
+  ],
+  "reproducible_upstream_rebuild": "NOT_VERIFIED"
+}

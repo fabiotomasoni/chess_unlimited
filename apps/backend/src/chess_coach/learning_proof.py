@@ -1,4 +1,8 @@
 """Rule-based exercise proofs. Computational objectives specify their horizon."""
+from functools import lru_cache
+import json
+from pathlib import Path
+
 import chess
 
 VERSION = 1
@@ -59,7 +63,50 @@ def mate_lines(board, move):
         board.pop()
 
 
+def best_move_set(rows):
+    best = max(row['cp'] for row in rows.values())
+    distances = {move: best - row['cp'] for move, row in rows.items()}
+    if abs(best) > 300 or any(25 < distance < 65 for distance in distances.values()):
+        return []
+    return sorted(move for move, distance in distances.items() if distance <= 25)
+
+
+@lru_cache(maxsize=1)
+def best_move_references():
+    root = Path(__file__).resolve().parents[4]
+    receipt = json.loads((root / 'curriculum/best-moves.json').read_text())
+    engine = json.loads((root / 'third_party/stockfish.json').read_text())
+    sha = next(row['sha256'] for row in engine['files'] if row['name'] == 'stockfish-19-single.wasm')
+    if (receipt['wasm_sha256'] != sha or receipt['depths'] != [10, 14] or
+            receipt['threads'] != 1 or receipt['hash_mib'] != 64):
+        raise ValueError('INVALID_BEST_MOVE_ENGINE_RECEIPT')
+    cases = {}
+    for case in receipt['cases']:
+        board = load_board(case['fen'])
+        legal = {move.uci() for move in board.legal_moves}
+        accepted = case['accepted']
+        if not accepted or len(accepted) >= len(legal) or case['fen'] in cases:
+            raise ValueError('AMBIGUOUS_BEST_MOVE_RECEIPT')
+        for search in (case['shallow'], case['deep']):
+            if search.keys() != legal or any(type(row['cp']) is not int for row in search.values()) or best_move_set(search) != accepted:
+                raise ValueError('UNSTABLE_BEST_MOVE_RECEIPT')
+            for move, row in search.items():
+                if not row['pv'] or row['pv'][0] != move or len(row['pv']) > 8:
+                    raise ValueError('INVALID_BEST_MOVE_VARIATION')
+                replay = board.copy()
+                for uci in row['pv']:
+                    ply = chess.Move.from_uci(uci)
+                    if ply not in replay.legal_moves:
+                        raise ValueError('ILLEGAL_BEST_MOVE_VARIATION')
+                    replay.push(ply)
+        cases[case['fen']] = case
+    return cases
+
+
 def prove(board, goal, target=None):
+    if goal == 'stockfish-best':
+        case = best_move_references().get(board.fen(en_passant='fen'))
+        return {move: {} for move in case['accepted']} if case else {}
     side = board.turn
     moves = list(board.legal_moves)
     home = chess.BB_RANK_1 if side else chess.BB_RANK_8

@@ -6,9 +6,9 @@ import {adaptiveCeiling,DAY,diagnosticLevel,plan,recommendations,summarize,type 
 import {GameSession} from '../../apps/web/src/domain/game.ts';
 import type {ReviewRow} from '../../apps/web/src/features/review/model.ts';
 
-test('catalog preserves 156 unique usable positions and every supplied legal defense/solution',()=>{
-    assert.equal(curriculum.concepts.length,32);
-    assert.equal(curriculum.exercises.length,156);
+test('catalog preserves 159 unique usable positions and every supplied legal defense/solution',()=>{
+    assert.equal(curriculum.concepts.length,33);
+    assert.equal(curriculum.exercises.length,159);
     const placements=new Set();
     for(const exercise of exercises.values()){
         const board=replayExercise(exercise);

@@ -98,3 +98,36 @@ Playwright, Firefox, WebKit e touch attendibile.
 
 [Report di accettazione M6](../benchmarks/reports/m6/report.md) ·
 [Debito tecnico](10-technical-debt.md)
+
+## Aggiornamento M6.1
+
+Il [report M6.1](../benchmarks/reports/m6-1/report.md) aggiorna i 55 criteri
+e i gate. La build resta preliminare. Il coach produce un piano con codici
+numerici locali alla richiesta. Il backend decodifica e verifica ogni
+proposizione prima della pubblicazione. Il feedback deterministico precede
+l'inferenza. Contesto richiesto 8192, output massimo 72 token automatici e
+120 espliciti per il piano compatto.
+
+Il catalogo comprende 33 lezioni e 159 esercizi. La lezione di migliore
+mossa usa Stockfish WASM single-thread, Hash 64 MiB, MultiPV su tutte le mosse
+legali a profondità 10 e 14. Accetta tutte le mosse entro 25 cp a entrambe le
+profondità. Scarta posizioni con risultati instabili, con score mate, con
+valutazioni estreme o con alternative nella fascia ambigua 26–64 cp.
+Il [record dei risultati](../curriculum/best-moves.json) include score e PV.
+Le varianti si vedono dopo la risposta o la dimostrazione esplicita.
+
+`scripts/m6_1/stockfish_source.py` verifica sorgenti fissati, hash dei file
+distribuiti e reti inizializzate nelle quattro build WASM. I riferimenti sono
+in [stockfish-source.json](../third_party/stockfish-source.json). Per la
+futura disponibilità del sorgente, conservare l'archivio del porting
+individuato dalla ricevuta, le due reti e le istruzioni di build upstream
+con Emscripten 6.0.9. La ricompilazione indipendente byte-identica, la verifica
+del sorgente per ASM.JS e la conferma delle condizioni complete di
+ridistribuzione delle reti restano gate aperti.
+
+Per il pacchetto preliminare successivo usare
+`python scripts/m1/verify-sanitized.py --milestone m6 --candidate m6-1` e
+`python scripts/m6/package.py --candidate m6-1`. Le prove reali riproducibili
+sono in `scripts/m6_1`. Il lancio `offline_gate.py` applica una CSP locale
+anche alle risposte del Worker. Il controllo è distinto dalla disconnessione
+di rete a livello browser o sistema.

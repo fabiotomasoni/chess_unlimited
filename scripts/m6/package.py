@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a deterministic local preliminary package from the verified neutral copy."""
+import argparse
 import gzip
 import hashlib
 import io
@@ -13,7 +14,6 @@ sys.path.insert(0, str(ROOT / 'scripts/privacy'))
 from audit import audit, public_files
 
 VERSION = '0.1.0-rc.1'
-PRIVATE = ROOT / '.cache/m6'
 
 
 def sha256(path):
@@ -28,8 +28,9 @@ def add(archive, name, size, stream):
     archive.addfile(item, stream)
 
 
-def package():
-    checks = json.loads((PRIVATE / 'sanitized-checks.json').read_text())
+def package(candidate=None):
+    private = ROOT / '.cache' / (candidate or 'm6')
+    checks = json.loads((private / 'sanitized-checks.json').read_text())
     if not all(checks[key] for key in ('source_identical', 'build_byte_equivalent', 'tracked_files_unchanged')):
         raise RuntimeError('SANITIZED_VERIFICATION_REQUIRED')
     name = json.loads((ROOT / '.cache/sanitized-location.json').read_text())['directory']
@@ -42,13 +43,13 @@ def package():
     paths = sorted(public | {path.relative_to(copy) for path in (copy / 'dist').rglob('*') if path.is_file()})
     if Path('dist/index.html') not in paths or audit(copy)['publication'] != 'PASS':
         raise RuntimeError('SANITIZED_PRIVACY_CHECK_FAILED')
-    manifest = {'version': VERSION, 'release_status': 'preliminary_unvalidated',
+    manifest = {'version': VERSION, 'candidate': candidate, 'release_status': 'preliminary_unvalidated',
                 'licenses': ['LICENSE', 'third_party/npm-dependencies.json', 'third_party/python-dependencies.json',
                              'third_party/stockfish.json', 'third_party/pieces.json'],
                 'files': [{'path': path.as_posix(), 'bytes': (copy / path).stat().st_size,
                            'sha256': sha256(copy / path)} for path in paths]}
     encoded = (json.dumps(manifest, indent=2) + '\n').encode()
-    target = PRIVATE / ('scacchi-' + VERSION + '-preliminary.tar.gz')
+    target = private / ('scacchi-' + VERSION + ('-' + candidate if candidate else '') + '-preliminary.tar.gz')
     temporary = target.with_name(target.name + '.part.tar.gz')
     try:
         with temporary.open('wb') as output, gzip.GzipFile(filename='', mode='wb', fileobj=output,
@@ -84,4 +85,6 @@ def package():
 
 
 if __name__ == '__main__':
-    package()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--candidate', choices=['m6-1'])
+    package(parser.parse_args().candidate)

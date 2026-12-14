@@ -42,7 +42,7 @@ def fixture(fen=chess.STARTING_FEN, moves=(), revision=0):
 
 def make_client(tmp_path, transport):
     app = FastAPI()
-    app.include_router(configure_api(tmp_path/'memory.sqlite3',Ollama(httpx.MockTransport(transport))))
+    app.include_router(configure_api(tmp_path/'memory.sqlite3',Ollama(httpx.MockTransport(transport), compact=False)))
     return TestClient(app)
 
 

@@ -212,8 +212,11 @@ export function LearningPanel({source,service,proposal,onClose}:{source:GameSess
 
     async function ask(packet:ReturnType<typeof evidencePacket>,signal:AbortSignal){
         const context=packet.context;
+        const played=chosen&&state?.plies[0]?moveLabel(replayExercise(chosen),state.plies[0]):null;
+        const question='Spiega il concetto «'+(lesson?.title??'obiettivo')+'» con le evidenze disponibili.'+
+            (played?' Confronta le alternative per la mossa '+played+' dove le varianti lo consentono.':'');
         const response=await fetch('/api/v1/coach/jobs',{method:'POST',signal,headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({packet,question:'Spiega il concetto «'+(lesson?.title??'obiettivo')+'» con le evidenze disponibili.',infer:true,remember:false})});
+            body:JSON.stringify({packet,question,infer:true,remember:false})});
         await stream(response,signal,event=>{
             if(event.context.session_id!==context.session_id||event.context.position_key!==context.position_key)return;
             if(event.kind==='block'&&event.block){const block=event.block;setAi(value=>[...value,block]);}
@@ -376,9 +379,11 @@ export function LearningPanel({source,service,proposal,onClose}:{source:GameSess
                     {state.phase!=='abandoned'&&<button onClick={()=>{setShowDemo(true);setDemoStep(0);}}>Rivedi i passi</button>}
                     <button onClick={()=>{setQuizResults(null);open(chosen);}}>Nuovo tentativo</button>
                     {lesson?.mode==='comparative'&&<details><summary>Confronta le alternative</summary><ul>
-                        {replayExercise(chosen).moves({verbose:true}).sort((a,b)=>Number(b.lan in chosen.proof)-Number(a.lan in chosen.proof))
+                        {replayExercise(chosen).moves({verbose:true}).sort((a,b)=>Number(b.lan in chosen.proof)-Number(a.lan in chosen.proof) ||
+                            (chosen.engineLines?.[b.lan]?.cp??0)-(chosen.engineLines?.[a.lan]?.cp??0))
                             .slice(0,Math.max(2,Math.min(4,Object.keys(chosen.proof).length+1))).map(move=><li key={move.lan}>
-                                {move.san} · {move.lan in chosen.proof?'soddisfa l’obiettivo':'fuori obiettivo'}. {consequence(replayExercise(chosen),move)}</li>)}</ul></details>}
+                                {move.san} · {move.lan in chosen.proof?'soddisfa l’obiettivo':'fuori obiettivo'}. {consequence(replayExercise(chosen),move)}
+                                {chosen.engineLines?.[move.lan]&&<> Stockfish d14 · {chosen.engineLines[move.lan].cp} cp dal lato al tratto.</>}</li>)}</ul></details>}
                     {!quizResults&&lesson&&lesson.exercises.some(id=>!summary.solved.has(id)&&id!==chosen.id)&&
                         <button onClick={()=>open(exercises.get(lesson.exercises.find(id=>!summary.solved.has(id)&&id!==chosen.id)!)!)}>Prossimo esercizio</button>}
                     {quizResults&&(availableQuiz?<button onClick={()=>open(exercises.get(lessons.get(quiz[quizResults.length])!.exercises[0])!)}>Prossima prova</button>:

@@ -47,7 +47,7 @@ def main():
     run('build', [npm, 'run', 'build'])
     run('node', [npm, 'test'])
     run('python', [python, '-m', 'pytest', '-q', 'tests/m0', 'tests/privacy',
-                   *(f'tests/m{index}' for index in range(1, 7))])
+                   *(f'tests/m{index}' for index in range(1, 7)), 'tests/m6_1'])
     run('privacy', [python, 'scripts/privacy/audit.py'])
     independent_ok = all(row['status'] == 'PASS' for row in checks)
 

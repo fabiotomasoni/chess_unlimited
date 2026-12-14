@@ -7,6 +7,7 @@ export const VERSION=1;
 export type Branches=Record<string,string[]>;
 export type Exercise={id:string;concept:string;root:string;history:string[];goal:string;target:string|null;
     prompt:string;proof:Record<string,Branches>;difficulty:number;verifier:number;
+    engineLines?:Record<string,{cp:number;pv:string[]}>;
     reviewEvidence?:EvidencePacket;origin?:{kind:'review'|'position';played?:string;color:'w'|'b'}};
 export type Lesson={id:string;area:string;difficulty:number;mode:string;requires:string[];title:string;
     explanation:string;prompt:string;status:string;exercises:string[]};
@@ -110,7 +111,7 @@ export function solution(exercise:Exercise,state?:State):{moves:string[];san:str
     const first=state?.plies[0]??Object.keys(exercise.proof).sort()[0];
     const branch=exercise.proof[first];
     const reply=state?.plies[1]??Object.keys(branch).sort()[0];
-    const moves=reply?[first,reply,state?.plies[2]??branch[reply][0]]:[first];
+    const moves=exercise.engineLines?.[first]?.pv??(reply?[first,reply,state?.plies[2]??branch[reply][0]]:[first]);
     const board=replayExercise(exercise);
     return {moves,san:moves.map(move=>applyMove(board,move).san)};
 }

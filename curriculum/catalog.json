@@ -634,6 +634,24 @@
         "rook-seventh-d5d1cd225b79"
       ],
       "status": "available"
+    },
+    {
+      "id": "stockfish-best",
+      "area": "calcolo",
+      "difficulty": 3,
+      "mode": "comparative",
+      "requires": [
+        "capture"
+      ],
+      "title": "Migliore mossa secondo Stockfish",
+      "explanation": "Esamina le minacce e tutte le alternative legali. Tieni conto delle risposte avversarie. A prova conclusa confronta le varianti alla stessa profondità.",
+      "prompt": "Trova una delle mosse stabili al vertice nella ricerca. Più mosse possono essere equivalenti entro 25 centipawn. Il risultato vale per le profondità verificate.",
+      "exercises": [
+        "stockfish-best-739c81d19d92",
+        "stockfish-best-023cb18b29e2",
+        "stockfish-best-828d6bf48e27"
+      ],
+      "status": "available"
     }
   ],
   "exercises": [
@@ -3102,6 +3120,237 @@
       },
       "difficulty": 2,
       "verifier": 1
+    },
+    {
+      "id": "stockfish-best-739c81d19d92",
+      "concept": "stockfish-best",
+      "root": "8/8/3p4/8/8/6Q1/7P/1K2k1r1 b - - 0 1",
+      "history": [],
+      "goal": "stockfish-best",
+      "target": null,
+      "prompt": "Trova una delle mosse stabili al vertice nella ricerca. Più mosse possono essere equivalenti entro 25 centipawn. Il risultato vale per le profondità verificate.",
+      "proof": {
+        "g1g3": {}
+      },
+      "difficulty": 3,
+      "verifier": 1,
+      "engineLines": {
+        "g1g3": {
+          "cp": 0,
+          "pv": [
+            "g1g3",
+            "h2g3",
+            "d6d5",
+            "b1c2",
+            "e1e2",
+            "c2c3",
+            "e2e3",
+            "c3c2"
+          ]
+        },
+        "e1f1": {
+          "cp": -692,
+          "pv": [
+            "e1f1",
+            "g3f3",
+            "f1e1",
+            "h2h4",
+            "e1d2",
+            "b1a2",
+            "g1e1",
+            "f3d5"
+          ]
+        },
+        "e1d2": {
+          "cp": -1379,
+          "pv": [
+            "e1d2",
+            "g3g1",
+            "d2c3",
+            "g1g3",
+            "c3d4",
+            "g3d6",
+            "d4e3",
+            "d6d5"
+          ]
+        },
+        "e1d1": {
+          "cp": -1882,
+          "pv": [
+            "e1d1",
+            "g3g1",
+            "d1e2",
+            "g1g3",
+            "d6d5",
+            "g3g2",
+            "e2e3",
+            "g2d5"
+          ]
+        },
+        "e1e2": {
+          "cp": -1882,
+          "pv": [
+            "e1e2",
+            "g3g1",
+            "e2f3",
+            "g1d4",
+            "f3g2",
+            "d4d6",
+            "g2f3",
+            "d6g3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stockfish-best-023cb18b29e2",
+      "concept": "stockfish-best",
+      "root": "8/6p1/8/8/6k1/2r1K1P1/7R/8 w - - 0 1",
+      "history": [],
+      "goal": "stockfish-best",
+      "target": null,
+      "prompt": "Trova una delle mosse stabili al vertice nella ricerca. Più mosse possono essere equivalenti entro 25 centipawn. Il risultato vale per le profondità verificate.",
+      "proof": {
+        "e3f2": {}
+      },
+      "difficulty": 3,
+      "verifier": 1,
+      "engineLines": {
+        "e3f2": {
+          "cp": -20,
+          "pv": [
+            "e3f2",
+            "g7g5",
+            "f2g1",
+            "c3g3",
+            "g1f1",
+            "g3a3",
+            "h2g2",
+            "g4f4"
+          ]
+        },
+        "e3d2": {
+          "cp": -380,
+          "pv": [
+            "e3d2",
+            "c3b3",
+            "h2h4",
+            "g4g3",
+            "h4h5",
+            "g3g2",
+            "d2e2",
+            "g7g6"
+          ]
+        },
+        "e3d4": {
+          "cp": -408,
+          "pv": [
+            "e3d4",
+            "c3g3",
+            "d4e5",
+            "g3e3",
+            "e5d4",
+            "e3h3",
+            "h2g2",
+            "h3g3"
+          ]
+        },
+        "e3e4": {
+          "cp": -417,
+          "pv": [
+            "e3e4",
+            "g4g3",
+            "h2h1",
+            "g7g5",
+            "h1g1",
+            "g3h4",
+            "g1h1",
+            "c3h3"
+          ]
+        },
+        "e3e2": {
+          "cp": -824,
+          "pv": [
+            "e3e2",
+            "c3c2",
+            "e2e3",
+            "c2h2",
+            "e3e4",
+            "g7g5",
+            "e4e5",
+            "g4g3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stockfish-best-828d6bf48e27",
+      "concept": "stockfish-best",
+      "root": "8/5p2/P1k5/8/1r1K4/7R/8/8 w - - 0 1",
+      "history": [],
+      "goal": "stockfish-best",
+      "target": null,
+      "prompt": "Trova una delle mosse stabili al vertice nella ricerca. Più mosse possono essere equivalenti entro 25 centipawn. Il risultato vale per le profondità verificate.",
+      "proof": {
+        "d4c3": {},
+        "d4e5": {}
+      },
+      "difficulty": 3,
+      "verifier": 1,
+      "engineLines": {
+        "d4e5": {
+          "cp": 10,
+          "pv": [
+            "d4e5",
+            "b4a4",
+            "h3f3",
+            "a4a5",
+            "e5f6",
+            "a5a6",
+            "f6g7",
+            "c6c5"
+          ]
+        },
+        "d4c3": {
+          "cp": 3,
+          "pv": [
+            "d4c3",
+            "b4f4",
+            "h3h6",
+            "c6c7",
+            "c3c2",
+            "c7b8",
+            "h6c6",
+            "b8a7"
+          ]
+        },
+        "d4e3": {
+          "cp": -691,
+          "pv": [
+            "d4e3",
+            "b4b3",
+            "e3f4",
+            "b3h3",
+            "a6a7",
+            "h3a3",
+            "a7a8q",
+            "a3a8"
+          ]
+        },
+        "d4d3": {
+          "cp": -719,
+          "pv": [
+            "d4d3",
+            "b4b3",
+            "d3e4",
+            "b3h3",
+            "a6a7",
+            "h3a3",
+            "a7a8r",
+            "a3a8"
+          ]
+        }
+      }
     }
   ]
 }

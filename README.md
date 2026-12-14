@@ -5,8 +5,8 @@ studia una variante, rivedi una partita o esercitati con lezioni interattive.
 Il coach deterministico usa evidenze riproducibili. Gemma è un aiuto facoltativo
 per selezionare e ordinare quelle evidenze.
 
-**Stato del rilascio** · M6 PARTIAL. La build `0.1.0-rc.1` è preliminare.
-I risultati e i gate aperti sono nel [report M6](benchmarks/reports/m6/report.md).
+**Stato del rilascio** · M6 e M6.1 PARTIAL. La build `0.1.0-rc.1` è preliminare.
+I risultati e i gate aperti sono nel [report M6.1](benchmarks/reports/m6-1/report.md).
 
 ## Installazione e avvio
 
@@ -41,7 +41,7 @@ spento. Il modello è installato separatamente e segue i termini del distributor
   La partita in studio è in memoria. Per conservarla esporta il PGN.
 - **Game Review** analizza la linea principale con tre profili, confronto delle
   alternative, momenti critici, accuratezza e ripresa da checkpoint locale.
-- **Lezioni** offre 32 concetti, 32 lezioni e 156 posizioni verificate, oltre a
+- **Lezioni** offre 33 concetti, 33 lezioni e 159 posizioni verificate, oltre a
   diagnosi facoltativa, ripasso, piano di allenamento ed esercizi ricavati dalla revisione.
 - La memoria del coach è facoltativa. Revisioni e progressi salvati usano SQLite
   nella directory `.cache/coach` o in quella impostata da `SCACCHI_DATA_DIR`.

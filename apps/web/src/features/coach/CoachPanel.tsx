@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type FormEvent} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState, type FormEvent} from 'react';
 import type {AnalysisService, AnalysisView} from '../../engine/service.ts';
 import {evidencePacket} from '../../engine/evidence.ts';
 import type {ContextRef} from '../../engine/types.ts';
@@ -54,6 +54,8 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
     const [useGemma,setUseGemma] = useState(true);
     const [saving,setSaving] = useState(false);
     const running = useRef<AbortController|null>(null);
+    const panel = useRef<HTMLElement>(null);
+    const timedRequest = useRef<{start:number;controller:AbortController}|null>(null);
     const past = useRef<{key:string;questions:string[]}>({key,questions:[]});
     const explicit = useRef('');
     const latest = useRef({delivery,view,rememberEligible,played,prefs,useGemma});
@@ -80,6 +82,10 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
 
     async function run(controller:AbortController, prompt:string, infer:boolean, alternative='') {
         const signal=controller.signal;
+        if(new URLSearchParams(location.search).has('m1-metrics')){
+            timedRequest.current={start:performance.now(),controller};
+            panel.current?.removeAttribute('data-first-validated-frame-ms');
+        }
         const {delivery,view,played,prefs,rememberEligible}=latest.current;
         if(!delivery||signal.aborted)return;
         const context=delivery.context;
@@ -191,7 +197,19 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
     }
 
     const visible=output.key===key?output:fresh(key);
-    return <section className="card coach-card" aria-label="Istruttore locale">
+    useLayoutEffect(()=>{
+        const measure=timedRequest.current;
+        const element=panel.current;
+        if(!visible.ai.length||!element||!measure||measure.controller.signal.aborted||
+            element.hasAttribute('data-first-validated-frame-ms'))return;
+        const frame=requestAnimationFrame(()=>{
+            if(timedRequest.current===measure&&!measure.controller.signal.aborted){
+                element.setAttribute('data-first-validated-frame-ms',String(performance.now()-measure.start));
+            }
+        });
+        return ()=>cancelAnimationFrame(frame);
+    },[visible.ai]);
+    return <section ref={panel} className="card coach-card" aria-label="Istruttore locale">
         <header className="card-header"><h2>Istruttore locale</h2><small>{({
             ready:'Gemma disponibile',checking:'Verifica Gemma…',model_missing:'Modello assente',offline:'Gemma non raggiungibile',
         } as Record<string,string>)[availability]}</small></header>

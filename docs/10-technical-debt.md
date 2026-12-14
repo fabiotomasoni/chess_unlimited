@@ -62,3 +62,21 @@ curriculum. La distribuzione definitiva resta bloccata.
 | P2 | Migliore mossa globale, regola del quadrato, compensazione e finali di torre oltre l'attività | Obiettivi, alternative equivalenti e casi documentati |
 | P2 | Supporto per la categoria Brillante | Criterio conservativo con casi positivi, negativi e ambigui |
 | P3 | Confronto con Chess.com | Misure comparabili autorizzate |
+
+### Aggiornamento M6.1
+
+- **P1:** matrice Playwright tuttora bloccata dal preflight IPC. Le prove
+  nel browser gestito comprendono studio, computer, allenamento, review,
+  lezioni ed esercizi. Firefox, WebKit indipendente e touch attendibile
+  richiedono una matrice eseguibile.
+- **P1:** qualità del coach e limiti di latenza/contesto oltre il corpus
+  sintetico. Le risposte verificate possono essere pertinenti a una sola
+  parte della domanda o insufficienti per stabilire il piano tattico.
+- **P1:** sorgente corrispondente e ridistribuzione. Quattro WASM hanno reti
+  verificate nella memoria inizializzata. Restano ricompilazione indipendente,
+  ASM.JS e perimetro completo del materiale redistribuibile.
+- **P2:** la migliore mossa è disponibile in un insieme ristretto verificato.
+  Una selezione più ampia richiederà ulteriori casi stabili. La categoria
+  Brillante resta indisponibile per assenza di una validazione conservativa.
+- **P2:** profilazione prolungata, ritenzione vicino al contesto massimo,
+  avvio a freddo, isolamento di rete a livello browser e rilascio GPU aperti.

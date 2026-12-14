@@ -11,7 +11,7 @@ import chess
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'apps/backend/src'))
-from chess_coach.learning_proof import prove, VERSION
+from chess_coach.learning_proof import best_move_references, prove, VERSION
 
 ROOT_BOARD=chess.Board()
 DEST=ROOT/'curriculum/catalog.json'
@@ -148,6 +148,8 @@ def build():
                           prompt=prompt+((' SAN richiesta: '+board.san(chess.Move.from_uci(target))+'.') if key=='notation' else
                                          (' Pezzo indicato: '+target+'.' if key=='protect' else '')),
                           proof=proof,difficulty=int(difficulty),verifier=VERSION)
+            if key == 'stockfish-best':
+                exercise['engineLines'] = best_move_references()[fen]['deep']
             if key=='enpassant' and board.move_stack:
                 exercise.update(root=board.root().fen(en_passant='fen'),history=[m.uci() for m in board.move_stack])
             exercises.append(exercise)
