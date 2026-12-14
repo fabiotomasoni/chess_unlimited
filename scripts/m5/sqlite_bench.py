@@ -27,7 +27,8 @@ def bench():
         repo.configure(Preferences(consent=True,level=2,minutes=15))
         writes=[]
         reads=[]
-        for i,item in enumerate(catalog()['exercises']):
+        exercises=catalog()['exercises']
+        for i,item in enumerate(exercises):
             action=Save.model_validate(dict(version=1,exercise=item['id'],expected=0,action={'kind':'hint'}))
             start=perf_counter()
             repo.add(str(UUID(int=i)),action)
@@ -36,7 +37,7 @@ def bench():
             start=perf_counter()
             profile=repo.view()
             reads.append((perf_counter()-start)*1000)
-        assert len(profile['attempts'])==150
+        assert len(profile['attempts'])==len(exercises)
         return dict(method='SQLite local, synthetic attempts',write_ms=dist(writes),read_ms=dist(reads))
 
 

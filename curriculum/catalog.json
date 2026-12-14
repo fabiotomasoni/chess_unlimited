@@ -598,6 +598,42 @@
         "protect-2e7c8b436927"
       ],
       "status": "available"
+    },
+    {
+      "id": "opposition",
+      "area": "finali",
+      "difficulty": 2,
+      "mode": "guided",
+      "requires": [
+        "king-end"
+      ],
+      "title": "Opposizione diretta",
+      "explanation": "I re sono in opposizione diretta quando sono sulla stessa traversa o colonna, con una sola casa tra loro. Qui devi ottenere quella configurazione e lasciare il tratto all’avversario. Le mosse di pedone possono cambiare chi è costretto a cedere terreno.",
+      "prompt": "Muovi il re in opposizione diretta e lascia il tratto all’avversario.",
+      "exercises": [
+        "opposition-f19538681541",
+        "opposition-3991b9db919c",
+        "opposition-d6c3034e63b5"
+      ],
+      "status": "available"
+    },
+    {
+      "id": "rook-seventh",
+      "area": "finali",
+      "difficulty": 2,
+      "mode": "comparative",
+      "requires": [
+        "open-file"
+      ],
+      "title": "Attivare la torre sulla settima",
+      "explanation": "Nel finale una torre sulla penultima traversa dell’avversario può limitare il re e attaccare i pedoni. Confronta le case di ingresso e controlla se la torre può essere presa. Il criterio verifica la sicurezza immediata della torre, senza valutare l’intero finale.",
+      "prompt": "Porta la torre sulla penultima traversa avversaria senza consentire una cattura immediata della torre.",
+      "exercises": [
+        "rook-seventh-ab7d8b5142fd",
+        "rook-seventh-1e91b629c1ad",
+        "rook-seventh-d5d1cd225b79"
+      ],
+      "status": "available"
     }
   ],
   "exercises": [
@@ -2979,6 +3015,90 @@
         "b8a6": {},
         "b8c6": {},
         "c8b7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "opposition-f19538681541",
+      "concept": "opposition",
+      "root": "8/8/4k3/8/8/3K4/P7/8 w - - 0 1",
+      "history": [],
+      "goal": "opposition",
+      "target": null,
+      "prompt": "Muovi il re in opposizione diretta e lascia il tratto all’avversario.",
+      "proof": {
+        "d3e4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "opposition-3991b9db919c",
+      "concept": "opposition",
+      "root": "8/p7/3k4/8/8/4K3/8/8 b - - 0 1",
+      "history": [],
+      "goal": "opposition",
+      "target": null,
+      "prompt": "Muovi il re in opposizione diretta e lascia il tratto all’avversario.",
+      "proof": {
+        "d6e5": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "opposition-d6c3034e63b5",
+      "concept": "opposition",
+      "root": "8/8/8/8/5k2/2K5/6P1/8 w - - 0 1",
+      "history": [],
+      "goal": "opposition",
+      "target": null,
+      "prompt": "Muovi il re in opposizione diretta e lascia il tratto all’avversario.",
+      "proof": {
+        "c3d4": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "rook-seventh-ab7d8b5142fd",
+      "concept": "rook-seventh",
+      "root": "6k1/5p2/8/8/8/8/8/R5K1 w - - 0 1",
+      "history": [],
+      "goal": "rook-seventh",
+      "target": null,
+      "prompt": "Porta la torre sulla penultima traversa avversaria senza consentire una cattura immediata della torre.",
+      "proof": {
+        "a1a7": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "rook-seventh-1e91b629c1ad",
+      "concept": "rook-seventh",
+      "root": "r5k1/8/8/8/8/8/5P2/6K1 b - - 0 1",
+      "history": [],
+      "goal": "rook-seventh",
+      "target": null,
+      "prompt": "Porta la torre sulla penultima traversa avversaria senza consentire una cattura immediata della torre.",
+      "proof": {
+        "a8a2": {}
+      },
+      "difficulty": 2,
+      "verifier": 1
+    },
+    {
+      "id": "rook-seventh-d5d1cd225b79",
+      "concept": "rook-seventh",
+      "root": "2k5/1p6/8/8/7R/8/6K1/8 w - - 0 1",
+      "history": [],
+      "goal": "rook-seventh",
+      "target": null,
+      "prompt": "Porta la torre sulla penultima traversa avversaria senza consentire una cattura immediata della torre.",
+      "proof": {
+        "h4h7": {}
       },
       "difficulty": 2,
       "verifier": 1

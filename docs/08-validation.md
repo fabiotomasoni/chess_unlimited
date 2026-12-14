@@ -152,3 +152,12 @@ rimane distinto e il preflight bloccato non vale come prova E2E.
 Il runner M5 include i corpus precedenti e tutte le prove didattiche.
 Il test del catalogo ricontrolla soluzioni e varianti. CLI, ASGI e browser
 restano livelli distinti. Il preflight bloccato lascia aperto il runner reale.
+
+## M6
+
+`python scripts/m6/run.py --independent` esegue il blocco offline e si usa
+per la parità della copia. La modalità completa tenta anche launcher e runner
+browser e conserva lo stato dei gate da verificare. Il browser gestito è una
+prova distinta. `scripts/m6/python_audit.py` consulta soltanto nomi e versioni
+pubbliche dei pacchetti del lock Python. `npm audit` verifica il grafo npm. Il flag
+`--advisories` include entrambi nel comando unificato.

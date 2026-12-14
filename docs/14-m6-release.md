@@ -1,0 +1,100 @@
+# M6 — Registro di rilascio
+
+## Funzioni disponibili e prove
+
+| Area | Disponibilità | Verifica |
+| --- | --- | --- |
+| Studio | Scacchiera, mosse SAN e speciali, PGN/FEN, rami, annotazioni | Test M1, smoke con input SAN nel browser |
+| Stockfish | Analisi progressiva, MultiPV, partite contro il computer, fallback single-thread, cache e prediction | Test M2, WASM/UCI CLI, 2 thread osservati nel browser gestito |
+| Coach | Evidenze, confronto, feedback deterministico, memoria facoltativa, domanda contestuale | Test M3/M3.1, chiamate reali via ASGI e flusso browser con Gemma |
+| Game Review | Tre profili, analisi approfondita selettiva, checkpoint, filtri, accuratezza e riepilogo | Test M4, CLI fino a 192 semimosse, revisione breve nel browser |
+| Lezioni | 32 lezioni e 156 posizioni, diagnosi, consigli, ripasso e progressi | Test M5/M6, apertura lezione e suggerimento nel browser |
+| Finali | Opposizione diretta e ingresso sicuro della torre in settima | 6 posizioni curate e test indipendenti delle mosse attese |
+| Avvio e packaging | Server locale unificato, build, pacchetto preliminare e manifest | Suite HTTP, riproducibilità offline e verifica archivio nel report |
+
+Il frontend React usa Chessground per la presentazione e Chess.js per
+la legalità. Stockfish emette risultati attraverso lo scheduler condiviso.
+Python verifica evidenze e rende le proposizioni composte da Gemma.
+SQLite conserva separatamente revisioni, osservazioni e allenamento.
+
+## Aspetti operativi
+
+- Il launcher richiede una build esistente, apre un singolo listener su loopback
+  e verifica SQLite e l'istanza Ollama già in funzione. La directory predefinita
+  è `.cache/coach`. Il browser è facoltativo. Il launcher chiude il proprio server
+  senza intervenire su processi Ollama esterni.
+- Gli slot cache interattivi e Game Review condividono il tetto di 16 MiB
+  in payload serializzato, con 8 MiB per ciascun insieme e limiti di 128 e
+  640 snapshot. La compatibilità delle ricerche resta trasversale. LRU e
+  invalidazione mantengono i consueti vincoli su posizione, profilo e qualità.
+  Per riprese persistenti si usa il checkpoint di Game Review.
+- La prediction segue la prima continuazione Stockfish solo sulla linea viva.
+  Il budget è 250 ms per candidato. Il benchmark riporta separatamente costo
+  inutilizzato e accessi hit/miss. Il risultato indica una continuazione teorica.
+- Gemma riceve le relazioni didattiche ammesse per ogni evidenza. Il prompt chiede
+  fino a 3 blocchi automatici o 4 espliciti. Restano 8192 token di contesto
+  richiesto e budget 192/384. Il backend valida l'intero piano prima dello
+  streaming NDJSON dei blocchi. Il feedback deterministico viene emesso prima
+  dell'inferenza.
+- L'opposizione verifica la geometria dei due re e il tratto successivo.
+  Posizioni con mosse di riserva richiedono una valutazione separata.
+  L'attività della torre verifica l'ingresso sulla penultima traversa senza
+  cattura legale immediata. Il criterio non assegna un risultato teorico al
+  finale. Gli esercizi di migliore mossa globale restano incompleti.
+- Il launcher non abilita CORS o proxy forwarding. I gestori locali verificano
+  origine e limiti. Un target HTTP privo di slash iniziale è rifiutato.
+  Il server di sviluppo Vite resta confinato al loopback, con WebSocket disabilitato.
+- La cancellazione applicativa opera sulle tabelle pertinenti. SQLite usa
+  journal DELETE e secure_delete nella connessione. La copia e il pacchetto
+  escludono anche i file laterali. Recuperabilità su supporti, snapshot o
+  backup resta fuori dalle prove.
+
+## Riproduzione e pacchetto
+
+```sh
+python scripts/m6/run.py --independent
+python scripts/m1/verify-sanitized.py --milestone m6
+python scripts/m6/package.py
+```
+
+Il verificatore usa il lock npm offline e ricostituisce la wheelhouse locale
+prima dell'installazione Python con hash. La copia con indice neutro e storico
+vuoto permette il confronto byte a byte senza commit. Il packaging genera un
+archivio locale preliminare con USTAR, gzip senza nome o timestamp e un manifest
+SHA-256 per sorgenti e dist. Il pacchetto lascia fuori Git, modelli, cache, dati,
+ambienti virtuali e dipendenze installate.
+
+Per un futuro rilascio autorizzato servono tutti i gate M6, una revisione
+indipendente del contenuto e delle attribuzioni, verifica delle condizioni di
+ridistribuzione di Stockfish/NNUE e del corrispondente sorgente, ripetizione del
+gate strict sullo storico e sul pacchetto effettivamente destinati al pubblico.
+La copia originaria resta esclusa dalla pubblicazione.
+
+## Fonti e licenze
+
+I lock e le distinte in `third_party` coprono React, strumenti TypeScript,
+Chessground, Chess.js, Stockfish, pacchetti Python, SVG e relative attribuzioni.
+Chessground e Stockfish hanno obblighi GPL. Gli SVG locali provengono dal set
+registrato nella distinta. Fixture e lezioni sono sintetiche. Nessun font
+remoto è richiesto. Gli URL immutabili e gli hash di Stockfish WASM sono
+registrati in `third_party/stockfish.json`. Gemma 4 ha una licenza distinta
+pubblicata da [Gemma Docs](https://gemma.ai/resources/apache-2/); i pesi
+Ollama restano separati dal pacchetto.
+
+## Copertura dei benchmark
+
+- `scripts/m4/bench.ts --deep-40` e `--stress` per review e cache. Aggiungere
+  `--legacy-cache` per la cache originaria.
+- `scripts/m6/prediction.ts` su 40 semimosse preesistenti, con finestre di
+  inattività artificialmente complete. `--two` misura due candidati.
+- `scripts/m6/gemma.py` per ASGI e Ollama reali, con posizioni sintetiche.
+- `scripts/m6/gemma_http.py` per streaming HTTP e chiusura lato client.
+- `scripts/m5/sqlite_bench.py` per salvataggio e lettura dei progressi.
+- `scripts/m6/http_smoke.py` per avvio, porta occupata, SQLite e arresto.
+
+I risultati CLI e ASGI non sostituiscono input→frame e latenza visibile in
+browser. Le prove browser gestite non completano la matrice Chromium
+Playwright, Firefox, WebKit e touch attendibile.
+
+[Report di accettazione M6](../benchmarks/reports/m6/report.md) ·
+[Debito tecnico](10-technical-debt.md)

@@ -216,3 +216,11 @@ applicativa e copertura tattica limitata. M5 e M6 non sono autorizzate.
 
 M5 è autorizzata con riserva e resta PARTIAL per le verifiche applicative
 reali e le lacune del catalogo avanzato. M6 non è autorizzata.
+
+## M6 — Chiusura della roadmap originaria
+
+M6 PARTIAL. La build preliminare `0.1.0-rc.1` ha esecuzione locale,
+consolidamenti a coach, cache e lezioni e verifiche eseguite via CLI, ASGI
+e browser gestito. La matrice E2E obbligatoria, la qualità didattica
+(Gemma 4) nell'insieme delle modalità e i gate di rilascio restano aperti.
+Esiti distinti nel [report M6](../benchmarks/reports/m6/report.md).

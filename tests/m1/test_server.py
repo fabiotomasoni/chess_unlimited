@@ -7,7 +7,7 @@ from chess_coach.app import app
 
 
 def test_local_server_health_and_isolation():
-    with TestClient(app) as client:
+    with TestClient(app, base_url='http://localhost') as client:
         response=client.get('/health')
         assert response.json()=={'milestone':'M1','status':'ready'}
         assert response.headers['cross-origin-opener-policy']=='same-origin'
@@ -17,7 +17,7 @@ def test_local_server_health_and_isolation():
 
 
 def test_build_and_local_assets_are_served():
-    with TestClient(app) as client:
+    with TestClient(app, base_url='http://localhost') as client:
         assert client.get('/').status_code==200
         assert '<title>Scacchi' in client.get('/').text
         assert client.get('/pieces/classic/wK.svg').headers['content-type'].startswith('image/svg+xml')

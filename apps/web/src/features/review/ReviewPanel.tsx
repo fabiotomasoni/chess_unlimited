@@ -12,6 +12,10 @@ import {PRESETS, RULE_VERSION, positionScore, reviewId, statistics, type Preset,
 import {fromReview,type Exercise} from '../learning/model.ts';
 import './review.css';
 
+function focusHeading(element: HTMLHeadingElement | null) {
+    element?.focus();
+}
+
 type Saved = {id:string; preset:Preset; plies:number; reviewed:number; finished:boolean};
 type Stored = Checkpoint & {id:string; header:ReviewHeader; revision:number; finished:boolean};
 const API='/api/v1/reviews';
@@ -97,7 +101,7 @@ export function ReviewPanel({game,service,onClose,memory,onExercise,suspended=fa
     }
 
     return <main className="review-page">
-        <header className="review-head"><div><h1>Revisione partita</h1><p>{job?.header.game.moves.length??game.moves.length} semimosse nella linea principale</p></div>
+        <header className="review-head"><div><h1 tabIndex={-1} ref={focusHeading}>Revisione partita</h1><p>{job?.header.game.moves.length??game.moves.length} semimosse nella linea principale</p></div>
             <button onClick={onClose}>Torna allo studio</button></header>
         <div className="review-controls">
             <label>Profilo <select value={preset} onChange={e=>setPreset(e.target.value as Preset)} disabled={starting||!!job}>

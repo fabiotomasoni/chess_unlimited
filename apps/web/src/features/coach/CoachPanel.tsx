@@ -98,7 +98,7 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
                 if(found.session_id!==context.session_id||found.node_id!==context.node_id||
                     found.revision!==context.revision||found.position_key!==context.position_key)return;
                 if(event.kind==='deterministic')setOutput(previous=>({
-                    ...(previous.key===key?previous:fresh(key)),deterministic:event.blocks??[],answer:prompt,
+                    ...(previous.key===key?previous:fresh(key)),deterministic:event.blocks??[],ai:[],answer:prompt,
                     limit:[alternative&&!alternate?'La mossa richiesta non dispone di una linea verificata in questa posizione.':'',event.limit].filter(Boolean).join(' '),
                     status:infer?'Elaborazione con Gemma…':'Feedback deterministico disponibile',
                 }));

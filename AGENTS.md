@@ -162,3 +162,12 @@ M5 è autorizzata con riserva. M6 rimane non autorizzata. Seguire
 indipendentemente da Gemma. La modalità didattica non altera la partita.
 Per regressioni e copia offline usare `scripts/m5/run.py` e il verificatore
 con `--milestone m5`. Non promuovere le verifiche Gemma o E2E senza prova reale.
+
+## M6 — Validazione e rilascio
+
+Il comando `python scripts/m6/run.py` conserva esiti separati per ambiente.
+Usare `--independent` per la parità della copia neutra, evitando la creazione di
+commit. Il launcher serve la build con API sullo stesso loopback. Usare dati
+sintetici e una directory dati separata per test e benchmark. Verificare gli
+archivi con il gate prima di qualsiasi autorizzazione alla pubblicazione.
+Riferimenti correnti in `docs/14-m6-release.md` e `benchmarks/reports/m6/report.md`.

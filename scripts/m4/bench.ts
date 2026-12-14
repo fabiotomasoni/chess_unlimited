@@ -1,26 +1,13 @@
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import {createInterface} from 'node:readline';
-import {UciEngine,type UciWorker} from '../../apps/web/src/engine/transport.ts';
+import {cli} from '../m6/stockfish-cli.ts';
+import {UciEngine} from '../../apps/web/src/engine/transport.ts';
+import {AnalysisCache} from '../../apps/web/src/engine/cache.ts';
 import {SearchScheduler} from '../../apps/web/src/engine/scheduler.ts';
 import {profile} from '../../apps/web/src/engine/profile.ts';
 import {ReviewEngine} from '../../apps/web/src/features/review/engine.ts';
 import {PRESETS,RULE_VERSION,reviewId,statistics,lineEvidence,type Preset,type ReviewGame} from '../../apps/web/src/features/review/model.ts';
 import corpus from '../../tests/m4/fixtures/games.json' with {type:'json'};
 
-function cli():UciWorker{
-    const processHandle=spawn(process.execPath,['node_modules/stockfish/bin/stockfish-19-single.js'],{stdio:['pipe','pipe','ignore']});
-    const lines=createInterface({input:processHandle.stdout});
-    const worker:UciWorker={
-        onmessage:null,onerror:null,onmessageerror:null,
-        postMessage(command){processHandle.stdin.write(command+'\n');},
-        terminate(){lines.close();processHandle.kill();},
-    };
-    lines.on('line',data=>worker.onmessage?.({data}));
-    processHandle.on('error',error=>worker.onerror?.(error));
-    processHandle.stdin.on('error',error=>worker.onerror?.(error));
-    return worker;
-}
 function dist(values:number[]){
     const sorted=[...values].sort((a,b)=>a-b);
     const n=sorted.length;
@@ -29,12 +16,12 @@ function dist(values:number[]){
 }
 const config=profile(1,64);
 const raw=new UciEngine(cli,config);
-const scheduler=new SearchScheduler(raw);
+const scheduler=new SearchScheduler(raw,process.argv.includes('--legacy-cache')?new AnalysisCache(16*1024*1024,128,0):undefined);
 const groups=[];
 const references=[];
 try{
     await raw.initialize();
-    const plan:[string,Preset][]=process.argv.includes('--smoke')?
+    const plan:[string,Preset][]=process.argv.includes('--stress')?[['synthetic-192','quick']]:process.argv.includes('--deep-40')?[['synthetic-40','deep']]:process.argv.includes('--smoke')?
         [['fools-mate','quick'],['promotion','standard'],['stalemate','quick'],['castle','quick'],['en-passant','quick']]:
         [['synthetic-40','quick'],['synthetic-40','standard'],['synthetic-40','deep'],
          ['synthetic-80','quick'],['synthetic-120','quick'],['synthetic-192','quick']];
@@ -77,7 +64,7 @@ try{
             groups.push({id,preset,cache,plies:result.rows.length,first_ms:first,first_confirmed_ms:verified||null,scan_ms:scan,complete_ms:elapsed,
                 plies_per_s:result.rows.length*1000/elapsed,scan_intervals_ms:dist(intervals),
                 depths:dist(result.rows.map(row=>row.depth)),confirmed:result.rows.filter(row=>row.confirmed).length,
-                refined:result.deepDone.length,hits,misses,hit_rate:hits/(hits+misses),summary_ms:summary,evidence_replay_ms:dist(extraction)});
+                refined:result.deepDone.length,hits,misses,hit_rate:hits/(hits+misses),cache_entries:scheduler.cache.size,cache_serialized_bytes:scheduler.cache.estimatedBytes,summary_ms:summary,evidence_replay_ms:dist(extraction)});
             if(id==='synthetic-40'&&preset==='standard'&&cache==='cold'){
                 for(const [i,row] of result.rows.entries()){
                     references.push({index:i,fen:engine.plies[i].position.fen,played:descriptor.moves[i],best:row.best.alternatives[0],

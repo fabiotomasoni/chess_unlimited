@@ -1,34 +1,77 @@
 # AI Chess Coach
 
-Studio scacchistico locale e gratuito. M2 integra Stockfish WASM in Web Worker:
-analisi progressiva, MultiPV, prediction limitata, cache, barra e gioco contro
-il computer. La scacchiera M1 conserva regole Chess.js, navigazione con varianti,
-annotazioni e PGN/FEN. M3 aggiunge un coach locale con evidenze verificate,
-feedback deterministico, adattamento didattico e memoria SQLite opzionale.
+Scacchi, analisi e allenamento su un unico computer. Gioca contro Stockfish,
+studia una variante, rivedi una partita o esercitati con lezioni interattive.
+Il coach deterministico usa evidenze riproducibili. Gemma è un aiuto facoltativo
+per selezionare e ordinare quelle evidenze.
 
-React, TypeScript, Chessground e gli SVG classici usano risorse locali. Python
-serve la build; nessun servizio cloud è richiesto. L’adattamento facoltativo usa Ollama con il solo modello `gemma4:12b`.
-La validazione M3 con modello reale e browser resta PARTIAL.
+**Stato del rilascio** · M6 PARTIAL. La build `0.1.0-rc.1` è preliminare.
+I risultati e i gate aperti sono nel [report M6](benchmarks/reports/m6/report.md).
 
-M2 ha implementazione funzionale PASS e validazione E2E PARTIAL; vedere il report.
-M1/M1.1 restano PARTIAL per touch, emulazione mobile e runner E2E CLI mancanti.
-La distribuzione definitiva è bloccata fino alla chiusura del debito tecnico;
-lo stato privacy del repository originale è valutato separatamente dalla copia
-sanitizzata.
+## Installazione e avvio
 
-Dalla radice del progetto, con toolchain e ambiente virtuale attivi:
+Servono Python 3.11 o successivo, Node 24 con npm e un browser con WebAssembly,
+Web Worker e moduli ES. Segui la versione Node in `.node-version` per riprodurre
+la build. L’installazione iniziale può richiedere la rete. Dalla radice:
 
 ```sh
 python3 scripts/m0/bootstrap.py
-npm run build
-python3 -m uvicorn chess_coach.app:app --app-dir apps/backend/src --host 127.0.0.1 --port 8767 --no-access-log
 ```
 
-Aprire `http://127.0.0.1:8767`. Lo studio interattivo resta in memoria: esportare il PGN per
-conservarlo. La memoria opzionale del coach conserva osservazioni di allenamento. Non è prevista assistenza durante partite competitive online.
+Usa l’interprete di `.venv` e Node 24 attivi per compilare e aprire lo studio:
+
+```sh
+npm run build
+python scripts/m6/launch.py --open
+```
+
+Il launcher serve frontend e API dallo stesso indirizzo locale. La porta
+predefinita è 8767 e si può scegliere con `--port`. Senza `--open` indica
+l’indirizzo da aprire. Interrompi con Ctrl+C. Una porta occupata richiede una
+porta diversa. Per errori SQLite controlla i permessi sulla directory dati.
+
+Per le spiegazioni AI lancia Ollama con il modello `gemma4:12b` già disponibile
+e abilita **Usa Gemma**. Il launcher verifica la disponibilità sulla porta
+standard locale e mantiene operativo il coach deterministico quando Ollama è
+spento. Il modello è installato separatamente e segue i termini del distributore.
+
+## Utilizzo e dati
+
+- **Studio** offre PGN/FEN, varianti, annotazioni, tastiera e partite contro il computer.
+  La partita in studio è in memoria. Per conservarla esporta il PGN.
+- **Game Review** analizza la linea principale con tre profili, confronto delle
+  alternative, momenti critici, accuratezza e ripresa da checkpoint locale.
+- **Lezioni** offre 32 concetti, 32 lezioni e 156 posizioni verificate, oltre a
+  diagnosi facoltativa, ripasso, piano di allenamento ed esercizi ricavati dalla revisione.
+- La memoria del coach è facoltativa. Revisioni e progressi salvati usano SQLite
+  nella directory `.cache/coach` o in quella impostata da `SCACCHI_DATA_DIR`.
+  Le operazioni di cancellazione applicative rimuovono le righe pertinenti.
+- Asset, motore, lezioni e feedback deterministico sono locali. Per usare Gemma
+  offline devono essere già installati Ollama e il modello.
+- Il progetto esclude l’assistenza durante partite competitive online.
+
+## Test e contributi
+
+```sh
+python scripts/m6/run.py
+python scripts/m6/run.py --independent
+```
+
+La modalità indipendente copre build, controlli privacy, dipendenze locali,
+catalogo e suite senza browser. Il comando completo segnala i gate da verificare
+prima del rilascio. Il [registro tecnico](docs/14-m6-release.md) descrive
+architettura effettiva, benchmark, riproducibilità e procedura di packaging.
+
+Il codice è GPL-3.0-or-later. Le attribuzioni sono in `third_party`.
+Lo storico originale è bloccato per la pubblicazione. Usa una copia neutra e
+applica [AGENTS.md](AGENTS.md) e il [gate privacy](docs/07-privacy.md) prima di
+proporre contributi pubblicabili.
 
 | Documento | Contenuto |
 | --- | --- |
+| [Guida M6](docs/14-m6-release.md) | Avvio, prove, funzionalità e gate di rilascio |
+| [Game Review](docs/12-m4-review.md) | Profili, accuratezza e checkpoint |
+| [Apprendimento](docs/13-m5-learning.md) | Curriculum, ripassi e persistenza |
 | [Istruttore M3](docs/11-m3-coach.md) | API, rilevatori, modello, fallback e memoria |
 | [Report M3](benchmarks/reports/m3/report.md) | Esiti e misure separate per ambiente |
 | [Motore M2](docs/09-m2-engine.md) | Architettura effettiva, configurazione, priorità, cache e classificazione |
@@ -43,48 +86,3 @@ conservarlo. La memoria opzionale del coach conserva osservazioni di allenamento
 | [Guida M0](docs/05-m0-guide.md) | Toolchain e benchmark motori |
 | [Report M0](benchmarks/reports/latest/report.md) | Baseline motori anonimizzata |
 | [Fonti](docs/04-sources.md) | Documentazione e licenze |
-
-```sh
-python3 scripts/m3/run.py
-python3 scripts/m2/run.py
-python3 scripts/m1/run.py
-python3 scripts/m1/run.py --browser
-python3 scripts/privacy/audit.py --strict
-python3 scripts/privacy/sanitize.py
-```
-
-Lo storico originale resta bloccato per la pubblicazione. Una copia sanitizzata
-è distinta dal repository originale e deve superare il gate strict. Nessuna
-pubblicazione o riscrittura distruttiva viene eseguita automaticamente.
-Il codice è GPL-3.0-or-later; le licenze e attribuzioni upstream sono conservate
-in `third_party`. Nessuna dipendenza aggiunta in M1, M2 o M3.
-
-Il consolidamento M1.1 e i fallback consentiti sono descritti in
-[Verifiche autonome](docs/08-validation.md). Gli esiti aggiornati sono nel
-[report M1.1](benchmarks/reports/m1-1/report.md). Le prove DOM non sostituiscono
-la matrice E2E; il suo blocco mantiene M1 PARTIAL.
-
-Per i test browser M2 usare `python3 scripts/m2/run.py --browser`: il runner
-avvia il proprio server e distingue BLOCKED da FAIL. Se il lancio CLI è negato,
-sono disponibili le pagine locali `/m2-validation.html` (motore e benchmark) e
-`/m2-app-validation.html` (React reale, controlli DOM sintetici). La matrice M1
-resta attiva; i test DOM non equivalgono a E2E con touch attendibile.
-
-M3.1 consolida il coach con 169 posizioni di riferimento, confronti concreti
-fra le risposte, verifica semantica prima della pubblicazione e memoria
-facoltativa con due categorie. Le prove con Gemma reale e nel browser restano
-aperte. Esiti e misure nel [report M3.1](benchmarks/reports/m3-1/report.md).
-
-## Game Review M4
-
-La revisione inizia dalla linea viva, conserva la partita originale e mostra
-la scansione prima degli approfondimenti. Sono disponibili tre profili,
-ripresa da checkpoint locale e riepilogo deterministico.
-[Guida M4](docs/12-m4-review.md) e [report M4](benchmarks/reports/m4/report.md).
-
-## Lezioni M5
-
-Il curriculum locale offre 30 schede, 150 posizioni, diagnosi facoltativa,
-ripassi e piano di allenamento. Apri **Lezioni** o genera un esercizio
-verificabile da Game Review. [Guida M5](docs/13-m5-learning.md) e
-[report M5](benchmarks/reports/m5/report.md).

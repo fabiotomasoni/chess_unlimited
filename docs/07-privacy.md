@@ -118,3 +118,8 @@ Eventi, preferenze e posizioni generate con consenso restano nel database
 privato. La revoca interrompe la raccolta. La cancellazione didattica non
 cancella partite, memoria del coach o revisioni. Il catalogo e le fixture
 pubblicabili sono sintetici e senza intestazioni personali.
+
+In M6 la procedura senza commit è `python scripts/m1/verify-sanitized.py --milestone m6`.
+L'archivio preliminare proviene dalla copia verificata e include un manifest di
+hash. Nessun database di utilizzo, file laterale SQLite o storico Git entra nel
+pacchetto. Le prove HTTP e Gemma usano soltanto dati sintetici.

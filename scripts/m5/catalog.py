@@ -115,11 +115,14 @@ def build():
     exercises=[]
     used=set(previous)
     for record in (ROOT/'curriculum/lessons.tsv').read_text().splitlines():
-        key,area,difficulty,mode,requires,title,explanation,prompt=record.split('\t')
+        key,area,difficulty,mode,requires,title,explanation,prompt,*curated=record.split('\t')
         concept=dict(id=key,area=area,difficulty=int(difficulty),mode=mode,
                      requires=[] if requires=='-' else requires.split(','),title=title,explanation=explanation,prompt=prompt)
         members=[]
-        for board in pool:
+        candidates = [chess.Board(fen) for fen in curated] if curated else pool
+        for board in candidates:
+            if curated and (not board.is_valid() or board.is_game_over()):
+                raise ValueError('INVALID_CURATED_POSITION')
             placement=board.board_fen()
             if placement in used or not feasible(board,key):
                 continue
@@ -151,6 +154,8 @@ def build():
             members.append(id)
             if len(members)==5:
                 break
+        if curated and len(members) != len(curated):
+            raise ValueError('CURATED_EXERCISE_REJECTED')
         concepts.append(dict(concept,exercises=members,status='available' if members else 'unavailable'))
     return dict(version=VERSION,concepts=concepts,exercises=exercises)
 

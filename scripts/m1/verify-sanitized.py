@@ -65,7 +65,7 @@ def verify(milestone="m1"):
     command('copy-python-install',[python,'-m','pip','install','--no-index','--find-links',wheels,'--require-hashes','-r','requirements.lock'])
     command('copy-python-check',[python,'-m','pip','check'])
     command('copy-npm-ci',[shutil.which('npm',path=env['PATH']),'ci','--offline','--cache',ROOT/'.cache/npm','--no-fund','--no-audit'])
-    command('copy-checks',[python,f'scripts/{milestone}/run.py'])
+    command('copy-checks',[python,f'scripts/{milestone}/run.py',*(['--independent'] if milestone == 'm6' else [])])
     checks=json.loads((target/f'.cache/{milestone}/checks.json').read_text())
     original_files=public_files(ROOT)
     identical=public_files(target)==original_files and all((target/f).read_bytes()==(ROOT/f).read_bytes() for f in original_files)
@@ -89,7 +89,7 @@ def verify(milestone="m1"):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5'],default='m1');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5','m6'],default='m1');args=parser.parse_args()
     try:verify(args.milestone)
     except Exception:
         print('Sanitized validation incomplete; private diagnostics retained.')

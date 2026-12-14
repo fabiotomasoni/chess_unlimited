@@ -48,3 +48,17 @@ Mancano Gemma reale, qualità e contesa, bind locale, Playwright reale,
 touch, emulazione mobile, compatibilità e profilazione browser. Restano
 aperti stima finale delle risorse M4, Brillante e argomenti avanzati del
 curriculum. La distribuzione definitiva resta bloccata.
+
+## Registro consolidato M6
+
+| Priorità | Voce aperta | Condizione di chiusura |
+| --- | --- | --- |
+| P0 | Storico originale identificativo, escluso dalla pubblicazione | Distribuire soltanto un nuovo storico autorizzato e verificato con il gate strict |
+| P1 | E2E obbligatorio, touch e compatibilità browser | Matrice riproducibile superata. Chromium CLI resta bloccato da IPC |
+| P1 | Qualità e copertura del modello in tutti i flussi | Rubrica, casi comparativi e prove con Gemma attraverso ogni modalità |
+| P1 | Conformità del pacchetto destinato alla pubblicazione | Confermare disponibilità e sufficienza del sorgente corrispondente Stockfish/NNUE e rieseguire audit |
+| P2 | Contesto reale, latenza percepita e rilascio risorse Gemma | Evidenze alle soglie del budget, test a freddo, profiling e contesa ripetibile |
+| P2 | Accessibilità, profiling memoria e long task | Desktop, tablet, mobile, tecnologie assistive e stress prolungato |
+| P2 | Migliore mossa globale, regola del quadrato, compensazione e finali di torre oltre l'attività | Obiettivi, alternative equivalenti e casi documentati |
+| P2 | Supporto per la categoria Brillante | Criterio conservativo con casi positivi, negativi e ambigui |
+| P3 | Confronto con Chess.com | Misure comparabili autorizzate |

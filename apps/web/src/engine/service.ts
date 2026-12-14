@@ -1,6 +1,6 @@
 import {EngineClient} from './client.ts';
 import {SearchScheduler,type Ticket} from './scheduler.ts';
-import {BUDGETS,LEVELS,profile,type Level} from './profile.ts';
+import {BUDGETS,LEVELS,PREDICTION_CANDIDATES,profile,type Level} from './profile.ts';
 import {childPosition,terminalScore,replay} from './uci.ts';
 import {positionKey,type PositionContext} from '../domain/position.ts';
 import {GameSession,type Shape} from '../domain/game.ts';
@@ -65,7 +65,7 @@ export class AnalysisService{
    this.patch({phase:'quick'});const purpose=history?'selected':'current';
    const quick=await this.spec(identity.position,identity,purpose,BUDGETS.quick,this.value.multipv,config);if(!this.current(gen,identity))return;await this.run(quick,apply);if(!this.current(gen,identity))return;
    this.patch({phase:'deep'});const deep=await this.spec(identity.position,identity,purpose,BUDGETS.deep,this.value.multipv,config);if(!this.current(gen,identity))return;const result=await this.run(deep,apply);if(!this.current(gen,identity))return;
-   this.patch({phase:'done'});void this.evaluateMove(gen,identity,config);if(this.value.predictionEnabled)void this.predict(gen,identity,result.analysis,config);
+   this.patch({phase:'done'});void this.evaluateMove(gen,identity,config);if(!history&&this.value.predictionEnabled)void this.predict(gen,identity,result.analysis,config);
    this.idle=setTimeout(()=>{if(!this.current(gen,identity))return;this.patch({phase:'idle'});void this.spec(identity.position,identity,'refine',BUDGETS.idle,this.value.multipv,config).then(request=>this.current(gen,identity)?this.run(request,apply):null).then(()=>{if(this.current(gen,identity))this.patch({phase:'done'});}).catch(()=>{});},750);
   }catch(error){if(!this.current(gen,identity))return;const code=error instanceof Error?error.message:'ENGINE_ERROR';if(code==='CANCELLED'||code==='BACKPRESSURE')return;this.patch({phase:'error',error:code,computerThinking:false},true);}
  }
@@ -76,7 +76,7 @@ export class AnalysisService{
   const best=result.analysis.bestmove;if(!best)throw new Error('COMPUTER_MOVE_UNAVAILABLE');game.play(best);
  }
  private async predict(gen:number,ref:Awaited<ReturnType<GameSession['identity']>>,snapshot:Snapshot,config:Profile){
-  for(const candidate of snapshot.lines.slice(0,2)){
+  for(const candidate of snapshot.lines.slice(0,PREDICTION_CANDIDATES)){
    if(!this.current(gen,ref))return;try{
     const position=childPosition(ref.position,candidate.root_move_uci);if(terminalScore(replay(position)))continue;
     const request=await this.spec(position,{...ref,node_id:null},'prediction',BUDGETS.prediction,this.value.multipv,config);if(!this.current(gen,ref))return;

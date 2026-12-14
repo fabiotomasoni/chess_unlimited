@@ -156,6 +156,16 @@ def prove(board, goal, target=None):
                         good=sum(m.from_square==end for m in again.legal_moves)>prior
                 elif goal=='king-safe':
                     good=kind==chess.KING and sum(board.is_attacked_by(not side,sq) for sq in chess.SquareSet(chess.BB_KING_ATTACKS[end]))<danger
+                elif goal=='opposition':
+                    enemy_king = board.king(not side)
+                    file_gap = abs(chess.square_file(end) - chess.square_file(enemy_king))
+                    rank_gap = abs(chess.square_rank(end) - chess.square_rank(enemy_king))
+                    good = kind == chess.KING and (file_gap, rank_gap) in {(2, 0), (0, 2)} and not board.is_game_over()
+                elif goal=='rook-seventh':
+                    seventh = 6 if side else 1
+                    good = (kind == chess.ROOK and chess.square_rank(start) != seventh and
+                            chess.square_rank(end) == seventh and not board.is_game_over() and
+                            not any(reply.to_square == end and board.is_capture(reply) for reply in board.legal_moves))
                 elif goal=='king-end':
                     good=kind==chess.KING and bool(pawns) and any(chess.square_distance(end,sq)<distance for sq in pawns)
                 elif goal=='survive':

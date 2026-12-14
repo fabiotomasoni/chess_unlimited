@@ -12,6 +12,10 @@ import {curriculum,exercises,lessons,consequence,fromPosition,legalInput,moveLab
 import {diagnosticLevel,plan,recommendations,summarize,type Level} from './adaptive.ts';
 import './learning.css';
 
+function focusHeading(element: HTMLHeadingElement | null) {
+    element?.focus();
+}
+
 type Preferences={consent:boolean;level:Level;minutes:number};
 type Portfolio={preferences:Preferences;attempts:Attempt[];observations:{category:string;count:number}[]};
 type View='lessons'|'exercises'|'plan'|'review'|'progress'|'activity';
@@ -270,7 +274,7 @@ export function LearningPanel({source,service,proposal,onClose}:{source:GameSess
         index===quizResults.length-1&&index%2===0||result==='autonomous');
     const navigation:[View,string][]=[['lessons','Lezioni'],['exercises','Esercizi'],['plan','Allenamento'],['review','Dal gioco'],['progress','Progressi']];
     return <main className="learning-page">
-        <header><h1>Lezioni e allenamento</h1><button disabled={busy} onClick={onClose}>Torna {proposal?'alla revisione':'allo studio'}</button></header>
+        <header><h1 tabIndex={-1} ref={focusHeading}>Lezioni e allenamento</h1><button disabled={busy} onClick={onClose}>Torna {proposal?'alla revisione':'allo studio'}</button></header>
         <nav aria-label="Sezioni didattiche">{navigation.map(([id,label])=><button key={id} disabled={busy} aria-current={view===id?'page':undefined}
             onClick={()=>selectTab(id)}>{label}</button>)}</nav>
         {notice&&<p role="status">{notice}</p>}

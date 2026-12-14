@@ -31,12 +31,12 @@ def test_every_public_exercise_proof_is_recomputed(exercise):
 
 def test_curriculum_distinct_positions_and_acyclic_requirements():
     specs=catalog()
-    assert len(specs['concepts'])==30 and len(specs['exercises'])==150
-    assert len({load_board(ex['root'],ex['history']).board_fen() for ex in specs['exercises']})==150
+    assert len(specs['concepts'])==32 and len(specs['exercises'])==156
+    assert len({load_board(ex['root'],ex['history']).board_fen() for ex in specs['exercises']})==156
     seen=set()
     for lesson in specs['concepts']:
         assert set(lesson['requires'])<=seen
-        assert len(lesson['exercises'])==5
+        assert len(lesson['exercises']) == (3 if lesson['id'] in {'opposition', 'rook-seventh'} else 5)
         seen.add(lesson['id'])
 
 

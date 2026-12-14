@@ -24,3 +24,22 @@ test('duplicate active request IDs reject without replacing or cancelling origin
 test('immediate same-key replacement never joins a cancelled active search',async()=>{const port=new FakePort(),scheduler=new SearchScheduler(port),req=await request();const old=scheduler.submit(req);await tick();old.cancel();const fresh=scheduler.submit({...req,request_id:'replacement',context:{...req.context,revision:1}});await tick();assert.equal(port.calls.length,2);port.finish();const result=await fresh.completed;assert.equal(result.context.revision,1);assert.equal(result.request_id,'replacement');await assert.rejects(old.completed,/CANCELLED/);scheduler.dispose();});
 
 test('depth-limited cache cannot satisfy an unrestricted or different node-limited search',async()=>{const cache=new AnalysisCache(),req=await request({budget:{max_time_ms:700,max_depth:6,max_nodes:null}});cache.put(req,snapshot(req));assert.ok(cache.get(req));assert.equal(cache.get({...req,budget:{...req.budget,max_depth:null}}),null);assert.equal(cache.get({...req,budget:{...req.budget,max_nodes:1000}}),null);});
+
+test('review working set does not evict interactive analysis and shares compatible results', async () => {
+    const cache = new AnalysisCache(1_000_000, 2, 4);
+    const current = await request();
+    cache.put(current, snapshot(current));
+    const review = await Promise.all(Array.from({length: 5}, (_, index) => request({
+        purpose: 'review_deep',
+        context: {...current.context, position_key: 'review-position-' + index},
+    })));
+    for (const entry of review) cache.put(entry, snapshot(entry));
+    assert.ok(cache.get(current));
+    assert.equal(cache.get(review[0]), null);
+    assert.ok(cache.get({...review[1], purpose: 'current'}));
+    assert.equal(cache.estimatedBytes > 0, true);
+    assert.equal(cache.size, 5);
+    cache.clear();
+    assert.equal(cache.estimatedBytes, 0);
+    assert.equal(cache.size, 0);
+});

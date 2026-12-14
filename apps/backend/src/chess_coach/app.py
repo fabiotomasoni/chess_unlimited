@@ -1,5 +1,7 @@
+import os
 from pathlib import Path
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -9,12 +11,14 @@ from .review import review_api
 from .learning import learning_api
 
 ROOT = Path(__file__).resolve().parents[4]
-app = FastAPI(title='Scacchi', docs_url=None, redoc_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost', 'testserver'])
+app = FastAPI(title='Scacchi', docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'])
 
 
 @app.middleware('http')
 async def headers(request, call_next):
+    if not request.scope['path'].startswith('/'):
+        return JSONResponse({'detail': 'INVALID_REQUEST_TARGET'}, status_code=400)
     response = await call_next(request)
     response.headers.update({'Cross-Origin-Opener-Policy': 'same-origin',
                              'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -29,7 +33,8 @@ def health():
     return {'milestone': 'M1', 'status': 'ready'}
 
 
-storage = Storage(ROOT / '.cache' / 'coach' / 'memory.sqlite3')
+data_dir = Path(os.environ.get('SCACCHI_DATA_DIR', ROOT / '.cache' / 'coach')).expanduser()
+storage = Storage(data_dir / 'memory.sqlite3')
 app.include_router(configure_api(storage))
 app.include_router(review_api(storage))
 app.include_router(learning_api(storage))

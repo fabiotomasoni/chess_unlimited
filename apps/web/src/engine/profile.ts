@@ -8,4 +8,5 @@ export function profile(threads:1|2=2,hash_mib:32|64=64,skill=20):Profile{
 }
 export const LEVELS={beginner:{label:'Iniziale',skill:2,budget:{max_time_ms:350,max_depth:6,max_nodes:null}},club:{label:'Intermedio',skill:10,budget:{max_time_ms:700,max_depth:12,max_nodes:null}},strong:{label:'Avanzato',skill:20,budget:{max_time_ms:1200,max_depth:null,max_nodes:null}}} as const;
 export type Level=keyof typeof LEVELS;
+export const PREDICTION_CANDIDATES = 1;
 export const BUDGETS={quick:200,deep:1200,idle:2800,prediction:250,assessment:700} as const;
