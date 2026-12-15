@@ -89,7 +89,7 @@ def verify(milestone="m1", candidate=None):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5','m6'],default='m1');parser.add_argument('--candidate', choices=['m6-1']);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--milestone',choices=['m1','m2','m3','m4','m5','m6'],default='m1');parser.add_argument('--candidate', choices=['m6-1','m6-2']);args=parser.parse_args()
     if args.candidate and args.milestone != 'm6':parser.error('Candidate verification uses the M6 runner')
     try:verify(args.milestone, args.candidate)
     except Exception:

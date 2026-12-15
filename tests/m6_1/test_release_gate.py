@@ -46,7 +46,8 @@ def test_sacrifice_motif_does_not_imply_compensation():
     assert mate_lines(forced_mate, offer) == {'f8g8': ['h6f7']}
     assert mate_lines(escape_square, offer) is None
 
-    squandered_win = chess.Board('4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1')
+    squandered_win = chess.Board('4k3/8/3Q4/8/8/8/8/4K3 w - - 0 1')
+    assert squandered_win.is_valid()
     squandered_win.push_san('Qe7+')
     squandered_win.push_san('Kxe7')
     assert squandered_win.is_insufficient_material()

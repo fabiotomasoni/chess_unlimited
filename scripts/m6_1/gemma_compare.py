@@ -52,7 +52,7 @@ def corpus():
 
 
 async def main(args):
-    models = {name: Ollama(compact=name == 'compact') for name in ('m6', 'compact')}
+    models = {name: Ollama(compact=name == 'compact', focused=args.focused) for name in ('m6', 'compact')}
     assert await models['m6'].availability() == 'ready'
     cases = list(corpus())
     assert len(cases) == 60
@@ -81,4 +81,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, choices=range(1, 61), default=60)
     parser.add_argument('--variant', choices=['both', 'm6', 'compact'], default='both')
+    parser.add_argument('--focused', action='store_true', help='Use M6.2 evidence shortlist instead of M6.1')
     asyncio.run(main(parser.parse_args()))

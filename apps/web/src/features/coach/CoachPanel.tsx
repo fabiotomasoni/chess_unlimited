@@ -89,11 +89,18 @@ export function CoachPanel({view,service,sessionId,revision,nodeId,played,rememb
         const {delivery,view,played,prefs,rememberEligible}=latest.current;
         if(!delivery||signal.aborted)return;
         const context=delivery.context;
-        const proof=view.assessmentProof;
-        const packet=evidencePacket(delivery,played,proof?view.assessment:null);
-        const parent=proof?evidencePacket(proof.parent):null;
-        const compared=proof?.played?evidencePacket(proof.played):null;
         try {
+            const comparePlayed=played&&!alternative&&/(perché|perche|miglior|confront|alternativ|error|sbagli|minacc)/i.test(prompt);
+            if(comparePlayed&&!view.assessmentProof)await service.coachComparison(signal);
+            if(signal.aborted)return;
+            const updated=service.getSnapshot();
+            const current=updated.delivery?.context;
+            if(!current||current.position_key!==context.position_key||current.revision!==context.revision||
+                current.session_id!==context.session_id||current.node_id!==context.node_id)return;
+            const proof=updated.assessmentProof;
+            const packet=evidencePacket(delivery,played,proof?updated.assessment:null);
+            const parent=proof?evidencePacket(proof.parent):null;
+            const compared=proof?.played?evidencePacket(proof.played):null;
             const alternate=alternative?await service.coachAlternative(alternative,signal).catch(()=>null):null;
             if(signal.aborted)return;
             const response=await fetch(API+'/jobs',{method:'POST',headers:jsonHeader,signal,

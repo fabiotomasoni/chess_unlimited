@@ -127,7 +127,7 @@ def configure_api(path: Path | Storage, ollama=None):
                 return obsolete.is_set()
             try:
                 start = perf_counter()
-                items = await asyncio.to_thread(understand, payload.packet, payload.parent, payload.alternate)
+                items = await asyncio.to_thread(understand, payload.packet, payload.parent, payload.alternate, payload.compared)
                 extraction_ms = (perf_counter()-start)*1000
                 recurring = []
                 if payload.remember:

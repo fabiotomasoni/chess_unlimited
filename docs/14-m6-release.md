@@ -131,3 +131,35 @@ Per il pacchetto preliminare successivo usare
 sono in `scripts/m6_1`. Il lancio `offline_gate.py` applica una CSP locale
 anche alle risposte del Worker. Il controllo è distinto dalla disconnessione
 di rete a livello browser o sistema.
+
+## Aggiornamento M6.2
+
+[Report e criteri M6.2](../benchmarks/reports/m6-2/report.md).
+Il coach propone un confronto a radice comune verificato: alternativa
+Stockfish, mossa effettiva, due risposte, finestra di lunghezza uguale e
+valutazioni dello stesso profilo. Materiale e matto sono osservazioni
+limitate alla finestra. Un confronto privo di differenze dimostrabili
+esplicita l'incertezza. In analisi libera la domanda comparativa può
+attivare le due ricerche mirate con cancellazione della richiesta obsoleta.
+
+Gemma riceve una selezione ridotta di evidenze con conservazione delle
+categorie essenziali. Il percorso M6.1 si riproduce con
+`scripts/m6_1/gemma_compare.py --variant compact`; per M6.2 aggiungere
+`--focused`. Il corpus indipendente con motore reale è
+`scripts/m6_2/holdout.py`. Il contesto nominale rimane 8192 e il validatore
+respinge piani privi di evidenze supportate o con budget incompatibile.
+
+`scripts/m6_2/source_delivery.py` verifica il rilascio fissato, la rete
+Lite ASM.JS nella memoria d'esecuzione e produce un archivio locale con
+sorgenti, istruzioni upstream, reti NNUE, licenze e manifest. La
+[prova di ricompilazione](../third_party/stockfish-rebuild.json) attesta tutti
+i nove binari JS/WASM byte per byte con Emscripten 6.0.9 e Terser 5.51.2.
+Per riprodurla usare un albero pulito per variante e `build.js
+--strict-em-check` con i flag della ricevuta e un wrapper `make
+TARGET_KERNEL=wasm`. In un
+eventuale rilascio, associare esplicitamente gli artefatti oggetto
+all'archivio del sorgente corrispondente con accesso equivalente e gratuito,
+verificando il perimetro definitivo prima della pubblicazione.
+
+Per la build preliminare locale, usare la verifica sanitizzata e poi
+il packaging con `--candidate m6-2`. Il gate pubblico resta chiuso.

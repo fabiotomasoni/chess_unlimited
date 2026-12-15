@@ -70,7 +70,8 @@ def mate_in_one(board):
     return None
 
 
-def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alternate: EvidencePacket | None = None):
+def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alternate: EvidencePacket | None = None,
+               compared: EvidencePacket | None = None):
     board = chess.Board(packet.position.root_fen)
     for uci in packet.position.moves_uci:
         board.push_uci(uci)
@@ -132,25 +133,62 @@ def understand(packet: EvidencePacket, parent: EvidencePacket | None = None, alt
                 add('assessment', 'engine', (), f'{label}: {loss} centipawn di perdita stimata '
                     f'dalla prospettiva di chi ha mosso.', 'm2_comparison', condition='Stima a profondità limitata')
 
+                if compared and compared.alternatives:
+                    played = compared.alternatives[0]
+                    width = min(6, len(played.moves_uci), len(principal.moves_uci))
+                    if principal.root_move_uci != played.root_move_uci and width >= 2:
+                        lines = (played, principal)
+                        positions = []
+                        for line in lines:
+                            end = before.copy(stack=False)
+                            for uci in line.moves_uci[:width]:
+                                end.push_uci(uci)
+                            positions.append(end)
+                        material = [sum(VALUES[p.piece_type] * (1 if p.color == before.turn else -1)
+                                        for p in end.piece_map().values()) for end in positions]
+                        detail = ''
+                        if material[0] != material[1]:
+                            detail = (f' Per il {color_name(before.turn)}, il saldo materiale a fine finestra è '
+                                      f'{material[0]:+d} nella prima linea e {material[1]:+d} nella seconda.')
+                        elif positions[0].is_checkmate() != positions[1].is_checkmate():
+                            detail = (' La prima linea termina in matto.' if positions[0].is_checkmate()
+                                      else ' La seconda linea termina in matto.')
+                        observation = ('Differenza osservata nel materiale o nel matto della variante, '
+                                       'senza attribuzione causale del punteggio.' if detail else
+                                       'Le varianti confrontate non mostrano una differenza materiale o di matto '
+                                       'in questa finestra. Il motivo del punteggio resta indeterminato.')
+                        add('paired_consequence' if detail else 'paired_lines', 'engine', (),
+                            f'Dopo {played.san[0]}, la risposta analizzata è {played.san[1]}; '
+                            f'dopo {principal.san[0]} è {principal.san[1]}. '
+                            f'A profondità {principal.depth}: {" ".join(played.san[:width])} '
+                            f'({score_text(played.score)}) contro {" ".join(principal.san[:width])} '
+                            f'({score_text(principal.score)}).{detail}',
+                            'matched_root_lines', condition=observation)
+
                 actual = next((line for line in packet.alternatives if line.rank == 1), None)
-                if loss >= 90 and actual and len(principal.moves_uci) >= 2:
-                    reply = chess.Move.from_uci(actual.root_move_uci)
+                if compared and compared.alternatives and len(compared.alternatives[0].moves_uci) >= 2:
+                    root = compared.alternatives[0]
+                    actual_moves, actual_san = root.moves_uci[1:], root.san[1:]
+                else:
+                    actual_moves, actual_san = (actual.moves_uci, actual.san) if actual else ([], [])
+                if loss >= 90 and actual_moves and len(principal.moves_uci) >= 2:
+                    reply = chess.Move.from_uci(actual_moves[0])
                     victim = board.piece_at(reply.to_square)
                     if victim and victim.piece_type in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN):
-                        length = min(3, len(actual.moves_uci), len(principal.moves_uci)-1)
-                        observed = capture_balance(board, actual.moves_uci[:length], board.turn)
+                        length = min(3, len(actual_moves), len(principal.moves_uci)-1)
+                        observed = capture_balance(board, actual_moves[:length], board.turn)
                         alt = before.copy(stack=False)
                         alt.push_uci(principal.moves_uci[0])
                         alternative = capture_balance(alt, principal.moves_uci[1:1+length], board.turn)
                         if observed >= 3 and alternative < observed:
-                            reply_san = actual.san[0]
+                            reply_san = actual_san[0]
                             alt_reply = principal.san[1]
                             add('comparison_capture', 'engine', (reply.from_square, reply.to_square),
                                 f'Dopo {played_san}, {reply_san} cattura in {chess.square_name(reply.to_square)}. '
                                 f'Dopo {principal.san[0]}, la linea proposta risponde con {alt_reply}: '
                                 f'il saldo delle catture nelle {length} semimosse successive è '
                                 f'{observed:+d} contro {alternative:+d} per il {color_name(board.turn)}.',
-                                'matched_reply_window', moves=actual.moves_uci[:length], san=actual.san[:length],
+                                'matched_reply_window', moves=actual_moves[:length], san=actual_san[:length],
                                 condition='Confronto fra le linee mostrate, senza attribuzione causale del punteggio.')
     if outcome:
         result = f'Vince il {color_name(outcome.winner)}.' if outcome.winner is not None else 'Patta.'

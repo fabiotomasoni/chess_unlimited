@@ -86,5 +86,5 @@ def package(candidate=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--candidate', choices=['m6-1'])
+    parser.add_argument('--candidate', choices=['m6-1','m6-2'])
     package(parser.parse_args().candidate)

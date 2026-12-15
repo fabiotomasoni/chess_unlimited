@@ -219,6 +219,15 @@ def test_rejects_contradictory_loss_and_records_only_evidenced_capture(tmp_path)
             {'category':'capture_after_error','count':1,'recurring':False}]
         events(client.post('/api/v1/coach/jobs',json=request))
         assert client.get('/api/v1/coach/preferences').json()['observations'][0]['count']==1
+        # A later analysis of the child may choose a different reply. The
+        # paired explanation must use the reply from the restricted root.
+        restricted['alternatives'][0]['moves_uci'].append('a8a2')
+        restricted['alternatives'][0]['san'].append('Rxa2')
+        played['alternatives'][0].update(root_move_uci='a8a7', moves_uci=['a8a7'], san=['Ra7'])
+        valid=events(client.post('/api/v1/coach/jobs',json={**request,'remember':False}))
+        paired=next(item for item in valid[0]['blocks'] if item['category']=='paired_consequence')
+        assert 'risposta analizzata è Rxa2' in paired['text'] and 'Ra7' not in paired['text']
+        assert 'Kg8' in paired['text'] and 'senza attribuzione causale' in paired['condition']
         played['comparison']['loss_cp']=151
         assert client.post('/api/v1/coach/jobs',json=request).status_code==422
 

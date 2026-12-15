@@ -65,7 +65,7 @@ export class AnalysisService{
    this.patch({phase:'quick'});const purpose=history?'selected':'current';
    const quick=await this.spec(identity.position,identity,purpose,BUDGETS.quick,this.value.multipv,config);if(!this.current(gen,identity))return;await this.run(quick,apply);if(!this.current(gen,identity))return;
    this.patch({phase:'deep'});const deep=await this.spec(identity.position,identity,purpose,BUDGETS.deep,this.value.multipv,config);if(!this.current(gen,identity))return;const result=await this.run(deep,apply);if(!this.current(gen,identity))return;
-   this.patch({phase:'done'});void this.evaluateMove(gen,identity,config);if(!history&&this.value.predictionEnabled)void this.predict(gen,identity,result.analysis,config);
+   this.patch({phase:'done'});if(this.value.mode!=='analysis')void this.evaluateMove(gen,identity,config);if(!history&&this.value.predictionEnabled)void this.predict(gen,identity,result.analysis,config);
    this.idle=setTimeout(()=>{if(!this.current(gen,identity))return;this.patch({phase:'idle'});void this.spec(identity.position,identity,'refine',BUDGETS.idle,this.value.multipv,config).then(request=>this.current(gen,identity)?this.run(request,apply):null).then(()=>{if(this.current(gen,identity))this.patch({phase:'done'});}).catch(()=>{});},750);
   }catch(error){if(!this.current(gen,identity))return;const code=error instanceof Error?error.message:'ENGINE_ERROR';if(code==='CANCELLED'||code==='BACKPRESSURE')return;this.patch({phase:'error',error:code,computerThinking:false},true);}
  }
@@ -86,17 +86,29 @@ export class AnalysisService{
    }catch(error){if(error instanceof Error&&error.message==='CANCELLED')return;}
   }
  }
- private async evaluateMove(gen:number,ref:Awaited<ReturnType<GameSession['identity']>>,config:Profile){const game=this.game!,node=game.node();if(!node.parent||this.value.mode==='analysis')return;
+ private async evaluateMove(gen:number,ref:Awaited<ReturnType<GameSession['identity']>>,config:Profile,signal?:AbortSignal){
+  const game=this.game!,node=game.node();
+  if(!node.parent||signal?.aborted)return;
+  const current=()=>this.current(gen,ref)&&!signal?.aborted;
   const parentPosition={...ref.position,moves_uci:ref.position.moves_uci.slice(0,-1),fen:game.node(node.parent).fen};const parentRef={...ref,node_id:node.parent};const bestDepths=new Map<number,Snapshot>(),playedDepths=new Map<number,Snapshot>();
-  const collect=(map:Map<number,Snapshot>)=>(delivery:Delivery)=>{if(!this.current(gen,ref)||!delivery.analysis.multipv_complete)return;map.set(delivery.analysis.depth,delivery.analysis);const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');if(result)this.patch({assessment:result});};
+  const collect=(map:Map<number,Snapshot>)=>(delivery:Delivery)=>{if(!current()||!delivery.analysis.multipv_complete)return;map.set(delivery.analysis.depth,delivery.analysis);if(this.value.assessmentProof)return;const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');if(result)this.patch({assessment:result});};
   try{
-   const unrestricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config);if(!this.current(gen,ref))return;const best=await this.run(unrestricted,collect(bestDepths));if(best.analysis.multipv_complete)bestDepths.set(best.analysis.depth,best.analysis);
-   const restricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config,[node.uci]);if(!this.current(gen,ref))return;const played=await this.run(restricted,collect(playedDepths));if(played.analysis.multipv_complete)playedDepths.set(played.analysis.depth,played.analysis);
-   if(!this.current(gen,ref))return;const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');const parentAnalysis=result?.depth==null?null:bestDepths.get(result.depth);const playedAnalysis=result?.depth==null?null:playedDepths.get(result.depth);
+   const unrestricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config);if(!current())return;const best=await this.run(unrestricted,collect(bestDepths),signal);if(best.analysis.multipv_complete)bestDepths.set(best.analysis.depth,best.analysis);
+   const restricted=await this.spec(parentPosition,parentRef,'assessment',BUDGETS.assessment,1,config,[node.uci]);if(!current())return;const played=await this.run(restricted,collect(playedDepths),signal);if(played.analysis.multipv_complete)playedDepths.set(played.analysis.depth,played.analysis);
+   if(!current())return;const result=compareAssessments(bestDepths,playedDepths,node.uci,node.move!.color as 'w'|'b');const parentAnalysis=result?.depth==null?null:bestDepths.get(result.depth);const playedAnalysis=result?.depth==null?null:playedDepths.get(result.depth);
    this.patch({assessmentProof:{parent:parentAnalysis?{...best,analysis:parentAnalysis}:best,played:playedAnalysis?{...played,analysis:playedAnalysis}:null},assessment:result??{state:'provisional',label:'Valutazione provvisoria',loss_cp:null,before:best.analysis.lines[0]?.score??null,played:played.analysis.lines[0]?.score??null,after:this.value.score,depth:null,reason:'Nessuna profondità completata comune disponibile; punteggi non sottratti.',evidence_ids:[best.analysis.request_id,played.analysis.request_id]}});
-  }catch{if(this.current(gen,ref))this.patch({assessment:{state:'unavailable',label:'Confronto non disponibile',loss_cp:null,before:null,played:null,after:null,depth:null,reason:'Ricerca cancellata o non affidabile.',evidence_ids:[]}});}
+  }catch{if(current())this.patch({assessment:{state:'unavailable',label:'Confronto non disponibile',loss_cp:null,before:null,played:null,after:null,depth:null,reason:'Ricerca cancellata o non affidabile.',evidence_ids:[]}});}
  }
 
+ async coachComparison(signal:AbortSignal){
+  const game=this.game,gen=this.generation;
+  if(!game||!this.value.enabled||this.value.computerThinking||signal.aborted)return;
+  const identity=await game.identity();
+  if(!this.current(gen,identity)||signal.aborted||this.value.assessmentProof)return;
+  const engine=await this.client.initialize();
+  if(!this.current(gen,identity)||signal.aborted||this.value.computerThinking)return;
+  await this.evaluateMove(gen,identity,profile(engine.threads===2?2:1,engine.hash_mib===32?32:64),signal);
+ }
  async coachAlternative(notation:string,signal?:AbortSignal){
   const game=this.game,gen=this.generation;
   if(!game||!this.value.enabled||signal?.aborted)return null;

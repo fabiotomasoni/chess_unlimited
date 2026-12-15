@@ -1,0 +1,86 @@
+{
+  "port_version": "19.0.1",
+  "source_commit": "0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6",
+  "source_inputs_archive_sha256": "5be4fdbfcac66f9302ca06dedfdab119c841fa42242785e1b762f42deb6ca865",
+  "emscripten": "6.0.9",
+  "terser": "5.51.2",
+  "build_isolation": "fresh tree per variant; upstream build.js with make TARGET_KERNEL=wasm and strict toolchain check",
+  "asm_nnue_offset": 39568,
+  "artifacts": [
+    {
+      "file": "stockfish-19-lite-single.js",
+      "sha256": "ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a",
+      "flags": [
+        "--lite",
+        "--single-threaded",
+        "--no-split"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-lite-single.wasm",
+      "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+      "flags": [
+        "--lite",
+        "--single-threaded",
+        "--no-split"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-lite.js",
+      "sha256": "dac939ff529668e0168b2f615145ec18b029b753deb6963fd7319d788f964333",
+      "flags": [
+        "--lite",
+        "--no-split"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-lite.wasm",
+      "sha256": "ddf06cdaf0b8e35c11b40530e44db96c2a99c9029c8d621dd9fca97e4872770c",
+      "flags": [
+        "--lite",
+        "--no-split"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-single.js",
+      "sha256": "8071dee87312f74805a859de933e1a1ef465579ab1a51fbd597388cdce9d444d",
+      "flags": [
+        "--single-threaded"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-single.wasm",
+      "sha256": "991bede2f253ebb08ff01fcc48270f4b9c8e66b12d5bd5f8d6f52eb3e3b3a740",
+      "flags": [
+        "--single-threaded"
+      ],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19.js",
+      "sha256": "623ee70a10d6dc202375127b49e2e1822635f9ab07693ae7be28e50a787f6218",
+      "flags": [],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19.wasm",
+      "sha256": "a599d78d72e0722d8895be84aca8b492d12e8bba3cdfcbcbc4a64017888c6667",
+      "flags": [],
+      "identical": true
+    },
+    {
+      "file": "stockfish-19-asm.js",
+      "sha256": "c07dad9a00a89f4b1dcba3971d58d8078715556eac0212368e4aab510e1e27c9",
+      "flags": [
+        "--asm-js",
+        "--no-split"
+      ],
+      "identical": true
+    }
+  ]
+}

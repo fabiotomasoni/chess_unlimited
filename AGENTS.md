@@ -179,3 +179,13 @@ Il perimetro autorizzato è il consolidamento del rilascio. Usare
 validazione delle proposizioni prima dello streaming e separa sempre i risultati
 del browser gestito dalla matrice Playwright. I benchmark Gemma usano
 esclusivamente `gemma4:12b` e dati sintetici. Evita commit, tag e pubblicazioni.
+
+## M6.2 — Confronti didattici e gate di rilascio
+
+Usare i risultati della ricerca senza vincoli e di quella limitata alla mossa
+giocata, dalla stessa posizione, per spiegare la differenza. Le linee replayate
+a profondità e budget comparabili forniscono evidenze osservate. Il punteggio
+del motore e il motivo didattico rimangono distinti. Se manca una conseguenza
+verificabile, renderlo esplicito. Il report in
+`benchmarks/reports/m6-2/report.md` aggiorna i 55 criteri. Nessun commit, push,
+tag, modifica ai remoti o pubblicazione.

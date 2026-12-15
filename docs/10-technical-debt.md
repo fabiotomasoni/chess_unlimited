@@ -80,3 +80,22 @@ curriculum. La distribuzione definitiva resta bloccata.
   Brillante resta indisponibile per assenza di una validazione conservativa.
 - **P2:** profilazione prolungata, ritenzione vicino al contesto massimo,
   avvio a freddo, isolamento di rete a livello browser e rilascio GPU aperti.
+
+### Aggiornamento M6.2
+
+- **P1 Browser** · IPC già documentato, matrice Playwright, Firefox, WebKit
+  indipendente, touch, emulazione mobile completa, offline con Internet
+  disabilitato e profiling prolungato ancora aperti.
+- **P1 Qualità** · Il confronto a radice comune è stato verificato sul corpus
+  indipendente. Le ragioni strategiche restano condizionate alla disponibilità
+  di evidenze concrete. Da ampliare la verifica applicativa e pedagogica
+  in tutte le modalità. L'obiettivo AI di un secondo resta aperto.
+- **P1 Distribuzione** · Provenienza verificata e nove binari ASM.JS/JS/WASM
+  ricompilati byte per byte; archivi locali disponibili. Conservare l'accesso equivalente alle fonti
+  corrispondenti e completare la verifica prepubblicazione del pacchetto
+  definitivo e dell'intera toolchain.
+- **P2 Risorse** · Cancellazione logica e HTTP misurate. Misure del rilascio
+  effettivo, Worker, listener e sessioni lunghe restano da completare.
+- **P2 Brillante** · I tre casi a due profondità distinguono matto forzato,
+  sacrificio sfavorevole e patta per materiale insufficiente. Mancano prove
+  di un criterio generale affidabile.

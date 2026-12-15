@@ -5,8 +5,8 @@ studia una variante, rivedi una partita o esercitati con lezioni interattive.
 Il coach deterministico usa evidenze riproducibili. Gemma è un aiuto facoltativo
 per selezionare e ordinare quelle evidenze.
 
-**Stato del rilascio** · M6 e M6.1 PARTIAL. La build `0.1.0-rc.1` è preliminare.
-I risultati e i gate aperti sono nel [report M6.1](benchmarks/reports/m6-1/report.md).
+**Stato del rilascio** · M6, M6.1 e M6.2 PARTIAL. La build `0.1.0-rc.1` è preliminare.
+I risultati e i gate aperti sono nel [report M6.2](benchmarks/reports/m6-2/report.md).
 
 ## Installazione e avvio
 
